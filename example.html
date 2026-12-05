@@ -14,7 +14,7 @@
 <script defer src="assets/site.js"></script>
 <script defer src="assets/knowls.js"></script>
 </head>
-<body data-section="catalogue" data-defer-math="1">
+<body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
 <main>
   <div id="example"><p class="muted">Loading…</p></div>
@@ -127,9 +127,10 @@ document.addEventListener("DOMContentLoaded", async () => {
          r.verified && `<p><b>Checked on this site.</b> ${linkKnowls(r.verified)}</p>`,
         ].filter(Boolean).join("") || `<p class="muted">None.</p>`}
 
+      <p><a href="conventions.html">Labels and conventions</a> · <a href="${issueURL("correction.yml", "Correction: " + label)}">Suggest a correction to this page</a></p>
+
       <h2>References</h2>
       <ul class="lm-refs" id="references-list">${refs || '<li class="muted">None listed.</li>'}</ul>
-      <p><a href="conventions.html">Labels and conventions</a> · <a href="${issueURL("correction.yml", "Correction: " + label)}">Suggest a correction to this page</a></p>
     </div>
   </div>`;
   // Citations such as [Mac65] or [TV18, p. 119] in the text link to the entry in References.

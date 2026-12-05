@@ -122,8 +122,50 @@ function loadExamples() {
     : Promise.reject(new Error("Could not load data/examples.js. Check the file for a typo (a missing comma or quote)."));
 }
 
+// ---------------------------------------------------------------------------
+// References. A citation such as [QZ24] or [QZ24, Lemma 3.1.1] in the text of a page,
+// with a key from the "references" list in data/examples.js, links to a "References"
+// section that is added at the end of the page, listing the cited works in order.
+// Pages that build their own list (example.html) or are one (references.html) set
+// data-no-refs on <body>.
+// ---------------------------------------------------------------------------
+function addPageReferences(scope) {
+  const all = window.CERESA_EXAMPLES?.references;
+  if (!all || !scope) return;
+  const keys = Object.keys(all).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`\\[(${keys.join("|")})((?:, [^\\]]*)?)\\]`, "g");
+  const has = new RegExp(re.source);
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (has.test(n.data) && !n.parentElement.closest("a, .katex, script, pre, code, .knowl-box, .page-refs")) nodes.push(n);
+  }
+  const cited = [];
+  nodes.forEach(n => {
+    const span = document.createElement("span");
+    span.innerHTML = escapeHTML(n.data).replace(re, (m, k) => {
+      if (!cited.includes(k)) cited.push(k);
+      return `<a href="#ref-${k}">${m}</a>`;
+    });
+    n.replaceWith(...span.childNodes);
+  });
+  if (!cited.length) return;
+  const h = document.createElement("h2");
+  h.id = "references";
+  h.textContent = "References";
+  const ul = document.createElement("ul");
+  ul.className = "refs page-refs";
+  ul.innerHTML = cited.map(k => {
+    const r = all[k], t = escapeHTML(r.text);
+    return `<li id="ref-${escapeAttr(k)}"><span class="muted">[${escapeHTML(k)}]</span> ${r.url ? `<a href="${escapeAttr(r.url)}">${t}</a>` : t}</li>`;
+  }).join("");
+  scope.append(h, ul);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderChrome();
+  if (!document.body.hasAttribute("data-no-refs")) addPageReferences(document.querySelector("main"));
   if (!document.body.dataset.deferMath) typeset();
 });
 

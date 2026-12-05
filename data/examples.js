@@ -1020,6 +1020,9 @@ window.CERESA_EXAMPLES = {
       "text": "A. M. Macbeath, On a curve of genus 7, Proc. London Math. Soc. (3) 15 (1965), 527–542.",
       "url": "https://doi.org/10.1112/plms/s3-15.1.527"
     },
+    "BGG93": {
+      "text": "E. Bujalance, J. M. Gamboa and G. Gromadzki, The full automorphism groups of hyperelliptic Riemann surfaces, Manuscripta Math. 79 (1993), 267–282."
+    },
     "BLLS": {
       "text": "D. Bisogno, W. Li, D. Litt and P. Srinivasan, Group-theoretic Johnson classes and a non-hyperelliptic curve with torsion Ceresa class.",
       "url": "https://epiga.episciences.org/11131"
