@@ -1021,7 +1021,8 @@ window.CERESA_EXAMPLES = {
       "url": "https://doi.org/10.1112/plms/s3-15.1.527"
     },
     "BLLS": {
-      "text": "D. Bisogno, W. Li, D. Litt and P. Srinivasan, Group-theoretic Johnson classes and a non-hyperelliptic curve with torsion Ceresa class."
+      "text": "D. Bisogno, W. Li, D. Litt and P. Srinivasan, Group-theoretic Johnson classes and a non-hyperelliptic curve with torsion Ceresa class.",
+      "url": "https://epiga.episciences.org/11131"
     },
     "BS23": {
       "text": "A. Beauville and C. Schoen, A non-hyperelliptic curve with torsion Ceresa cycle modulo algebraic equivalence, IMRN (2023)."
@@ -1059,7 +1060,8 @@ window.CERESA_EXAMPLES = {
       "url": "https://math.mit.edu/~drew/vantage/ShnidmanSlides.pdf"
     },
     "TV18": {
-      "text": "J. Top and C. Verschoor, Counting points on the Fricke–Macbeath curve over finite fields, J. Théor. Nombres Bordeaux 30 (2018)."
+      "text": "J. Top and C. Verschoor, Counting points on the Fricke–Macbeath curve over finite fields, J. Théor. Nombres Bordeaux 30 (2018).",
+      "url": "https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1019/"
     }
   }
 };

@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const refs = (r.references || []).map(k => {
     const ref = data.references[k] || { text: k };
     const t = escapeHTML(ref.text);
-    return `<li><span class="lm-refkey">[${escapeHTML(k)}]</span> ${ref.url ? `<a href="${escapeAttr(ref.url)}">${t}</a>` : t}</li>`;
+    return `<li id="ref-${escapeAttr(k)}"><span class="lm-refkey">[${escapeHTML(k)}]</span> ${ref.url ? `<a href="${escapeAttr(ref.url)}">${t}</a>` : t}</li>`;
   }).join("");
   const intro = r.intro ? linkKnowls(r.intro)
     : `${linkKnowls(r.name)}${r.description ? `: ${linkKnowls(r.description)}` : ""}.`;
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       <h2>Equation</h2>
       ${r.equation ? `<div class="lm-eq">$$${r.equation}$$</div>` : r.description ? `<p>${linkKnowls(r.description)}</p>` : `<p>${NONE}</p>`}
-      ${r.model ? `<p class="lm-small">${linkKnowls(r.model)}</p>` : ""}
+      ${r.model ? `<p>${linkKnowls(r.model)}</p>` : ""}
 
       <h2>Invariants</h2>
       ${rows([
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ["Order", r.gap ? `$${r.gap[0]}$${hurwitz}` : ""],
         ["Signature", sigMath ? `${sigMath} &nbsp;<span class="muted">(quotient genus, orders of the branch points of $C\\to C/\\mathrm{Aut}(C)$)</span>` : ""],
         ["LMFDB", lmfdb ? `<a href="${lmfdb}">family ${escapeHTML(lmfdb.split("/").pop())}</a>` : ""],
-      ]) + (isFamily ? '<p class="lm-small">For a family, the group and signature are those of the general member.</p>' : "")
+      ]) + (isFamily ? '<p>For a family, the group and signature are those of the general member.</p>' : "")
         : `<p>${NONE}${parent ? ` This curve is ${escapeHTML((r.parent.relation || "from").toLowerCase())} ${link(parent)}.` : ""}</p>`}
 
       <h2>${knowlHead("hyperelliptic", "Non-hyperellipticity")} proof</h2>
@@ -128,10 +128,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         ].filter(Boolean).join("") || `<p class="muted">None.</p>`}
 
       <h2>References</h2>
-      <ul class="lm-refs">${refs || '<li class="muted">None listed.</li>'}</ul>
-      <p class="lm-small"><a href="conventions.html">Labels and conventions</a> · <a href="${issueURL("correction.yml", "Correction: " + label)}">Suggest a correction to this page</a></p>
+      <ul class="lm-refs" id="references-list">${refs || '<li class="muted">None listed.</li>'}</ul>
+      <p><a href="conventions.html">Labels and conventions</a> · <a href="${issueURL("correction.yml", "Correction: " + label)}">Suggest a correction to this page</a></p>
     </div>
   </div>`;
+  // Citations such as [Mac65] or [TV18, p. 119] in the text link to the entry in References.
+  const keys = (r.references || []).filter(k => data.references[k]);
+  if (keys.length) {
+    const re = new RegExp(`\\[(${keys.join("|")})((?:, [^\\]]*)?)\\]`, "g");
+    const walker = document.createTreeWalker(main.querySelector(".lm-body"), NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    const has = new RegExp(re.source);   // without the g flag, so test() keeps no state between calls
+    while (walker.nextNode()) if (has.test(walker.currentNode.data) && !walker.currentNode.parentElement.closest("a, #references-list")) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const span = document.createElement("span");
+      span.innerHTML = escapeHTML(n.data).replace(re, (m, k) => `<a href="#ref-${k}">${m}</a>`);
+      n.replaceWith(...span.childNodes);
+    });
+  }
   typeset(main);
 });
 </script>

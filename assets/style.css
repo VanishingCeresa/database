@@ -343,28 +343,27 @@ ul.refs { padding-left: 1.2rem; }
 #catalogue #tbl { width: auto; }
 
 /* ---------- Example pages, laid out like an LMFDB object page ---------- */
-.lm { font-family: sans-serif; font-size: 15.2px; line-height: 1.4; color: #000; }
-.lm a { color: #1565c0; text-decoration: none; }
-.lm a:hover { text-decoration: underline; }
-.lm .muted { color: #666; }
-.lm-crumbs { font-size: 15px; margin-bottom: .2rem; }
-.lm h1.lm-title { font: 700 28.8px/1.2 sans-serif; color: #000; letter-spacing: 0; max-width: none; margin: 0 0 1rem; }
+/* One text size for everything on the page except the title and section headings.
+   Links and knowls (technical terms) follow the site-wide rules above. */
+.lm { font-family: sans-serif; font-size: 15.2px; line-height: 1.5; color: var(--ink); }
+.lm p, .lm li, .lm td, .lm .lm-crumbs, .lm .lm-notice { font-size: 15.2px; }
+.lm .katex { font-size: 1.1em; }
+.lm .muted { color: var(--muted); }
+.lm-crumbs { margin-bottom: .2rem; }
+.lm h1.lm-title { font: 700 28.8px/1.2 sans-serif; color: var(--ink); letter-spacing: 0; max-width: none; margin: 0 0 1rem; }
 .lm-body > h2 { font: 700 18.24px/1.4 sans-serif; color: var(--lavender); margin: 1.4rem 0 .6rem; padding: 2px 0 5px; max-width: none; }
-.lm-body > h2 a.knowl { color: var(--lavender); border-bottom: 1px dotted var(--lavender); }
-.lm-body > h2 a.knowl:hover, .lm-body > h2 a.knowl[data-open] { background: var(--lavender-soft); text-decoration: none; }
 .lm-body p, .lm-body ul { padding-left: 8.4px; margin: .9em 0; max-width: 95ch; }
 .lm-body li { max-width: none; }
-.lm-rows { border-collapse: collapse; margin: 0 0 .4rem 8.4px; font-size: 15.2px; width: auto; }
+.lm-rows { border-collapse: collapse; margin: 0 0 .4rem 8.4px; width: auto; }
 .lm-rows td { border: 0; padding: 1px 10px 1px 0; vertical-align: baseline; background: none; white-space: normal; cursor: default; }
 .lm-rows td.lm-key { padding-right: 1.2rem; white-space: nowrap; }
 .lm-eq { padding-left: 8.4px; overflow-x: auto; }
 .lm-eq .katex-display { margin: .4em 0; text-align: left; }
 .lm-eq .katex-display > .katex { text-align: left; }
-.lm-small { font-size: 13.6px; color: #333; }
-.lm-notice { background: #fff3e0; border-left: 4px solid #fb8c00; padding: .4rem .8rem !important; font-size: 13.6px; }
+.lm-notice { background: var(--pink-soft); border-radius: var(--r-md); padding: .5rem 1rem !important; }
 .lm-refs { list-style: none; padding-left: 8.4px; }
 .lm-refs li { margin: .35rem 0; }
-.lm-refkey { color: #666; }
+.lm-refkey { color: var(--muted); }
 
 
 /* A result reached by a link (e.g. non-hyperelliptic.html#qz-cor-3-1-2) is briefly highlighted. */
