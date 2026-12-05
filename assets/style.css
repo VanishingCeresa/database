@@ -339,5 +339,5 @@ ul.refs { padding-left: 1.2rem; }
 .colpick-all { align-self: flex-start; margin-top: .3rem; font: inherit; font-size: .85rem; color: var(--lavender); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 
 /* The catalogue table is only as wide as the columns shown, so hiding columns makes it narrower. */
-#catalogue .table-wrap { width: fit-content; max-width: 100%; }
+#catalogue .table-wrap { width: fit-content; max-width: 100%; margin-inline: auto; }
 #catalogue #tbl { width: auto; }
