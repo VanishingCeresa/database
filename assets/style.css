@@ -378,3 +378,16 @@ ul.refs { padding-left: 1.2rem; }
 /* References section added at the end of a page (assets/site.js) */
 ul.refs.page-refs { list-style: none; padding-left: 0; }
 ul.refs.page-refs li { margin: .4rem 0; }
+
+/* Catalogue search form */
+.search { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: .9rem 1.2rem 1rem; margin: 1rem 0; }
+.search-intro { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; max-width: none; }
+.search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .7rem 1.2rem; margin-bottom: .8rem; }
+.search-field { display: flex; flex-direction: column; gap: .2rem; }
+.search-name { font-weight: 700; font-size: .85rem; color: var(--lavender); }
+.search input, .search select { font: inherit; font-size: .92rem; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r-md); padding: .4rem .7rem; }
+.search input::placeholder { color: var(--muted); opacity: .8; }
+.search input:focus, .search select:focus { outline: 2px solid var(--lavender); outline-offset: 0; }
+.search .invalid { border-color: var(--pink); background: var(--pink-soft); }
+.search-error { color: var(--pink); font-size: .78rem; min-height: 0; }
+.search-error:empty { display: none; }
