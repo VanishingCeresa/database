@@ -5,6 +5,9 @@
 //   type        "curve" or "family"
 //   name, equation (TeX) or description (plain text), field    shown on the example's own page
 //   genus
+//   dimension   dimension of the locus in the moduli space M_g: 0 for a single curve (or finitely many),
+//               for a family the number of independent parameters (r - 3 when C/Aut(C) has genus 0
+//               and r branch points)
 //   gap         GAP id of the automorphism group, as [order, number], e.g. [48, 33]
 //   signature   orders of the branch points of C -> C/Aut(C), e.g. [2, 3, 12]
 //   group       symbol of the group in TeX, e.g. "C_9" (C_n = cyclic). Leave it out to show the GAP id instead
@@ -32,6 +35,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "beauville-picard",
       "type": "curve",
+
+      "dimension": 0,
       "name": "Beauville's {{picard-curve|Picard curve}}",
       "equation": "y^3 = x^4 + x",
       "genus": 3,
@@ -72,6 +77,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "picard-48",
       "type": "curve",
+
+      "dimension": 0,
       "name": "The curve $y^4 = x^3 - 1$",
       "equation": "y^4 = x^3 - 1",
       "genus": 3,
@@ -110,6 +117,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "fm-quotient",
       "type": "curve",
+
+      "dimension": 0,
       "name": "Genus 3 quotient of the Fricke–Macbeath curve",
       "description": "Quotient of the Fricke–Macbeath curve by an involution",
       "genus": 3,
@@ -142,6 +151,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "picard-family",
       "type": "family",
+
+      "dimension": 2,
       "name": "{{picard-curve|Picard curves}}",
       "equation": "y^3 = x^4 + a x^2 + b x + c",
       "genus": 3,
@@ -186,6 +197,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "bielliptic-picard",
       "type": "family",
+
+      "dimension": 1,
       "name": "{{bielliptic|Bielliptic}} Picard curves",
       "equation": "y^3 = x^4 + 2t\\,x^2 + 1",
       "genus": 3,
@@ -231,6 +244,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "shimura-quartics",
       "type": "family",
+
+      "dimension": 0,
       "name": "{{plane-quartic|Plane quartics}} from {{shimura-curve|Shimura curves}}",
       "description": "Five explicit Shimura curves of genus 3",
       "genus": 3,
@@ -263,6 +278,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "bring",
       "type": "curve",
+
+      "dimension": 0,
       "name": "Bring's curve",
       "equation": "\\textstyle\\sum x_i = \\sum x_i^2 = \\sum x_i^3 = 0 \\ \\subset \\mathbb{P}^4",
       "genus": 4,
@@ -300,6 +317,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "trigonal-72",
       "type": "curve",
+
+      "dimension": 0,
       "name": "A cyclic trigonal curve of genus 4",
       "equation": "y^3 = (x^3 - 1)^2 (x^3 + 1)",
       "genus": 4,
@@ -336,6 +355,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "family-g4",
       "type": "family",
+
+      "dimension": 1,
       "name": "A one-parameter family with $S_3 \\times S_3$ symmetry",
       "genus": 4,
       "field": "number fields",
@@ -375,6 +396,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "wiman-160",
       "type": "curve",
+
+      "dimension": 0,
       "name": "Wiman's curve with 160 automorphisms",
       "description": "Equation in [QZ24, §4.1.4]",
       "genus": 5,
@@ -410,6 +433,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "wiman-96",
       "type": "curve",
+
+      "dimension": 0,
       "name": "Wiman's curve with 96 automorphisms",
       "description": "Equation in [QZ24, §4.1.5]",
       "genus": 5,
@@ -445,6 +470,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "family-g5",
       "type": "family",
+
+      "dimension": 1,
       "name": "A one-parameter family of genus 5",
       "description": "Curves with a $(\\mathbb{Z}/2)^2 \\wr \\mathbb{Z}/2$-action of signature $(2,2,2,4)$",
       "genus": 5,
@@ -482,6 +509,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "fricke-macbeath",
       "type": "curve",
+
+      "dimension": 0,
       "name": "Fricke–Macbeath curve",
       "description": "The unique Hurwitz curve of genus 7",
       "genus": 7,
@@ -520,6 +549,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "genus9-cyclic-quartic",
       "type": "curve",
+
+      "dimension": 0,
       "name": "A cyclic fourfold cover of genus 9",
       "equation": "y^4 = \\bigl(x^4 + 2\\sqrt{-3}\\,x^2 + 1\\bigr)\\,\\bigl(x(x^4-1)\\bigr)^2",
       "genus": 9,
@@ -559,6 +590,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "picard-torsion-family",
       "type": "family",
+
+      "dimension": 1,
       "name": "A family of Picard curves over $\\mathbb{Q}$ with torsion Ceresa cycle",
       "equation": "y^3 = x^4 - 12x^2 + t\\,x - 12",
       "genus": 3,
@@ -602,6 +635,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "bielliptic-t3",
       "type": "curve",
+
+      "dimension": 0,
       "name": "The bielliptic Picard curve with $t=3$",
       "equation": "y^3 = x^4 + 6x^2 + 1",
       "genus": 3,
@@ -643,6 +678,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-trivial-aut",
       "type": "family",
+
+      "dimension": 1,
       "name": "A family of plane quartics with trivial automorphism group",
       "equation": "y^4 = xy^3 + u\\,x^3 + 3y^2 - 2u\\,x - u\\,y - 1",
       "genus": 3,
@@ -675,6 +712,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "lefschetz-15",
       "type": "curve",
+
+      "dimension": 0,
       "name": "The curve $y^3 = x^5 + 1$",
       "equation": "y^3 = x^5 + 1",
       "genus": 4,
@@ -713,6 +752,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-trigonal-g4",
       "type": "family",
+
+      "dimension": 3,
       "name": "A three-parameter family of cyclic trigonal curves",
       "equation": "y^3 = x^2(x-1)^2\\,(x^3+ax^2+bx+c)",
       "genus": 4,
@@ -752,6 +793,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d5",
       "type": "family",
+
+      "dimension": 1,
       "name": "A one-parameter family with $D_5$ symmetry",
       "equation": "y^5 = \\frac{x+1}{x-1}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{2}",
       "genus": 4,
@@ -789,6 +832,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "humbert",
       "type": "family",
+
+      "dimension": 2,
       "name": "Humbert curves",
       "equation": "\\textstyle\\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} a_i x_i^2 = \\sum_{i=0}^{4} a_i^2 x_i^2 = 0 \\ \\subset \\mathbb{P}^4",
       "genus": 5,
@@ -828,6 +873,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d12",
       "type": "family",
+
+      "dimension": 1,
       "name": "A one-parameter family with $D_{12}$ symmetry",
       "equation": "y^{12} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{4}",
       "genus": 6,
@@ -873,6 +920,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d9",
       "type": "family",
+
+      "dimension": 1,
       "name": "A one-parameter family with $D_9$ symmetry",
       "equation": "y^{9} = \\frac{x+1}{x-1}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{3}",
       "genus": 6,
@@ -911,6 +960,8 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d15",
       "type": "family",
+
+      "dimension": 1,
       "name": "A one-parameter family with $D_{15}$ symmetry",
       "equation": "y^{15} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{5}",
       "genus": 8,

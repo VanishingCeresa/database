@@ -29,6 +29,27 @@ function signatureHTML(r) {
   const sig = r.signature || [];
   return sig.length ? `$[0;\\,${sig.join(",")}]$` : `$[${escapeHTML(r.genus)};\\,-]$`;
 }
+// The table's columns. "Label" is always shown; the others can be hidden with the Columns menu,
+// and the choice is remembered in this browser.
+const COLUMNS = [
+  { id: "label",     head: "Label",                key: "label",     fixed: true },
+  { id: "genus",     head: "Genus",                key: "genus",     cls: "num" },
+  { id: "dimension", head: "Dim.",                 key: "dimension", cls: "num", title: "Dimension of the locus in the moduli space M_g (0 for a single curve)" },
+  { id: "group",     head: "$\\mathrm{Aut}(C)$", key: "group" },
+  { id: "order",     head: "Order",                key: "order",     cls: "num" },
+  { id: "signature", head: "Signature" },
+  { id: "status",    head: "Torsion in",           key: "status" },
+  { id: "nonhyp",    head: "Non-hyp.",             cls: "ctr",       title: "Proved non-hyperelliptic" },
+  { id: "criterion", head: "Decided by",           key: "criterion" },
+];
+const COLS_KEY = "ceresa-hidden-columns";
+function loadHidden() {
+  try { return new Set(JSON.parse(localStorage.getItem(COLS_KEY)) || []); } catch (e) { return new Set(); }
+}
+function saveHidden(hidden) {
+  try { localStorage.setItem(COLS_KEY, JSON.stringify([...hidden])); } catch (e) {}
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const root = document.getElementById("catalogue");
   const records = document.getElementById("records");
@@ -57,6 +78,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         <option value="">All genera</option>${genera.map(g => `<option value="${g}">Genus ${g}</option>`).join("")}</select>`}
       <div class="filter" data-filter="type" role="group" aria-label="Curves or families">
         ${chip("type", "", "All", true)}${chip("type", "curve", "Curves")}${chip("type", "family", "Families")}</div>
+      <details class="colpick">
+        <summary class="chip">Columns</summary>
+        <div class="colpick-menu" role="group" aria-label="Columns to show">
+          ${COLUMNS.filter(c => !c.fixed).map(c => `<label><input type="checkbox" data-col="${c.id}"> ${c.head}</label>`).join("")}
+          <button type="button" class="colpick-all">Show all</button>
+        </div>
+      </details>
     </div>
     <div class="summary">
       <span id="count"></span>
@@ -65,16 +93,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     </div>
     <div class="table-wrap">
       <table id="tbl">
-        <thead><tr>
-          <th data-key="label">Label <span class="arrow"></span></th>
-          <th data-key="genus" class="num">Genus <span class="arrow"></span></th>
-          <th data-key="group">$\\mathrm{Aut}(C)$ <span class="arrow"></span></th>
-          <th data-key="order" class="num">Order <span class="arrow"></span></th>
-          <th class="nosort">Signature</th>
-          <th data-key="status">Torsion in <span class="arrow"></span></th>
-          <th class="nosort ctr" title="Proved non-hyperelliptic">Non-hyp.</th>
-          <th data-key="criterion">Decided by <span class="arrow"></span></th>
-        </tr></thead>
+        <thead><tr>${COLUMNS.map(c => c.key
+          ? `<th data-col="${c.id}" data-key="${c.key}"${c.cls ? ` class="${c.cls}"` : ""}${c.title ? ` title="${c.title}"` : ""}>${c.head} <span class="arrow"></span></th>`
+          : `<th data-col="${c.id}" class="nosort${c.cls ? " " + c.cls : ""}"${c.title ? ` title="${c.title}"` : ""}>${c.head}</th>`).join("")}</tr></thead>
         <tbody></tbody>
       </table>
     </div>`;
@@ -92,6 +113,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const tie = compareExamples(a, b);
       if (state.key === "label") return tie * state.dir;
       if (state.key === "genus") return (genusOf(a) - genusOf(b) || tie) * state.dir;
+      if (state.key === "dimension") {        // examples with no recorded dimension always sort last
+        const da = a.dimension ?? null, db = b.dimension ?? null;
+        if (da === null || db === null) return da !== null ? -1 : db !== null ? 1 : tie;
+        return (da - db || tie) * state.dir;
+      }
       if (state.key === "order") {            // examples with no recorded group always sort last
         if (!a.gap || !b.gap) return a.gap ? -1 : b.gap ? 1 : tie;
         return (a.gap[0] - b.gap[0] || tie) * state.dir;
@@ -100,15 +126,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     tbody.innerHTML = out.map(r => `
       <tr class="row" data-href="example.html?id=${encodeURIComponent(r.id)}" title="${escapeAttr(plainText(r.name).replace(/^./, c => c.toUpperCase()))}">
-        <td><a class="label" href="example.html?id=${encodeURIComponent(r.id)}">${escapeHTML(labelOf(r))}</a>${r.type === "family" ? '<span class="tag">family</span>' : ""}</td>
-        <td class="num">${escapeHTML(r.genus)}</td>
-        <td>${r.group || r.gap ? groupHTML(r) : DASH}</td>
-        <td class="num">${r.gap ? r.gap[0] : DASH}</td>
-        <td>${signatureHTML(r)}</td>
-        <td>${statusHTML(r.status, r.conjecture)}${r.locus ? `<a class="tag" href="example.html?id=${encodeURIComponent(r.id)}#locus" title="${escapeAttr("There is a criterion for the " + r.locus.group)}">criterion</a>` : ""}</td>
-        <td class="ctr">${r.nonhyp?.proved ? `<span class="tick" title="${escapeAttr("Proved non-hyperelliptic. " + plainText(r.nonhyp.how))}">✓</span>` : DASH}</td>
-        <td>${decidedHTML(r, all)}</td>
-      </tr>`).join("") || `<tr><td colspan="8" class="muted">No examples here yet. <a href="submit.html">Submit one</a>.</td></tr>`;
+        <td data-col="label"><a class="label" href="example.html?id=${encodeURIComponent(r.id)}">${escapeHTML(labelOf(r))}</a>${r.type === "family" ? '<span class="tag">family</span>' : ""}</td>
+        <td data-col="genus" class="num">${escapeHTML(r.genus)}</td>
+        <td data-col="dimension" class="num">${r.dimension ?? DASH}</td>
+        <td data-col="group">${r.group || r.gap ? groupHTML(r) : DASH}</td>
+        <td data-col="order" class="num">${r.gap ? r.gap[0] : DASH}</td>
+        <td data-col="signature">${signatureHTML(r)}</td>
+        <td data-col="status">${statusHTML(r.status, r.conjecture)}${r.locus ? `<a class="tag" href="example.html?id=${encodeURIComponent(r.id)}#locus" title="${escapeAttr("There is a criterion for the " + r.locus.group)}">criterion</a>` : ""}</td>
+        <td data-col="nonhyp" class="ctr">${r.nonhyp?.proved ? `<span class="tick" title="${escapeAttr("Proved non-hyperelliptic. " + plainText(r.nonhyp.how))}">✓</span>` : DASH}</td>
+        <td data-col="criterion">${decidedHTML(r, all)}</td>
+      </tr>`).join("") || `<tr><td colspan="${COLUMNS.length}" class="muted">No examples here yet. <a href="submit.html">Submit one</a>.</td></tr>`;
     document.getElementById("count").textContent = `Showing ${out.length} of ${rows.length} example${rows.length === 1 ? "" : "s"}`;
     root.querySelectorAll("th[data-key] .arrow").forEach(a => a.textContent = "");
     root.querySelector(`th[data-key="${state.key}"] .arrow`).textContent = state.dir > 0 ? "▲" : "▼";
@@ -133,6 +160,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     const k = th.dataset.key;
     state.dir = state.key === k ? -state.dir : 1; state.key = k; render();
   }));
+  // Column picker: hidden columns get display:none through a rule per column.
+  const hidden = loadHidden();
+  const colStyle = document.head.appendChild(document.createElement("style"));
+  const boxes = root.querySelectorAll(".colpick input[data-col]");
+  function applyColumns() {
+    boxes.forEach(b => b.checked = !hidden.has(b.dataset.col));
+    colStyle.textContent = [...hidden].map(id => `#tbl [data-col="${id}"] { display: none; }`).join("\n");
+  }
+  boxes.forEach(b => b.addEventListener("change", () => {
+    b.checked ? hidden.delete(b.dataset.col) : hidden.add(b.dataset.col);
+    saveHidden(hidden); applyColumns();
+  }));
+  root.querySelector(".colpick-all").addEventListener("click", () => { hidden.clear(); saveHidden(hidden); applyColumns(); });
+  const picker = root.querySelector(".colpick");
+  document.addEventListener("click", e => { if (picker.open && !picker.contains(e.target)) picker.open = false; });
+  applyColumns();
+
   document.getElementById("q").addEventListener("input", render);
   document.getElementById("genus")?.addEventListener("change", e => { state.genus = e.target.value; render(); });
   // Download everything as a JSON file.
