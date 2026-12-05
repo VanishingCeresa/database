@@ -520,7 +520,7 @@ window.CERESA_EXAMPLES = {
       "description": "The unique Hurwitz curve of genus 7",
       "intro": "The Fricke–Macbeath curve is the unique {{hurwitz-curve|Hurwitz curve}} of genus $7$: its {{automorphism-group|automorphism group}} $\\mathrm{PSL}_2(\\mathbb{F}_8)$, of order $504 = 84(g-1)$, attains the Hurwitz bound. It was found by Fricke and studied by Macbeath [Mac65].",
       "equation": "1 + 7xy + 21x^2y^2 + 35x^3y^3 + 28x^4y^4 + 2x^7 + 2y^7 = 0",
-      "model": "Affine plane model of degree $8$, due to B. Brock. Checked on this site: the curve is irreducible over $\\mathbb{Q}$, its only singular points are $14$ ordinary double points (all affine; the two points at infinity are smooth), so its genus is $21 - 14 = 7$; it is invariant under $(x,y)\\mapsto(\\zeta_7 x, \\zeta_7^{-1}y)$ and $(x,y)\\mapsto(y,x)$. That it is the Fricke–Macbeath curve is taken from the literature, not checked here.",
+      "model": "Affine plane model of degree $8$, attributed to Bradley Brock in [TV18, p. 119]. Checked on this site: the curve is irreducible over $\\mathbb{Q}$, its only singular points are $14$ ordinary double points (all affine; the two points at infinity are smooth), so its genus is $21 - 14 = 7$; it is invariant under $(x,y)\\mapsto(\\zeta_7 x, \\zeta_7^{-1}y)$ and $(x,y)\\mapsto(y,x)$.",
       "genus": 7,
       "field": "$\\mathbb{Q}$",
       "gap": [
@@ -550,7 +550,8 @@ window.CERESA_EXAMPLES = {
       "references": [
         "Mac65",
         "QZ24",
-        "BLLS"
+        "BLLS",
+        "TV18"
       ],
       "seed": true,
       "computation": "In Magma's generators of $G = \\mathrm{SL}_2(\\mathbb{F}_8)$, take $a_0 = G_1 G_2 G_1 G_2^{-1}$ and $a_1 = G_1 G_2 G_1^{-1}$. Then $\\chi_V = \\chi_2$."

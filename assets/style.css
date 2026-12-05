@@ -349,9 +349,9 @@ ul.refs { padding-left: 1.2rem; }
 .lm .muted { color: #666; }
 .lm-crumbs { font-size: 15px; margin-bottom: .2rem; }
 .lm h1.lm-title { font: 700 28.8px/1.2 sans-serif; color: #000; letter-spacing: 0; max-width: none; margin: 0 0 1rem; }
-.lm-body > h2 { font: 700 18.24px/1.4 sans-serif; color: #1565c0; margin: 1.4rem 0 .6rem; padding: 2px 0 5px; max-width: none; }
-.lm-body > h2 a.knowl { color: #1565c0; border-bottom: 1px dotted #1565c0; }
-.lm-body > h2 a.knowl:hover, .lm-body > h2 a.knowl[data-open] { background: #e3f2fd; text-decoration: none; }
+.lm-body > h2 { font: 700 18.24px/1.4 sans-serif; color: var(--lavender); margin: 1.4rem 0 .6rem; padding: 2px 0 5px; max-width: none; }
+.lm-body > h2 a.knowl { color: var(--lavender); border-bottom: 1px dotted var(--lavender); }
+.lm-body > h2 a.knowl:hover, .lm-body > h2 a.knowl[data-open] { background: var(--lavender-soft); text-decoration: none; }
 .lm-body p, .lm-body ul { padding-left: 8.4px; margin: .9em 0; max-width: 95ch; }
 .lm-body li { max-width: none; }
 .lm-rows { border-collapse: collapse; margin: 0 0 .4rem 8.4px; font-size: 15.2px; width: auto; }
@@ -366,15 +366,3 @@ ul.refs { padding-left: 1.2rem; }
 .lm-refs li { margin: .35rem 0; }
 .lm-refkey { color: #666; }
 
-/* Sidebar boxes: Properties, Related objects, Learn more */
-.lm-side { float: right; width: 388px; margin: 4px 0 15px 25px; font-size: 13.6px; }
-.lm-side section { background: #e3f2fd; border-radius: 10px 0 10px 0; margin-bottom: 10px; overflow: hidden; }
-.lm-side h2 { font: 700 14px sans-serif; color: #000; background: #90caf9; margin: 0; padding: 5px 9px; max-width: none; }
-.lm-side table { border-collapse: collapse; width: 100%; font-size: 13.6px; margin: 0 0 6px; }
-.lm-side td { border: 0; padding: 7px 10px 2px; vertical-align: top; background: none; white-space: normal; cursor: default; }
-.lm-side td.lm-key { font-weight: 700; width: 48%; }
-.lm-side ul { list-style: none; margin: 0; padding: 5px 9px 8px; }
-.lm-side li { margin: 3px 0; max-width: none; }
-.lm-side .pill { font-size: 12px; }
-.lm-side tr.knowl-row td { padding-top: 0; }
-@media (max-width: 900px) { .lm-side { float: none; width: auto; margin: 0 0 1rem; } }
