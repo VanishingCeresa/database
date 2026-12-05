@@ -68,16 +68,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const rows = all.filter(r => (!fixedStatus || r.status === fixedStatus) && (!fixedGenus || String(genusOf(r)) === fixedGenus)
     && (!fixedLocus || r.locus));
   const genera = [...new Set(rows.map(genusOf))].sort((a, b) => a - b);
-  const chip = (group, value, label, on) =>
-    `<button type="button" class="chip${on ? " on" : ""}" data-${group}="${value}" aria-pressed="${on ? "true" : "false"}">${label}</button>`;
 
   root.innerHTML = `
     <div class="controls">
       <input type="search" id="q" placeholder="Search label, group, name, method" aria-label="Search the catalogue">
       ${fixedGenus || genera.length < 2 ? "" : `<select id="genus" aria-label="Genus">
         <option value="">All genera</option>${genera.map(g => `<option value="${g}">Genus ${g}</option>`).join("")}</select>`}
-      <div class="filter" data-filter="type" role="group" aria-label="Curves or families">
-        ${chip("type", "", "All", true)}${chip("type", "curve", "Curves")}${chip("type", "family", "Families")}</div>
       <details class="colpick">
         <summary class="chip">Columns</summary>
         <div class="colpick-menu" role="group" aria-label="Columns to show">
@@ -100,13 +96,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       </table>
     </div>`;
   const tbody = root.querySelector("tbody");
-  const state = { key: "label", dir: 1, genus: "", type: "" };
+  const state = { key: "label", dir: 1, genus: "" };
   const orderOf = r => (r.gap ? r.gap[0] : Infinity);
 
   function render() {
     const q = document.getElementById("q").value.trim().toLowerCase();
     let out = rows.filter(r =>
-      (!state.genus || String(genusOf(r)) === state.genus) && (!state.type || r.type === state.type) &&
+      (!state.genus || String(genusOf(r)) === state.genus) &&
       (!q || [labelOf(r), r.name, r.equation, r.description, r.group, r.gap && `[${r.gap}]`, r.proof, r.criterion, r.credit,
               r.conjecture, ...(r.methods || [])].some(f => plainText(f).includes(q))));
     out = out.slice().sort((a, b) => {
@@ -142,14 +138,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     typeset(tbody);
   }
 
-  // Filter chips
-  root.querySelectorAll(".filter").forEach(box => box.addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    const group = box.dataset.filter;
-    state[group] = b.dataset[group];
-    box.querySelectorAll(".chip").forEach(c => { const on = c === b; c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on)); });
-    render();
-  }));
   // The whole row opens the example's page.
   tbody.addEventListener("click", e => {
     if (e.target.closest("a, button")) return;

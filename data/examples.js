@@ -22,8 +22,9 @@
 //   proof, methods, computation, credit, year, notes, references     shown on the example's own page
 //   seed        true = not yet checked against the references; delete once checked
 //
-// The label is built automatically as genus.groupidentifier.signature, e.g. 3.48-33.2-3-12.
-// When two examples would get the same label, the letters .a, .b, ... are added, in the order of this file.
+// The label is built automatically as genus.groupidentifier.number, e.g. 3.48-33.1: the number counts the
+// examples with the same genus and group, in the order of this file. Add new examples at the end so that
+// existing labels do not change.
 // To override it for one example, add  "label": "..."  to that example.
 //
 // TeX goes between $...$ and every backslash is doubled: "$\\mathbb{Z}/9$".

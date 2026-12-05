@@ -66,8 +66,10 @@ from this file every time the page loads.
 
 ## Labels
 
-The label is built automatically as `genus.groupidentifier.signature`, for example `3.48-33.2-3-12`
-(genus 3, GAP id [48,33], signature (2,3,12)). The rule is `labelOf` at the bottom of `assets/site.js`.
+The label is built automatically as `genus.groupidentifier.number`, for example `3.48-33.1`
+(genus 3, GAP id [48,33], first example with that genus and group). The numbers 1, 2, 3, ... follow the
+order of the data file, so add new examples at the end to keep existing labels unchanged.
+The rule is `assignLabels` in `assets/site.js`.
 To give one example a different label, add `"label": "..."` to it.
 
 ## Toolbar and drop-down lists

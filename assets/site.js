@@ -129,26 +129,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ---------------------------------------------------------------------------
 // Labels and groups.
-//   label            = genus.groupidentifier.signature      e.g. 3.48-33.2-3-12
-//   group identifier = GAP id [N,i] written N-i
-// An entry may set "label" itself; otherwise it is built from genus, gap, signature.
+//   label            = genus.groupidentifier.number      e.g. 3.48-33.1
+//   group identifier = GAP id [N,i] of Aut(C) written N-i ("?" when it is not recorded)
+//   number           = 1, 2, 3, ... among the examples with the same genus and group,
+//                      in the order of the data file (so add new examples at the end)
+// An entry may set "label" itself; otherwise it is built from genus and gap.
 // ---------------------------------------------------------------------------
 function baseLabel(r) {
-  if (!r.gap) return `${r.genus}.?`;
-  const sig = (r.signature || []).join("-");
-  return `${r.genus}.${r.gap[0]}-${r.gap[1]}${sig ? "." + sig : ""}`;
+  return `${r.genus}.${r.gap ? `${r.gap[0]}-${r.gap[1]}` : "?"}`;
 }
-// Examples that would share a label get .a, .b, ... in the order of the data file.
 function assignLabels(examples) {
-  const count = {}, seen = {};
-  examples.forEach(r => { const b = baseLabel(r); count[b] = (count[b] || 0) + 1; });
+  const seen = {};
   examples.forEach(r => {
     const b = baseLabel(r);
-    if (count[b] > 1) { seen[b] = (seen[b] || 0) + 1; r._label = `${b}.${String.fromCharCode(96 + seen[b])}`; }
-    else r._label = b;
+    seen[b] = (seen[b] || 0) + 1;
+    r._label = `${b}.${seen[b]}`;
   });
 }
-function labelOf(r) { return r.label || r._label || baseLabel(r); }
+function labelOf(r) { return r.label || r._label || `${baseLabel(r)}.1`; }
 // Group column: the symbol if there is one (C_n for cyclic groups), otherwise the GAP id.
 function groupHTML(r) {
   if (r.group) return `$${r.group}$`;
