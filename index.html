@@ -6,6 +6,7 @@
 <title>Vanishing locus of the Ceresa cycle</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/gate.js"></script>
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/contrib/auto-render.min.js"></script>
 <script defer src="data/examples.js"></script>
@@ -13,50 +14,8 @@
 <script defer src="assets/site.js"></script>
 <script defer src="assets/knowls.js"></script>
 <script defer src="assets/catalogue.js"></script>
-<script>document.documentElement.classList.add("locked");</script>
-<style>
-  html.locked body > :not(#gate) { display: none !important; }
-  #gate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg, #fbfaff); z-index: 9999; }
-  html:not(.locked) #gate { display: none; }
-  #gate form { display: flex; flex-direction: column; gap: .75rem; padding: 2rem; background: var(--panel, #fff); border: 1px solid var(--rule, #e7e2f3); border-radius: var(--r-lg, 20px); box-shadow: var(--shadow); font-family: var(--ui, sans-serif); color: var(--ink, #221c35); min-width: 16rem; }
-  #gate input, #gate button { font: inherit; padding: .5rem .75rem; border-radius: var(--r-md, 14px); border: 1px solid var(--rule, #e7e2f3); }
-  #gate button { background: var(--lavender, #5e44a8); color: #fff; border: none; cursor: pointer; }
-  #gate .err { color: var(--pink, #b8306f); min-height: 1.2em; margin: 0; font-size: .9em; }
-</style>
 </head>
 <body data-section="catalogue" data-defer-math="1">
-<div id="gate">
-  <form id="gate-form" autocomplete="off">
-    <label for="gate-pw">Enter password</label>
-    <input id="gate-pw" type="password" inputmode="numeric" autofocus>
-    <button type="submit">Enter</button>
-    <p class="err" id="gate-err"></p>
-  </form>
-</div>
-<script>
-(function () {
-  var HASH = "cb91409e37b7d68879a856ba38c6a048e131bad1bdbb6908ff46203cfc507244";
-  var KEY = "site-unlocked";
-  function unlock() { document.documentElement.classList.remove("locked"); }
-  if (sessionStorage.getItem(KEY) === HASH) { unlock(); return; }
-  async function sha256(t) {
-    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
-    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-  }
-  document.getElementById("gate-form").addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var input = document.getElementById("gate-pw");
-    if (await sha256(input.value) === HASH) {
-      sessionStorage.setItem(KEY, HASH);
-      unlock();
-    } else {
-      document.getElementById("gate-err").textContent = "Incorrect password";
-      input.value = "";
-      input.focus();
-    }
-  });
-})();
-</script>
 <header class="site"></header>
 <main>
   <h1 class="wide">UNDER CONSTRUCTION</h1>
