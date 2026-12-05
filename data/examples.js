@@ -19,6 +19,8 @@
 //   nonhyp      { proved: true, how: "why the curve is not hyperelliptic" }
 //   locus       for a family: { group, statement, source } saying exactly which members are torsion (or that none are)
 //   verified    what was recomputed on this site
+//   intro       optional opening paragraph of the example's own page (otherwise built from name and description)
+//   model       optional: where the equation comes from and what was checked about it
 //   proof, methods, computation, credit, year, notes, references     shown on the example's own page
 //   seed        true = not yet checked against the references; delete once checked
 //
@@ -516,6 +518,9 @@ window.CERESA_EXAMPLES = {
       "dimension": 0,
       "name": "Fricke–Macbeath curve",
       "description": "The unique Hurwitz curve of genus 7",
+      "intro": "The Fricke–Macbeath curve is the unique {{hurwitz-curve|Hurwitz curve}} of genus $7$: its {{automorphism-group|automorphism group}} $\\mathrm{PSL}_2(\\mathbb{F}_8)$, of order $504 = 84(g-1)$, attains the Hurwitz bound. It was found by Fricke and studied by Macbeath [Mac65].",
+      "equation": "1 + 7xy + 21x^2y^2 + 35x^3y^3 + 28x^4y^4 + 2x^7 + 2y^7 = 0",
+      "model": "Affine plane model of degree $8$, due to B. Brock. Checked on this site: the curve is irreducible over $\\mathbb{Q}$, its only singular points are $14$ ordinary double points (all affine; the two points at infinity are smooth), so its genus is $21 - 14 = 7$; it is invariant under $(x,y)\\mapsto(\\zeta_7 x, \\zeta_7^{-1}y)$ and $(x,y)\\mapsto(y,x)$. That it is the Fricke–Macbeath curve is taken from the literature, not checked here.",
       "genus": 7,
       "field": "$\\mathbb{Q}$",
       "gap": [
@@ -543,6 +548,7 @@ window.CERESA_EXAMPLES = {
       "year": "2020–2022",
       "notes": "Among Hurwitz curves with automorphism group $\\mathrm{PSL}_2(\\mathbb{F}_q)$, this is the only one satisfying the criterion. [QZ24, Thm 3.4.1]",
       "references": [
+        "Mac65",
         "QZ24",
         "BLLS"
       ],
@@ -1008,6 +1014,10 @@ window.CERESA_EXAMPLES = {
     },
     "Bea21": {
       "text": "A. Beauville, A non-hyperelliptic curve with torsion Ceresa class, C. R. Math. Acad. Sci. Paris 359 (2021)."
+    },
+    "Mac65": {
+      "text": "A. M. Macbeath, On a curve of genus 7, Proc. London Math. Soc. (3) 15 (1965), 527–542.",
+      "url": "https://doi.org/10.1112/plms/s3-15.1.527"
     },
     "BLLS": {
       "text": "D. Bisogno, W. Li, D. Litt and P. Srinivasan, Group-theoretic Johnson classes and a non-hyperelliptic curve with torsion Ceresa class."

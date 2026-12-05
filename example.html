@@ -30,55 +30,124 @@ document.addEventListener("DOMContentLoaded", async () => {
   const r = data.examples.find(x => x.id === id || labelOf(x) === id);
   if (!r) { main.innerHTML = `<h1>No such example</h1><p>There is no example called <code>${escapeHTML(id)}</code>. <a href="index.html">Back to the catalogue</a></p>`; return; }
 
-  const strip = s => String(s ?? "").replace(/\{\{[\w-]+\|?([^}]*)\}\}/g, "$1");
   document.title = `${labelOf(r)} | ${SITE.title}`;
+  const label = labelOf(r);
+  const sig = r.signature || [];
+  const g = Number(r.genus);
+  const isFamily = r.type === "family";
+  const NONE = '<span class="muted">Not recorded yet.</span>';
+  const link = x => `<a href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
+  const groupMath = r.group ? `$${r.group}$` : r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : "";
+  const sigMath = !r.gap ? "" : sig.length ? `$[\\,0;\\ ${sig.join(",\\,")}\\,]$` : `$[\\,${escapeHTML(r.genus)};\\ -\\,]$`;
+  // Rows "name: value" as in the LMFDB; rows with no value are left out.
+  const rows = list => {
+    const body = list.filter(([, v]) => v !== "" && v != null)
+      .map(([k, v]) => `<tr><td class="lm-key">${k}:</td><td>${v}</td></tr>`).join("");
+    return body ? `<table class="lm-rows">${body}</table>` : "";
+  };
+  const knowlHead = (id, text) => (window.CERESA_KNOWLS || {})[id]
+    ? `<a class="knowl" data-knowl="${id}" href="#" role="button">${text}</a>` : text;
+
+  const parent = r.parent && data.examples.find(x => x.id === r.parent.id);
+  const children = data.examples.filter(x => x.parent?.id === r.id);
   const refs = (r.references || []).map(k => {
     const ref = data.references[k] || { text: k };
     const t = escapeHTML(ref.text);
-    return `<li><span class="muted">[${escapeHTML(k)}]</span> ${ref.url ? `<a href="${escapeAttr(ref.url)}">${t}</a>` : t}</li>`;
+    return `<li><span class="lm-refkey">[${escapeHTML(k)}]</span> ${ref.url ? `<a href="${escapeAttr(ref.url)}">${t}</a>` : t}</li>`;
   }).join("");
-  const row = (k, v) => v ? `<tr><th>${k}:</th><td>${v}</td></tr>` : "";
-  const sig = r.signature || [];
-  const label = labelOf(r);
+  const intro = r.intro ? linkKnowls(r.intro)
+    : `${linkKnowls(r.name)}${r.description ? `: ${linkKnowls(r.description)}` : ""}.`;
+  const hurwitz = r.gap && r.gap[0] === 84 * (g - 1) ? ` $= 84(g-1)$, the ${knowlHead("hurwitz-curve", "Hurwitz bound")}` : "";
+  const lmfdb = lmfdbURL(r);
 
   main.innerHTML = `
-    <a class="back" href="index.html">← Catalogue</a>
-    <h1 class="wide">${escapeHTML(label)}${r.type === "family" ? ' <span class="tag">family</span>' : ""}</h1>
-    ${r.seed ? '<p class="notice">Not yet checked against the references by a maintainer.</p>' : ""}
+  <div class="lm">
+    <div class="lm-crumbs"><a href="index.html">Catalogue</a> → <a href="index.html?genus=${encodeURIComponent(r.genus)}#catalogue">Genus ${escapeHTML(r.genus)}</a> → ${escapeHTML(label)}</div>
+    <h1 class="lm-title">${isFamily ? "Family of genus " + escapeHTML(r.genus) + " curves" : "Genus " + escapeHTML(r.genus) + " curve"} ${escapeHTML(label)}</h1>
 
-    <h2>Curve information</h2>
-    <table class="info">
-      ${row("Name", linkKnowls(r.name))}
-      ${row(r.type === "family" ? "Equation of the family" : "Equation", r.equation ? `$${r.equation}$` : linkKnowls(r.description))}
-      ${row("Genus", escapeHTML(r.genus))}
-      ${row("Field of definition", linkKnowls(r.field))}
-      ${row("$\\mathrm{Aut}(C)$", r.group || r.gap ? groupHTML(r) : '<span class="muted">not recorded</span>')}
-      ${row("Group identifier", r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : "")}
-      ${row("Signature", r.gap ? (sig.length ? `$[\\,0;\\ ${sig.join(",\\,")}\\,]$` : `$[\\,${escapeHTML(r.genus)};\\ -\\,]$`) : "")}
-    </table>
+    <aside class="lm-side">
+      <section>
+        <h2>Properties</h2>
+        <table>
+          <tr><td class="lm-key">Label</td><td>${escapeHTML(label)}</td></tr>
+          ${r.name ? `<tr><td class="lm-key">Name</td><td>${linkKnowls(r.name)}</td></tr>` : ""}
+          <tr><td class="lm-key">Genus</td><td>$${escapeHTML(r.genus)}$</td></tr>
+          ${r.dimension != null ? `<tr><td class="lm-key">Dimension of the locus</td><td>$${r.dimension}$</td></tr>` : ""}
+          ${groupMath ? `<tr><td class="lm-key">$\\mathrm{Aut}(C)$</td><td>${groupMath}</td></tr>` : ""}
+          ${r.gap ? `<tr><td class="lm-key">Order of $\\mathrm{Aut}(C)$</td><td>$${r.gap[0]}$</td></tr>` : ""}
+          ${sigMath ? `<tr><td class="lm-key">Signature</td><td>${sigMath}</td></tr>` : ""}
+          <tr><td class="lm-key">Torsion in</td><td>${statusHTML(r.status, r.conjecture)}</td></tr>
+          <tr><td class="lm-key">Hyperelliptic</td><td>${r.nonhyp?.proved ? "no" : "not decided"}</td></tr>
+        </table>
+      </section>
+      ${parent || children.length || lmfdb ? `<section>
+        <h2>Related objects</h2>
+        <ul>
+          ${parent ? `<li>${escapeHTML(r.parent.relation || "From")} ${link(parent)}</li>` : ""}
+          ${children.map(c => `<li>${escapeHTML(c.parent.relation.replace(/ of$/i, ""))}: ${link(c)}</li>`).join("")}
+          ${lmfdb ? `<li><a href="${lmfdb}">LMFDB family ${escapeHTML(lmfdb.split("/").pop())}</a></li>` : ""}
+        </ul>
+      </section>` : ""}
+      <section>
+        <h2>Learn more</h2>
+        <ul>
+          <li><a href="conventions.html">Labels and conventions</a></li>
+          <li><a href="criteria.html">Vanishing criteria</a></li>
+          <li><a href="non-hyperelliptic.html">Testing non-hyperellipticity</a></li>
+          <li><a href="${issueURL("correction.yml", "Correction: " + label)}">Suggest a correction</a></li>
+        </ul>
+      </section>
+    </aside>
 
-    <h2>Ceresa cycle</h2>
-    <table class="info">
-      ${row("Torsion in", statusHTML(r.status) + (r.conjecture ? ` assuming the ${escapeHTML(r.conjecture)}` : ""))}
-      ${row("Decided by", decidedHTML(r, data.examples))}
-      ${r.locus ? row(`<span id="locus">Criterion in the ${escapeHTML(r.locus.group)}</span>`, `${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}`) : ""}
-      ${row("Proof", r.proof ? linkKnowls(r.proof) : "")}
-      ${row("Methods", (r.methods || []).map(linkKnowls).join("; "))}
-      ${row("Proved by", r.credit ? escapeHTML(r.credit) + (r.year ? ` (${escapeHTML(r.year)})` : "") : "")}
-    </table>
+    <div class="lm-body">
+      ${r.seed ? '<p class="lm-notice">Not yet checked against the references by a maintainer.</p>' : ""}
+      <p>${intro}</p>
 
-    <h2>Other data</h2>
-    <table class="info">
-      ${row("Hyperelliptic", r.nonhyp?.proved ? `no. ${linkKnowls(r.nonhyp.how || "")}` : '<span class="muted">not yet decided</span>')}
-      ${row("Computation", r.computation ? linkKnowls(r.computation) : "")}
-      ${row("Checked on this site", r.verified ? linkKnowls(r.verified) : "")}
-      ${row("Notes", r.notes ? linkKnowls(r.notes) : "")}
-      ${row("LMFDB", lmfdbURL(r) ? `<a href="${lmfdbURL(r)}">family ${escapeHTML(lmfdbURL(r).split("/").pop())}</a>` : "")}
-    </table>
+      <h2>Equation</h2>
+      ${r.equation ? `<div class="lm-eq">$$${r.equation}$$</div>` : r.description ? `<p>${linkKnowls(r.description)}</p>` : `<p>${NONE}</p>`}
+      ${r.model ? `<p class="lm-small">${linkKnowls(r.model)}</p>` : ""}
 
-    <h2>References</h2>
-    <ul class="refs">${refs || '<li class="muted">None listed.</li>'}</ul>
-    <p class="small"><a href="${issueURL("correction.yml", "Correction: " + label)}">Suggest a correction to this page</a></p>`;
+      <h2>Invariants</h2>
+      ${rows([
+        ["Genus", `$g = ${escapeHTML(r.genus)}$`],
+        ["Dimension of the locus", r.dimension != null ? `$${r.dimension}$` + (r.dimension === 0 ? (isFamily ? " (finitely many curves)" : " (a single curve)") : ` (${isFamily ? "a family" : "a curve"} in a ${r.dimension}-dimensional locus of $\\mathcal{M}_{${escapeHTML(r.genus)}}$)`) : ""],
+        ["Field of definition", linkKnowls(r.field)],
+      ])}
+
+      <h2>${knowlHead("automorphism-group", "Automorphism group")}</h2>
+      ${r.gap || r.group ? rows([
+        ["$\\mathrm{Aut}(C)$", groupMath ? `$\\simeq$ ${groupMath}` : ""],
+        ["GAP identifier", r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : ""],
+        ["Order", r.gap ? `$${r.gap[0]}$${hurwitz}` : ""],
+        ["Signature", sigMath ? `${sigMath} &nbsp;<span class="muted">(quotient genus, orders of the branch points of $C\\to C/\\mathrm{Aut}(C)$)</span>` : ""],
+        ["LMFDB", lmfdb ? `<a href="${lmfdb}">family ${escapeHTML(lmfdb.split("/").pop())}</a>` : ""],
+      ]) + (isFamily ? '<p class="lm-small">For a family, the group and signature are those of the general member.</p>' : "")
+        : `<p>${NONE}${parent ? ` This curve is ${escapeHTML((r.parent.relation || "from").toLowerCase())} ${link(parent)}.` : ""}</p>`}
+
+      <h2>${knowlHead("hyperelliptic", "Non-hyperellipticity")} proof</h2>
+      <p>${r.nonhyp?.proved ? linkKnowls(r.nonhyp.how) : '<span class="muted">Not yet proved.</span>'}</p>
+
+      <h2>Proof of vanishing</h2>
+      ${rows([
+        ["Torsion in", statusHTML(r.status) + (r.conjecture ? ` assuming the ${escapeHTML(r.conjecture)}` : "")],
+        ["Decided by", decidedHTML(r, data.examples).replace(/class="label" /g, "")],
+        ["Proved by", r.credit ? escapeHTML(r.credit) + (r.year ? ` (${escapeHTML(r.year)})` : "") : ""],
+      ])}
+      ${r.proof ? `<p>${linkKnowls(r.proof)}</p>` : ""}
+      ${r.locus ? `<p id="locus"><b>Criterion in the ${escapeHTML(r.locus.group)}.</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
+      ${r.computation ? `<p><b>Computation.</b> ${linkKnowls(r.computation)}</p>` : ""}
+      ${(r.methods || []).length ? `<p><b>Methods.</b> ${(r.methods).map(linkKnowls).join("; ")}.</p>` : ""}
+
+      <h2>Additional information</h2>
+      ${[r.notes && `<p>${linkKnowls(r.notes)}</p>`,
+         r.verified && `<p><b>Checked on this site.</b> ${linkKnowls(r.verified)}</p>`,
+         children.length && `<p>${children.map(c => `${link(c)} is a ${escapeHTML(c.parent.relation.replace(/ of$/i, "").toLowerCase())} of this curve.`).join(" ")}</p>`,
+        ].filter(Boolean).join("") || `<p class="muted">None.</p>`}
+
+      <h2>References</h2>
+      <ul class="lm-refs">${refs || '<li class="muted">None listed.</li>'}</ul>
+    </div>
+  </div>`;
   typeset(main);
 });
 </script>

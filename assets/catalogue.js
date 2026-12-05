@@ -167,6 +167,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("q").addEventListener("input", render);
   document.getElementById("genus")?.addEventListener("change", e => { state.genus = e.target.value; render(); });
+  // index.html?genus=7 opens the catalogue filtered to that genus (used by the example pages).
+  const askedGenus = new URLSearchParams(location.search).get("genus");
+  const genusSelect = document.getElementById("genus");
+  if (askedGenus && genusSelect && [...genusSelect.options].some(o => o.value === askedGenus)) {
+    genusSelect.value = state.genus = askedGenus;
+  }
   // Download everything as a JSON file.
   document.getElementById("download").addEventListener("click", e => {
     e.preventDefault();
