@@ -391,3 +391,15 @@ ul.refs.page-refs li { margin: .4rem 0; }
 .search .invalid { border-color: var(--pink); background: var(--pink-soft); }
 .search-error { color: var(--pink); font-size: .78rem; min-height: 0; }
 .search-error:empty { display: none; }
+
+/* ---------- One text size for the whole site: that of the example pages (15.2px) ---------- */
+body { font-size: 15.2px; line-height: 1.5; }
+.katex { font-size: 1.1em; }
+main h1 { font-size: 28.8px; line-height: 1.2; }
+main h2 { font-size: 18.24px; line-height: 1.4; margin: 1.4rem 0 .6rem; }
+main h3 { font-size: 15.2px; }
+.lede, .purpose, .knowl-box, .recs p, .recs li > *, .chips li, .thm, table.info, table.info th,
+#tbl, table.plain, .notice, .search-intro { font-size: 15.2px; }
+.proof { font-size: 15.2px; }
+.search[hidden] { display: none; }
+#search-toggle + * { margin: 0; }

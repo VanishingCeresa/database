@@ -141,6 +141,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     && (!fixedLocus || r.locus));
 
   root.innerHTML = `
+    <div class="controls">
+      <button type="button" class="chip" id="search-toggle" aria-controls="search" aria-expanded="true">Hide search</button>
+      <details class="colpick">
+        <summary class="chip">Columns</summary>
+        <div class="colpick-menu" role="group" aria-label="Columns to show">
+          ${COLUMNS.filter(c => !c.fixed).map(c => `<label><input type="checkbox" data-col="${c.id}"> ${c.head}</label>`).join("")}
+          <button type="button" class="colpick-all">Show all</button>
+        </div>
+      </details>
+    </div>
     <form class="search" id="search" autocomplete="off">
       <p class="search-intro">The objects returned will satisfy all of the constraints that you enter.</p>
       <div class="search-grid">
@@ -155,15 +165,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       </div>
       <button type="reset" class="chip">Clear all</button>
     </form>
-    <div class="controls">
-      <details class="colpick">
-        <summary class="chip">Columns</summary>
-        <div class="colpick-menu" role="group" aria-label="Columns to show">
-          ${COLUMNS.filter(c => !c.fixed).map(c => `<label><input type="checkbox" data-col="${c.id}"> ${c.head}</label>`).join("")}
-          <button type="button" class="colpick-all">Show all</button>
-        </div>
-      </details>
-    </div>
     <div class="summary">
       <span id="count"></span>
       <span class="muted">Click a column header to sort, and a row to open the example.</span>
@@ -252,12 +253,34 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.addEventListener("click", e => { if (picker.open && !picker.contains(e.target)) picker.open = false; });
   applyColumns();
 
+  // The search form can be hidden; the choice is remembered in this browser.
+  // While it is hidden, the button says how many constraints still apply.
+  const toggle = root.querySelector("#search-toggle");
+  const SEARCH_KEY = "ceresa-search-hidden";
+  function updateToggle() {
+    const open = !form.hidden;
+    const active = [...form.querySelectorAll("[name]")].filter(el => el.value.trim()).length;
+    toggle.textContent = open ? "Hide search" : `Show search${active ? ` (${active} constraint${active > 1 ? "s" : ""} active)` : ""}`;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.classList.toggle("on", !open && active > 0);
+  }
+  toggle.addEventListener("click", () => {
+    form.hidden = !form.hidden;
+    try { localStorage.setItem(SEARCH_KEY, form.hidden ? "1" : ""); } catch (e) {}
+    updateToggle();
+  });
+  try { form.hidden = localStorage.getItem(SEARCH_KEY) === "1"; } catch (e) {}
+  form.addEventListener("input", updateToggle);
+  form.addEventListener("change", updateToggle);
+  form.addEventListener("reset", () => setTimeout(updateToggle));
+
   form.addEventListener("input", render);
   form.addEventListener("change", render);
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("reset", () => setTimeout(render));
   // index.html?genus=7 (or any other field name) opens the catalogue with that field filled in.
   new URLSearchParams(location.search).forEach((v, k) => { const el = form.querySelector(`[name="${k}"]`); if (el) el.value = v; });
+  updateToggle();
   // Download everything as a JSON file.
   document.getElementById("download").addEventListener("click", e => {
     e.preventDefault();
