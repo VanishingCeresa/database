@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   root.innerHTML = `
     <div class="controls">
-      <button type="button" class="chip" id="search-toggle" aria-controls="search" aria-expanded="true">Hide search</button>
+      <button type="button" class="chip" id="search-toggle" aria-controls="search" aria-expanded="false">Search</button>
       <details class="colpick">
         <summary class="chip">Columns</summary>
         <div class="colpick-menu" role="group" aria-label="Columns to show">
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
       </details>
     </div>
-    <form class="search" id="search" autocomplete="off">
+    <form class="search" id="search" autocomplete="off" hidden>
       <p class="search-intro">The objects returned will satisfy all of the constraints that you enter.</p>
       <div class="search-grid">
         ${SEARCH_FIELDS.filter(f => !(f.id === "genus" && fixedGenus) && !(f.id === "status" && fixedStatus)).map(f => `
@@ -253,23 +253,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.addEventListener("click", e => { if (picker.open && !picker.contains(e.target)) picker.open = false; });
   applyColumns();
 
-  // The search form can be hidden; the choice is remembered in this browser.
+  // The search form is hidden until the Search button is clicked.
   // While it is hidden, the button says how many constraints still apply.
   const toggle = root.querySelector("#search-toggle");
-  const SEARCH_KEY = "ceresa-search-hidden";
   function updateToggle() {
     const open = !form.hidden;
     const active = [...form.querySelectorAll("[name]")].filter(el => el.value.trim()).length;
-    toggle.textContent = open ? "Hide search" : `Show search${active ? ` (${active} constraint${active > 1 ? "s" : ""} active)` : ""}`;
+    toggle.textContent = `Search${!open && active ? ` (${active} constraint${active > 1 ? "s" : ""} active)` : ""}`;
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.classList.toggle("on", !open && active > 0);
+    toggle.classList.toggle("on", open || active > 0);
   }
   toggle.addEventListener("click", () => {
     form.hidden = !form.hidden;
-    try { localStorage.setItem(SEARCH_KEY, form.hidden ? "1" : ""); } catch (e) {}
     updateToggle();
+    if (!form.hidden) form.querySelector("input")?.focus();
   });
-  try { form.hidden = localStorage.getItem(SEARCH_KEY) === "1"; } catch (e) {}
   form.addEventListener("input", updateToggle);
   form.addEventListener("change", updateToggle);
   form.addEventListener("reset", () => setTimeout(updateToggle));
