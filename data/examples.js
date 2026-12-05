@@ -1014,21 +1014,24 @@ window.CERESA_EXAMPLES = {
       "url": "https://arxiv.org/abs/2603.01445"
     },
     "Bea21": {
-      "text": "A. Beauville, A non-hyperelliptic curve with torsion Ceresa class, C. R. Math. Acad. Sci. Paris 359 (2021)."
+      "text": "A. Beauville, A non-hyperelliptic curve with torsion Ceresa class, C. R. Math. Acad. Sci. Paris 359 (2021).",
+      "url": "https://www.numdam.org/articles/10.5802/crmath.226/"
     },
     "Mac65": {
       "text": "A. M. Macbeath, On a curve of genus 7, Proc. London Math. Soc. (3) 15 (1965), 527–542.",
       "url": "https://doi.org/10.1112/plms/s3-15.1.527"
     },
     "BGG93": {
-      "text": "E. Bujalance, J. M. Gamboa and G. Gromadzki, The full automorphism groups of hyperelliptic Riemann surfaces, Manuscripta Math. 79 (1993), 267–282."
+      "text": "E. Bujalance, J. M. Gamboa and G. Gromadzki, The full automorphism groups of hyperelliptic Riemann surfaces, Manuscripta Math. 79 (1993), 267–282.",
+      "url": "https://link.springer.com/article/10.1007/BF02568345"
     },
     "BLLS": {
       "text": "D. Bisogno, W. Li, D. Litt and P. Srinivasan, Group-theoretic Johnson classes and a non-hyperelliptic curve with torsion Ceresa class.",
       "url": "https://epiga.episciences.org/11131"
     },
     "BS23": {
-      "text": "A. Beauville and C. Schoen, A non-hyperelliptic curve with torsion Ceresa cycle modulo algebraic equivalence, IMRN (2023)."
+      "text": "A. Beauville and C. Schoen, A non-hyperelliptic curve with torsion Ceresa cycle modulo algebraic equivalence, IMRN (2023).",
+      "url": "https://academic.oup.com/imrn/article-abstract/2023/5/3671/6462322"
     },
     "ELS24": {
       "text": "J. Ellenberg, A. Logan and P. Srinivasan, Certifying nontriviality of Ceresa classes of curves.",
