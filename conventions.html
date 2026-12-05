@@ -24,9 +24,11 @@
     <li><span class="pill chow">Chow group</span> torsion modulo rational equivalence (so also in the Griffiths group).</li>
     <li><span class="pill griffiths">Griffiths group</span> torsion modulo algebraic equivalence.</li>
     <li><span class="pill conditional">Conditional</span> torsion assuming a conjecture, named in the entry.</li>
-    <li><span class="label">3.48-33.1</span> A label is genus, group identifier, number. The group identifier is the GAP id
-      $[48,33]$ of the automorphism group (written $?$ when it is not recorded), and the number counts the examples with that genus
-      and group: $1, 2, 3, \dots$</li>
+    <li><span class="label">3.48-33.11</span> A label is genus, group identifier, kind and number. The group identifier is the GAP id
+      $[48,33]$ of the automorphism group (written $?$ when it is not recorded). The kind is $1$ when a criterion applies to the
+      curve directly, and $0$ when the curve is a quotient of another example; then the group identifier is that of the curve it
+      is a quotient of, so <span class="label">3.504-156.01</span> is a genus $3$ quotient of the Fricke–Macbeath curve, whose
+      group is $[504,156]$. The number counts the examples with the same genus, group and kind: $1, 2, 3, \dots$</li>
     <li>The $\mathrm{Aut}(C)$ column shows the group's symbol when it has one ($C_n$ is the cyclic group of order $n$), and its GAP id otherwise.</li>
   </ul>
 </main>

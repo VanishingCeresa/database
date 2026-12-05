@@ -129,24 +129,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ---------------------------------------------------------------------------
 // Labels and groups.
-//   label            = genus.groupidentifier.number      e.g. 3.48-33.1
-//   group identifier = GAP id [N,i] of Aut(C) written N-i ("?" when it is not recorded)
-//   number           = 1, 2, 3, ... among the examples with the same genus and group,
+//   label            = genus.groupidentifier.kind number      e.g. 3.48-33.11, 3.504-156.01
+//   group identifier = GAP id [N,i] written N-i: of Aut(C) itself, or for a quotient, of the
+//                      automorphism group of the curve it is a quotient of ("?" when not recorded)
+//   kind             = 0 for a quotient of another example ("parent" with relation "Quotient of"),
+//                      1 for a direct application of a criterion
+//   number           = 1, 2, 3, ... among the examples with the same genus, group and kind,
 //                      in the order of the data file (so add new examples at the end)
-// An entry may set "label" itself; otherwise it is built from genus and gap.
+// An entry may set "label" itself; otherwise it is built as above.
 // ---------------------------------------------------------------------------
-function baseLabel(r) {
-  return `${r.genus}.${r.gap ? `${r.gap[0]}-${r.gap[1]}` : "?"}`;
+const isQuotient = r => /^quotient/i.test(r.parent?.relation || "");
+function baseLabel(r, examples) {
+  const source = isQuotient(r) ? (examples || []).find(x => x.id === r.parent.id) : r;
+  const gap = source?.gap;
+  return `${r.genus}.${gap ? `${gap[0]}-${gap[1]}` : "?"}.${isQuotient(r) ? 0 : 1}`;
 }
 function assignLabels(examples) {
   const seen = {};
   examples.forEach(r => {
-    const b = baseLabel(r);
+    const b = baseLabel(r, examples);
     seen[b] = (seen[b] || 0) + 1;
-    r._label = `${b}.${seen[b]}`;
+    r._label = `${b}${seen[b]}`;
   });
 }
-function labelOf(r) { return r.label || r._label || `${baseLabel(r)}.1`; }
+function labelOf(r) { return r.label || r._label || `${baseLabel(r)}1`; }
 // Group column: the symbol if there is one (C_n for cyclic groups), otherwise the GAP id.
 function groupHTML(r) {
   if (r.group) return `$${r.group}$`;
