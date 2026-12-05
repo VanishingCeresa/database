@@ -366,3 +366,6 @@ ul.refs { padding-left: 1.2rem; }
 .lm-refs li { margin: .35rem 0; }
 .lm-refkey { color: #666; }
 
+
+/* A result reached by a link (e.g. non-hyperelliptic.html#qz-cor-3-1-2) is briefly highlighted. */
+.thm:target { outline: 3px solid var(--lavender); outline-offset: 2px; scroll-margin-top: 1.5rem; }

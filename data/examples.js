@@ -537,7 +537,7 @@ window.CERESA_EXAMPLES = {
       "criterion": "Qiu–Zhang",
       "nonhyp": {
         "proved": true,
-        "how": "$|\\mathrm{Aut}(C)| = 504 > \\max\\{8(g+1),\\,120\\} = 120$, so $C$ is not hyperelliptic by [QZ24, Lemma 3.1.1]. Also, {{hurwitz-curve|Hurwitz curves}} are never hyperelliptic [QZ24, Cor. 3.1.2]."
+        "how": "The Fricke–Macbeath curve is a {{hurwitz-curve|Hurwitz curve}}, so it is not hyperelliptic by <a href=\"non-hyperelliptic.html#qz-cor-3-1-2\">[QZ24, Cor. 3.1.2]</a>."
       },
       "proof": "$H^1(C)$ is twice a cuspidal representation of $\\mathrm{PGL}_2(\\mathbb{F}_8)$, and its triple tensor power has no invariants (also found by Bisogno–Li–Litt–Srinivasan). The Qiu–Zhang criterion gives vanishing of the {{modified-diagonal|modified diagonal cycle}}.",
       "methods": [

@@ -10,7 +10,7 @@ const STATUS_PAGE = { chow: "chow.html", griffiths: "griffiths.html", conditiona
 const GENUS_PAGE = { 3: "genus3.html" };   // add  4: "genus4.html"  once that page exists
 
 const stripKnowls = s => String(s ?? "").replace(/\{\{[\w-]+\|?([^}]*)\}\}/g, "$1");
-const plainText = s => stripKnowls(s).replace(/[$\\{}]/g, "").toLowerCase();
+const plainText = s => stripKnowls(s).replace(/<[^>]*>/g, "").replace(/[$\\{}]/g, "").toLowerCase();
 const genusOf = r => Number(r.genus);
 const DASH = '<span class="muted" title="not recorded">–</span>';
 
