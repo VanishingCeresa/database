@@ -234,5 +234,8 @@ function gonalityHTML(r) {
 function decidedHTML(r, examples) {
   const p = r.parent && examples.find(x => x.id === r.parent.id);
   if (!p) return escapeHTML(r.criterion);
-  return `${escapeHTML(r.parent.relation || "From")} <a class="label" href="example.html?id=${encodeURIComponent(p.id)}">${escapeHTML(labelOf(p))}</a>`;
+  const rel = `${escapeHTML(r.parent.relation || "From")} <a class="label" href="example.html?id=${encodeURIComponent(p.id)}">${escapeHTML(labelOf(p))}</a>`;
+  // A member of a family is decided by a criterion: show it, with the family in brackets.
+  if (!isQuotient(r) && r.criterion) return `${escapeHTML(r.criterion)} (${rel.replace(/^M/, "m")})`;
+  return rel;
 }
