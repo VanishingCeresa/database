@@ -73,6 +73,8 @@ The kind is `0` for a direct application of a criterion and `1` for a quotient o
 GAP id of the curve it is a quotient of, e.g. `3.504-156.11` for the genus 3 quotient of the
 Fricke–Macbeath curve. The numbers 1, 2, 3, ... count examples with the same genus, group and kind in the
 order of the data file, so add new examples at the end to keep existing labels unchanged.
+When the criterion is one for Shimura curves (its name contains "Shimura"), the group identifier is
+`S` instead of a GAP id, e.g. `3.S.01`.
 The rule is `assignLabels` in `assets/site.js`.
 To give one example a different label, add `"label": "..."` to it.
 

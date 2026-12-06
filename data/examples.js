@@ -2,6 +2,7 @@
 //
 // Each example:
 //   id          short name used in the page address (example.html?id=...); never change it once published
+//   field       field of definition; $\overline{\mathbb{Q}}$ when the exact number field is not known
 //   added       date the example was added, "YYYY-MM-DD"; it carries a NEW badge for 3 months
 //   type        "curve" or "family"
 //   name, equation (TeX) or description (plain text), field    shown on the example's own page
@@ -169,7 +170,7 @@ window.CERESA_EXAMPLES = {
       "name": "Genus 3 quotient of the Fricke–Macbeath curve",
       "description": "Quotient of the Fricke–Macbeath curve by an involution",
       "genus": 3,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": null,
       "signature": [],
       "status": "chow",
@@ -382,7 +383,7 @@ window.CERESA_EXAMPLES = {
       "dimension": 1,
       "name": "A one-parameter family with $S_3 \\times S_3$ symmetry",
       "genus": 4,
-      "field": "number fields",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         36,
         10
@@ -427,7 +428,7 @@ window.CERESA_EXAMPLES = {
         "value": 4,
         "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
       },
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         160,
         234
@@ -546,7 +547,7 @@ window.CERESA_EXAMPLES = {
         "value": 4,
         "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
       },
-      "field": "number fields",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         32,
         27
@@ -1093,7 +1094,7 @@ window.CERESA_EXAMPLES = {
       "name": "The member of the $D_9$ family with automorphism group $[72,15]$",
       "description": "Special member of the one-parameter $D_9$ family whose automorphism group has order 72",
       "genus": 6,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         72,
         15
@@ -1134,7 +1135,7 @@ window.CERESA_EXAMPLES = {
       "name": "The member of the $D_{12}$ family with automorphism group $[48,15]$",
       "description": "Special member of the one-parameter $D_{12}$ family whose automorphism group has order 48",
       "genus": 6,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         48,
         15
@@ -1176,7 +1177,7 @@ window.CERESA_EXAMPLES = {
       "name": "The member of the $D_{15}$ family with automorphism group $[60,8]$",
       "description": "Special member of the one-parameter $D_{15}$ family whose automorphism group has order 60",
       "genus": 8,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         60,
         8
@@ -1217,7 +1218,7 @@ window.CERESA_EXAMPLES = {
       "name": "A component of the {{shimura-curve|Shimura curve}} $Y(8,3)$",
       "description": "A geometric component of the Shimura curve $Y(8,3)$, isomorphic to $Y(8,3)/\\langle w_2\\rangle$",
       "genus": 4,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         24,
         12
@@ -1262,7 +1263,7 @@ window.CERESA_EXAMPLES = {
         "value": 4,
         "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
       },
-      "field": "number field",
+      "field": "$\\mathbb{Q}$",
       "gap": [
         16,
         14
@@ -1313,7 +1314,7 @@ window.CERESA_EXAMPLES = {
         "value": 4,
         "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
       },
-      "field": "number field",
+      "field": "$\\mathbb{Q}$",
       "gap": [
         16,
         14
@@ -1639,7 +1640,7 @@ window.CERESA_EXAMPLES = {
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,28]$",
       "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,28)$",
       "genus": 5,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         32,
         28
@@ -1676,7 +1677,7 @@ window.CERESA_EXAMPLES = {
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,27]$",
       "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,27)$",
       "genus": 5,
-      "field": "number field",
+      "field": "$\\overline{\\mathbb{Q}}$",
       "gap": [
         32,
         27
