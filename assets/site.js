@@ -231,6 +231,32 @@ function gonalityHTML(r) {
   if (!g) return "";
   return `$${g.value}$${g.how ? ` &nbsp;<span class="muted">(${linkKnowls(g.how)})</span>` : ""}`;
 }
+// Short names of the criteria for the catalogue table (the full name is shown on hover and on the example page).
+const CRITERION_ABBREV = [
+  [/^Qiu–Zhang \(Shimura curves\)/, "QZ (Shimura)"], [/^Qiu–Zhang/, "QZ"],
+  [/^Qiu \(modular curves\)/, "Q (modular)"], [/^Qiu \(Shimura curves\)/, "Q (Shimura)"],
+  [/^Laga–Shnidman, Theorem C/, "LS (C)"], [/^Laga–Shnidman, bielliptic criterion/, "LS (bielliptic)"], [/^Laga–Shnidman/, "LS"],
+  [/^Lilienfeldt–Shnidman/, "LiSh"], [/^Laterveer/, "Lat"],
+];
+function abbrevCriterion(c) {
+  for (const [re, short] of CRITERION_ABBREV) if (re.test(c)) return c.replace(re, short);
+  return c;
+}
+const labelLink = (x, cls = "label") => `<a class="${cls}" href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
+// Every criterion deciding r, abbreviated: the main one, then those of r.proofs (in the order of the entry).
+function decidedShortHTML(r, examples) {
+  const find = id => examples.find(x => x.id === id);
+  const items = [];
+  const one = (criterion, via) => {
+    if (via && find(via)) return `quotient of ${labelLink(find(via))}`;
+    return `<span title="${escapeAttr(criterion)}">${escapeHTML(abbrevCriterion(criterion))}</span>`;
+  };
+  const p = r.parent && find(r.parent.id);
+  if (p && isQuotient(r)) items.push(`quotient of ${labelLink(p)}`);
+  else if (r.criterion) items.push(one(r.criterion) + (p ? ` (${escapeHTML((r.parent.relation || "from").toLowerCase())} ${labelLink(p)})` : ""));
+  (r.proofs || []).forEach(x => items.push(one(x.criterion || "", x.via) + (x.status && x.status !== r.status ? `<sup title="torsion only in the ${escapeAttr(x.status)} sense">*</sup>` : "")));
+  return items.join(", ");
+}
 function decidedHTML(r, examples) {
   const p = r.parent && examples.find(x => x.id === r.parent.id);
   if (!p) return escapeHTML(r.criterion);

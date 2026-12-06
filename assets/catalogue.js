@@ -40,7 +40,7 @@ const COLUMNS = [
   { id: "signature", head: "Signature" },
   { id: "status",    head: "Torsion in",           key: "status" },
   { id: "nonhyp",    head: "Non-hyp.",             cls: "ctr",       title: "Proved non-hyperelliptic" },
-  { id: "criterion", head: "Decided by",           key: "criterion" },
+  { id: "criterion", head: "Decided by",           key: "criterion", title: "Every criterion that decides the example. QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman, LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * = only a weaker conclusion" },
 ];
 const COLS_KEY = "ceresa-hidden-columns";
 
@@ -107,7 +107,7 @@ function fieldTest(id, text, all) {
     case "criterion":
       if (t === "@quotient") return r => isQuotient(r);
       if (t === "@member") return r => !!r.parent && !isQuotient(r);
-      return r => plainText(r.criterion) === plainText(t);
+      return r => [r.criterion, ...(r.proofs || []).map(p => p.criterion)].some(c => plainText(c) === plainText(t));
     case "keyword": {
       const words = t.toLowerCase().split(/\s+/);
       return r => {
@@ -120,7 +120,7 @@ function fieldTest(id, text, all) {
 }
 // Options of the "Decided by" field: every criterion in the data, then the two relations to another example.
 function criterionOptions(rows) {
-  const names = [...new Set(rows.map(r => r.criterion).filter(c => c && !/^quotient of/i.test(c)))].sort((a, b) => a.localeCompare(b));
+  const names = [...new Set(rows.flatMap(r => [r.criterion, ...(r.proofs || []).map(p => p.criterion)]).filter(c => c && !/^quotient of/i.test(c)))].sort((a, b) => a.localeCompare(b));
   const opts = [["", "any"], ...names.map(n => [n, n])];
   if (rows.some(r => isQuotient(r))) opts.push(["@quotient", "Quotient of another example"]);
   if (rows.some(r => r.parent && !isQuotient(r))) opts.push(["@member", "Member of a family"]);
@@ -188,7 +188,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           : `<th data-col="${c.id}" class="nosort${c.cls ? " " + c.cls : ""}"${c.title ? ` title="${c.title}"` : ""}>${c.head}</th>`).join("")}</tr></thead>
         <tbody></tbody>
       </table>
-    </div>`;
+    </div>
+    <p class="muted legend">Decided by: QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman (criteria (A), (B), Theorem C), LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * marks a proof giving only a weaker conclusion (e.g. torsion in the Griffiths group).</p>`;
   const tbody = root.querySelector("tbody");
   const state = { key: "label", dir: 1 };
   const form = root.querySelector("#search");
@@ -229,7 +230,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <td data-col="signature">${signatureHTML(r)}</td>
         <td data-col="status">${statusHTML(r.status, r.conjecture)}${r.locus ? `<a class="tag" href="example.html?id=${encodeURIComponent(r.id)}#locus" title="${escapeAttr("There is a criterion for the " + r.locus.group)}">criterion</a>` : ""}</td>
         <td data-col="nonhyp" class="ctr">${r.nonhyp?.proved ? `<span class="tick" title="${escapeAttr("Proved non-hyperelliptic. " + plainText(r.nonhyp.how))}">✓</span>` : DASH}</td>
-        <td data-col="criterion">${decidedHTML(r, all)}</td>
+        <td data-col="criterion">${decidedShortHTML(r, all)}</td>
       </tr>`).join("") || `<tr><td colspan="${COLUMNS.length}" class="muted">No examples satisfy all of these constraints. <a href="submit.html">Submit one</a>.</td></tr>`;
     document.getElementById("count").textContent = `Showing ${out.length} of ${rows.length} example${rows.length === 1 ? "" : "s"}`;
     root.querySelectorAll("th[data-key] .arrow").forEach(a => a.textContent = "");

@@ -403,3 +403,4 @@ main h3 { font-size: 17.5px; }
 .proof { font-size: 15.2px; }
 .search[hidden] { display: none; }
 #search-toggle + * { margin: 0; }
+#catalogue .legend { text-align: center; font-size: .9em; margin-top: .6rem; }

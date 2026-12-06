@@ -148,6 +148,7 @@ window.CERESA_EXAMPLES = {
         },
         {
           "criterion": "Quotient of the genus 9 curve",
+          "via": "genus9-cyclic-quartic",
           "status": "chow",
           "text": "It is a quotient of the <a href=\"example.html?id=genus9-cyclic-quartic\">genus 9 curve</a> (see Quotients and families), whose modified diagonal cycle vanishes, and vanishing passes to quotients by pushforward."
         },
