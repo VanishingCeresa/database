@@ -313,9 +313,10 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "This is the largest automorphism group in genus 4.",
+      "notes": "This is the largest automorphism group in genus 4. It is also a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.5].",
       "references": [
-        "QZ24"
+        "QZ24",
+        "Q"
       ],
       "seed": true,
       "verified": "Recomputed on this site with ceresa_check.py: $G=S_5$, signature $(2,4,5)$: $A=0$, and non-hyperelliptic."
@@ -468,8 +469,10 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
+      "notes": "This curve is the modular curve $X_0(72)$ [Q, Ex. 4.2.4]. Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
       "references": [
-        "QZ24"
+        "QZ24",
+        "Q"
       ],
       "seed": true
     },
@@ -1256,6 +1259,36 @@ window.CERESA_EXAMPLES = {
       "references": [
         "Q",
         "Lat23"
+      ],
+      "seed": true
+    },
+    {
+      "id": "x0-54",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular curve $X_0(54)$",
+      "description": "The classical modular curve $X_0(54)$, of genus 4",
+      "genus": 4,
+      "field": "$\\mathbb{Q}$",
+      "gap": null,
+      "signature": [],
+      "status": "chow",
+      "criterion": "Qiu (modular curves)",
+      "nonhyp": {
+        "proved": true,
+        "how": "$X_0(54)$ is not in Ogg's list of hyperelliptic curves $X_0(N)$ [Q, (4.4)]."
+      },
+      "proof": "Qiu shows that the {{modified-diagonal|modified diagonal cycle}} vanishes in the Chow group by checking that no triple of automorphic representations occurring in $H^1$ admits an invariant trilinear form; for $N=54$ this is [Q, Example 4.1.9]. By [Q, Theorem 4.2.1], $X_0(54)$ and $X_0(72)$ are the only non-hyperelliptic curves $X_0(N)$ with this property.",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations"
+      ],
+      "credit": "C. Qiu",
+      "year": "2023–2025",
+      "verified": "Checked on this site: the model $y^3 = x^6 - 1$ given in [Q, Ex. 4.2.3] is not $X_0(54)$. Indeed $J_0(54)$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$, and $E_{54a}$, $E_{54b}$ have $j = 9261/8$, which is not an integer, so they have no CM; but $y^3 = x^6 - 1$ is a quotient of the Fermat sextic, so its Jacobian has CM.",
+      "notes": "<b>Automorphism group not recorded.</b> [Q, Ex. 4.2.3] states $\\mathrm{Aut}(X_0(54)_{\\mathbb{C}}) \\cong C_6 \\times S_3$ (GAP $[36,12]$). That is exactly the automorphism group of $y^3 = x^6 - 1$, which is not $X_0(54)$ (see above), so it is left open here until it is checked. No equation is given for the same reason.",
+      "references": [
+        "Q"
       ],
       "seed": true
     }
