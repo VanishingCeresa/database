@@ -77,7 +77,7 @@ const SEARCH_FIELDS = [
   { id: "signature", name: "Signature",          hint: "2,3,7 (orders of the branch points)" },
   { id: "status",    name: "Torsion in",         options: [["", "any"], ["chow", "Chow group"], ["griffiths", "Griffiths group"], ["conditional", "conditional"]] },
   { id: "nonhyp",    name: "Non-hyperelliptic",  options: [["", "any"], ["yes", "proved"], ["no", "not proved"]] },
-  { id: "criterion", name: "Decided by",         hint: "Qiu–Zhang, Laga–Shnidman" },
+  { id: "criterion", name: "Decided by",         options: rows => criterionOptions(rows) },
   { id: "keyword",   name: "Keyword",            hint: "a word in the name, proof or methods" },
 ];
 
@@ -104,7 +104,10 @@ function fieldTest(id, text, all) {
     }
     case "status": return r => r.status === t;
     case "nonhyp": return r => !!r.nonhyp?.proved === (t === "yes");
-    case "criterion": { const q = t.toLowerCase(); return r => plainText(decidedHTML(r, all)).includes(q) || plainText(r.criterion).includes(q); }
+    case "criterion":
+      if (t === "@quotient") return r => isQuotient(r);
+      if (t === "@member") return r => !!r.parent && !isQuotient(r);
+      return r => plainText(r.criterion) === plainText(t);
     case "keyword": {
       const words = t.toLowerCase().split(/\s+/);
       return r => {
@@ -114,6 +117,14 @@ function fieldTest(id, text, all) {
     }
   }
   return () => true;
+}
+// Options of the "Decided by" field: every criterion in the data, then the two relations to another example.
+function criterionOptions(rows) {
+  const names = [...new Set(rows.map(r => r.criterion).filter(c => c && !/^quotient of/i.test(c)))].sort((a, b) => a.localeCompare(b));
+  const opts = [["", "any"], ...names.map(n => [n, n])];
+  if (rows.some(r => isQuotient(r))) opts.push(["@quotient", "Quotient of another example"]);
+  if (rows.some(r => r.parent && !isQuotient(r))) opts.push(["@member", "Member of a family"]);
+  return opts;
 }
 function loadHidden() {
   try { return new Set(JSON.parse(localStorage.getItem(COLS_KEY)) || []); } catch (e) { return new Set(); }
@@ -158,7 +169,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <label class="search-field">
           <span class="search-name">${f.name}</span>
           ${f.options
-            ? `<select name="${f.id}">${f.options.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>`
+            ? `<select name="${f.id}">${(typeof f.options === "function" ? f.options(rows) : f.options).map(([v, l]) => `<option value="${escapeAttr(v)}">${escapeHTML(l)}</option>`).join("")}</select>`
             : `<input type="text" name="${f.id}" placeholder="${escapeAttr(f.hint)}" spellcheck="false">`}
           <span class="search-error" data-error="${f.id}"></span>
         </label>`).join("")}
