@@ -247,41 +247,6 @@ window.CERESA_EXAMPLES = {
       "verified": "Recomputed on this site with ceresa_check.py: $G=C_6$, signature $(2,3,3,6)$: $A=2$ and $B=0$."
     },
     {
-      "id": "shimura-quartics",
-      "type": "family",
-
-      "dimension": 0,
-      "name": "{{plane-quartic|Plane quartics}} from {{shimura-curve|Shimura curves}}",
-      "description": "Six explicit genus-3 quotients of modular curves: $C^A_{217}$, $C^A_{295}$, $C^C_{329}$, $C^E_{475}$, $C^D_{1175}$ and $C^{B,I}_{459}$ in the notation of González-Jiménez and Oyono",
-      "genus": 3,
-      "field": "number fields",
-      "gap": [
-        1,
-        1
-      ],
-      "signature": [],
-      "group": "C_1",
-      "status": "chow",
-      "criterion": "Qiu–Zhang (Shimura curves)",
-      "nonhyp": {
-        "proved": true,
-        "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
-      },
-      "proof": "Vanishing of the {{modified-diagonal|modified diagonal cycle}} for Shimura curves, tied to the vanishing of invariant trilinear forms on automorphic representations.",
-      "methods": [
-        "Shimura curves",
-        "Automorphic representations"
-      ],
-      "credit": "C. Qiu and W. Zhang",
-      "year": "2023",
-      "notes": "[QZ23, Theorem 4.3.1] states that all six curves have vanishing modified diagonal cycle; the first five have trivial automorphism group and $C^{B,I}_{459}$ has automorphism group of order at most 2. So automorphisms are not the reason for vanishing. <b>Warning.</b> The proof checks, for each curve, a condition on the Atkin–Lehner signs of its newforms. The catalogue (version 3) reports an audit giving $w_7 = w_{31} = +1$ for $C^A_{217}$, which is incompatible with that condition. LMFDB has two Galois orbits of dimension 3 at level 217: 217.2.a.a with signs $(-1,-1)$ and 217.2.a.b with signs $(+1,+1)$, so the condition holds for $C^A_{217}$ only if its Jacobian corresponds to 217.2.a.a. This is an unresolved issue with the published argument, not a proof that the cycle has infinite order. The later paper [Q] does not discuss these curves.",
-      "references": [
-        "QZ23",
-        "Q"
-      ],
-      "seed": true
-    },
-    {
       "id": "bring",
       "type": "curve",
 
@@ -1301,6 +1266,241 @@ window.CERESA_EXAMPLES = {
         "Ogg74"
       ],
       "seed": true
+    },
+    {
+      "id": "modular-quartic-217",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular {{plane-quartic|plane quartic}} $C^A_{217}$",
+      "equation": "3 x^{3} z - 3 x^{2} y^{2} - 11 x^{2} z^{2} - 3 x y^{3} + 13 x y^{2} z - 2 x y z^{2} + 11 x z^{3} - 2 y^{4} - y^{3} z - 4 y^{2} z^{2} + y z^{3} - 2 z^{4} = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "group": "C_1",
+      "status": "chow",
+      "criterion": "Qiu–Zhang (Shimura curves)",
+      "intro": "A smooth plane quartic over $\\mathbb{Q}$ which is a new modular curve of level $N = 217 = 7 \\cdot 31$: it is dominated by $X_1(217)$ and its Jacobian is a factor of $J_0(217)^{\\mathrm{new}}$. It is called $C^A_{217}$ in [QZ23] and $C^B_{217}$ in the arXiv version of [GJO].",
+      "model": "Model from [GJO, Table 1]. Checked on this site that it is smooth (the partial derivatives have no common zero over $\\overline{\\mathbb{Q}}$) and that its point counts modulo small primes match the newforms below.",
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $7$, $31$ [QZ23, (4.1)].",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations",
+        "Atkin–Lehner signs"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2023",
+      "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, the newform orbit <a href=\"https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/217/2/a/b/\">217.2.a.b</a> (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_7 = w_{31} = +1$.",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "references": [
+        "QZ23",
+        "GJO",
+        "Q"
+      ],
+      "seed": true
+    },
+    {
+      "id": "modular-quartic-295",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular {{plane-quartic|plane quartic}} $C^A_{295}$",
+      "equation": "x^{3} z - x^{2} y^{2} - x^{2} z^{2} + x y^{3} - x y^{2} z + 2 x y z^{2} - x z^{3} - y^{3} z + 3 y^{2} z^{2} - y z^{3} = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "group": "C_1",
+      "status": "chow",
+      "criterion": "Qiu–Zhang (Shimura curves)",
+      "intro": "A smooth plane quartic over $\\mathbb{Q}$ which is a new modular curve of level $N = 295 = 5 \\cdot 59$: it is dominated by $X_1(295)$ and its Jacobian is a factor of $J_0(295)^{\\mathrm{new}}$. It is called $C^A_{295}$ in [QZ23] and $C^B_{295}$ in the arXiv version of [GJO].",
+      "model": "Model from [GJO, Table 1]. Checked on this site that it is smooth (the partial derivatives have no common zero over $\\overline{\\mathbb{Q}}$) and that its point counts modulo small primes match the newforms below.",
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $5$, $59$ [QZ23, (4.1)].",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations",
+        "Atkin–Lehner signs"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2023",
+      "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, the newform orbit <a href=\"https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/295/2/a/b/\">295.2.a.b</a> (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_5 = w_{59} = +1$.",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "references": [
+        "QZ23",
+        "GJO",
+        "Q"
+      ],
+      "seed": true
+    },
+    {
+      "id": "modular-quartic-329",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular {{plane-quartic|plane quartic}} $C^C_{329}$",
+      "equation": "x^{3} z - x^{2} y^{2} + x y^{3} + x y z^{2} + x z^{3} - y^{3} z + 2 y z^{3} + z^{4} = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "group": "C_1",
+      "status": "chow",
+      "criterion": "Qiu–Zhang (Shimura curves)",
+      "intro": "A smooth plane quartic over $\\mathbb{Q}$ which is a new modular curve of level $N = 329 = 7 \\cdot 47$: it is dominated by $X_1(329)$ and its Jacobian is a factor of $J_0(329)^{\\mathrm{new}}$. It is called $C^C_{329}$ in [QZ23] and $C^D_{329}$ in the arXiv version of [GJO].",
+      "model": "Model from [GJO, Table 1]. Checked on this site that it is smooth (the partial derivatives have no common zero over $\\overline{\\mathbb{Q}}$) and that its point counts modulo small primes match the newforms below.",
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $7$, $47$ [QZ23, (4.1)].",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations",
+        "Atkin–Lehner signs"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2023",
+      "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, with $\\mathrm{tr}\\,a_2 = -1$, $\\mathrm{tr}\\,a_3 = -2$, $\\mathrm{tr}\\,a_5 = -2$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_7 = w_{47} = +1$.",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "references": [
+        "QZ23",
+        "GJO",
+        "Q"
+      ],
+      "seed": true
+    },
+    {
+      "id": "modular-quartic-475",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular {{plane-quartic|plane quartic}} $C^E_{475}$",
+      "equation": "x^{3} z - x^{2} y^{2} - 5 x^{2} z^{2} - x y^{3} + x y^{2} z + 17 x y z^{2} + 14 x z^{3} - 2 y^{4} - 14 y^{3} z - 35 y^{2} z^{2} - 35 y z^{3} - 12 z^{4} = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "group": "C_1",
+      "status": "chow",
+      "criterion": "Qiu–Zhang (Shimura curves)",
+      "intro": "A smooth plane quartic over $\\mathbb{Q}$ which is a new modular curve of level $N = 475 = 5^2 \\cdot 19$: it is dominated by $X_1(475)$ and its Jacobian is a factor of $J_0(475)^{\\mathrm{new}}$. It is called $C^E_{475}$ in [QZ23] and $C^D_{475}$ in the arXiv version of [GJO].",
+      "model": "Model from [GJO, Table 1]. Checked on this site that it is smooth (the partial derivatives have no common zero over $\\overline{\\mathbb{Q}}$) and that its point counts modulo small primes match the newforms below.",
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the prime $19$ only [QZ23, (4.2)].",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations",
+        "Atkin–Lehner signs"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2023",
+      "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, with $\\mathrm{tr}\\,a_2 = -4$, $\\mathrm{tr}\\,a_3 = -2$, $\\mathrm{tr}\\,a_7 = 0$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_{25} = w_{19} = +1$.",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at the prime exactly dividing $N$, which is the only prime [QZ23] checks for this curve. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "references": [
+        "QZ23",
+        "GJO",
+        "Q"
+      ],
+      "seed": true
+    },
+    {
+      "id": "modular-quartic-1175",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular {{plane-quartic|plane quartic}} $C^D_{1175}$",
+      "equation": "x^{3} z - x^{2} y^{2} + x^{2} z^{2} + x y^{3} - 2 x y^{2} z + 2 x y z^{2} - x z^{3} + y^{4} - 2 y^{3} z + y^{2} z^{2} + y z^{3} = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "group": "C_1",
+      "status": "chow",
+      "criterion": "Qiu–Zhang (Shimura curves)",
+      "intro": "A smooth plane quartic over $\\mathbb{Q}$ which is a new modular curve of level $N = 1175 = 5^2 \\cdot 47$: it is dominated by $X_1(1175)$ and its Jacobian is a factor of $J_0(1175)^{\\mathrm{new}}$. It is called $C^D_{1175}$ in [QZ23] and $C^E_{1175}$ in the arXiv version of [GJO].",
+      "model": "Model from [GJO, Table 1]. Checked on this site that it is smooth (the partial derivatives have no common zero over $\\overline{\\mathbb{Q}}$) and that its point counts modulo small primes match the newforms below.",
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the prime $47$ only [QZ23, (4.2)].",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations",
+        "Atkin–Lehner signs"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2023",
+      "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, with $\\mathrm{tr}\\,a_{11} = -3$, $\\mathrm{tr}\\,a_{17} = -3$, $\\mathrm{tr}\\,a_{19} = -6$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_{25} = w_{47} = +1$.",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at the prime exactly dividing $N$, which is the only prime [QZ23] checks for this curve. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "references": [
+        "QZ23",
+        "GJO",
+        "Q"
+      ],
+      "seed": true
+    },
+    {
+      "id": "modular-quartic-459",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular {{plane-quartic|plane quartic}} $C^{B,I}_{459}$",
+      "equation": "x^{3} z - x^{2} z^{2} - x y^{3} + 5 x y z^{2} - x z^{3} + y^{4} + 2 y^{3} z - y^{2} z^{2} - 2 y z^{3} = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "group": "C_1",
+      "status": "chow",
+      "criterion": "Qiu–Zhang (Shimura curves)",
+      "intro": "A smooth plane quartic over $\\mathbb{Q}$ which is a new modular curve of level $N = 459 = 3^3 \\cdot 17$: it is dominated by $X_1(459)$ and its Jacobian is a factor of $J_0(459)^{\\mathrm{new}}$. It is called $C^{B,I}_{459}$ in [QZ23] and $C^{B,K}_{459}$ in the arXiv version of [GJO].",
+      "model": "Model from [GJO, Table 1]. Checked on this site that it is smooth (the partial derivatives have no common zero over $\\overline{\\mathbb{Q}}$) and that its point counts modulo small primes match the newforms below.",
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: Prasad's criterion at $p = 3$, checked with Sage [QZ23, (4.3)].",
+      "methods": [
+        "Modular curves",
+        "Trilinear forms on automorphic representations",
+        "Atkin–Lehner signs"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2023",
+      "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to an elliptic curve $E$ of conductor $459$ with $a_2 = -2$, $a_5 = -4$, $a_7 = 1$, and a Galois orbit of dimension 2 with $\\mathrm{tr}\\,a_2 = 1$, $\\mathrm{tr}\\,a_5 = -3$, $\\mathrm{tr}\\,a_7 = -3$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_{27} = w_{17} = +1$ on both factors.",
+      "verified": "Automorphism group: [QZ23, Theorem 4.3.1 (3)] gives $|\\mathrm{Aut}(C)| \\le 2$. Checked on this site that $C$ has no involution: an involution would act on $\\mathrm{Jac}(C) \\sim E \\times A$ through $\\mathrm{End}(\\mathrm{Jac}(C)) $, which is defined over $\\mathbb{Q}$, so it would be a linear involution of $\\mathbb{P}^2$ defined over $\\mathbb{Q}$ preserving the quartic; there is none modulo $p = 5, 7, 11, 13, 19, 23, 29$.",
+      "notes": "Vanishing at $p = 3$ is decided in [QZ23] by Prasad's criterion with a Sage computation, not by the Atkin–Lehner sign test, so the warning on the other five curves of [QZ23, Theorem 4.3.1] does not apply to this one as stated; it has not been rechecked here.",
+      "references": [
+        "QZ23",
+        "GJO",
+        "Q"
+      ],
+      "seed": true
     }
   ],
   "references": {
@@ -1331,6 +1531,10 @@ window.CERESA_EXAMPLES = {
     "ELS24": {
       "text": "J. Ellenberg, A. Logan and P. Srinivasan, Certifying nontriviality of Ceresa classes of curves.",
       "url": "https://arxiv.org/abs/2412.02015"
+    },
+    "GJO": {
+      "text": "E. González-Jiménez and R. Oyono, Non-hyperelliptic modular curves of genus 3, J. Number Theory 130 (2010), 862–878.",
+      "url": "https://arxiv.org/abs/2602.17167"
     },
     "Lat23": {
       "text": "R. Laterveer, On the tautological ring of Humbert curves, Manuscripta Math. 172 (2023).",
