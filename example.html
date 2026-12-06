@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612060229">
-<link rel="stylesheet" href="assets/style.css?v=202612060229">
-<script src="assets/gate.js?v=202612060229"></script>
-<script defer src="assets/katex/katex.min.js?v=202612060229"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612060229"></script>
-<script defer src="data/examples.js?v=202612060229"></script>
-<script defer src="data/knowls.js?v=202612060229"></script>
-<script defer src="assets/site.js?v=202612060229"></script>
-<script defer src="assets/knowls.js?v=202612060229"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612060300">
+<link rel="stylesheet" href="assets/style.css?v=202612060300">
+<script src="assets/gate.js?v=202612060300"></script>
+<script defer src="assets/katex/katex.min.js?v=202612060300"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612060300"></script>
+<script defer src="data/examples.js?v=202612060300"></script>
+<script defer src="data/knowls.js?v=202612060300"></script>
+<script defer src="assets/site.js?v=202612060300"></script>
+<script defer src="assets/knowls.js?v=202612060300"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -60,7 +60,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   }).join("");
   const intro = r.intro ? linkKnowls(r.intro)
     : `${linkKnowls(r.name)}${r.description ? `: ${linkKnowls(r.description)}` : ""}.`;
-  const hurwitz = r.gap && r.gap[0] === 84 * (g - 1) ? ` $= 84(g-1)$, the ${knowlHead("hurwitz-curve", "Hurwitz bound")}` : "";
+  // Comments on a row are footnotes: the row gets *, **, ... and the explanation goes under the table.
+  const autNotes = [];
+  const autMark = text => { autNotes.push(text); return "*".repeat(autNotes.length); };
+  const hurwitz = r.gap && r.gap[0] === 84 * (g - 1)
+    ? autMark(`$${r.gap[0]} = 84(g-1)$, the ${knowlHead("hurwitz-curve", "Hurwitz bound")}.`) : "";
+  const sigMark = sigMath ? autMark("Quotient genus, then the orders of the branch points of $C\\to C/\\mathrm{Aut}(C)$.") : "";
+  const autFootnotes = () => autNotes.map((t, i) => `<p class="footnote">${"*".repeat(i + 1)} ${t}</p>`).join("");
   const lmfdb = lmfdbURL(r);
 
   main.innerHTML = `
@@ -88,12 +94,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       <h2>${knowlHead("automorphism-group", "Automorphism group")}</h2>
       ${r.gap || r.group ? rows([
-        ["$\\mathrm{Aut}(C)$", groupMath ? `$\\simeq$ ${groupMath}` : ""],
+        ["$\\mathrm{Aut}(C)$", groupMath],
         ["GAP identifier", r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : ""],
         ["Order", r.gap ? `$${r.gap[0]}$${hurwitz}` : ""],
-        ["Signature", sigMath ? `${sigMath} &nbsp;<span class="muted">(quotient genus, orders of the branch points of $C\\to C/\\mathrm{Aut}(C)$)</span>` : ""],
+        ["Signature", sigMath ? `${sigMath}${sigMark}` : ""],
         ["LMFDB", lmfdb ? `<a href="${lmfdb}">family ${escapeHTML(lmfdb.split("/").pop())}</a>` : ""],
-      ]) + (isFamily ? '<p>For a family, the group and signature are those of the general member.</p>' : "")
+      ]) + autFootnotes() + (isFamily ? '<p>For a family, the group and signature are those of the general member.</p>' : "")
         : `<p>${NONE}${parent ? ` This curve is ${escapeHTML((r.parent.relation || "from").toLowerCase())} ${link(parent)}.` : ""}</p>`}
 
       <h2>${knowlHead("hyperelliptic", "Non-hyperellipticity")} proof</h2>

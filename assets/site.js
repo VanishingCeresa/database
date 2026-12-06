@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ---------------------------------------------------------------------------
 // Labels and groups.
 //   label            = genus.groupidentifier.kind number      e.g. 3.48-33.01, 3.504-156.11
-//   group identifier = S when the criterion is a Shimura-curve one (not given by a group); otherwise
+//   group identifier = S when the criterion is a Shimura-curve one, modular curves included (not given by a group); otherwise
 //                      GAP id [N,i] written N-i: of Aut(C) itself, or for a quotient, of the
 //                      automorphism group of the curve it is a quotient of ("?" when not recorded)
 //   kind             = 1 for a quotient of another example ("parent" with relation "Quotient of"),
@@ -186,7 +186,8 @@ function baseLabel(r, examples) {
   const source = isQuotient(r) ? (examples || []).find(x => x.id === r.parent.id) : r;
   const gap = source?.gap;
   // A curve decided by a Shimura-curve criterion, not by its automorphism group, gets S in place of the group.
-  const group = /shimura/i.test(source?.criterion || "") ? "S" : gap ? `${gap[0]}-${gap[1]}` : "?";
+  // Modular curves are Shimura curves, so a modular-curve criterion counts too.
+  const group = /shimura|modular/i.test(source?.criterion || "") ? "S" : gap ? `${gap[0]}-${gap[1]}` : "?";
   return `${r.genus}.${group}.${isQuotient(r) ? 1 : 0}`;
 }
 function assignLabels(examples) {
