@@ -92,3 +92,11 @@ In a page: `<a class="knowl" data-knowl="jacobian">Jacobian</a>`. In the data: `
 
 Entries marked `"seed": true` were compiled quickly from the literature. Check each against its source,
 then delete the flag; the pink notice on its page disappears.
+
+## Browser caching
+
+Every page loads its scripts and stylesheets with a version number, e.g. `assets/site.js?v=202612060151`,
+so that browsers never combine a new file with an old cached one. After changing anything in `assets/` or `data/`,
+bump the number in all pages at once:
+
+    V=$(date +%Y%m%d%H%M); sed -i -E "s#\?v=[0-9]+\"#?v=$V\"#g" *.html
