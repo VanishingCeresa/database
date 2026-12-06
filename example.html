@@ -115,7 +115,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       })()}
       ${r.locus ? `<p id="locus"><b>Criterion in the ${escapeHTML(r.locus.group)}.</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
       ${r.computation ? `<p><b>Computation.</b> ${linkKnowls(r.computation)}</p>` : ""}
-      ${(r.methods || []).length ? `<p><b>Methods.</b> ${(r.methods).map(linkKnowls).join("; ")}.</p>` : ""}
 
       <h2>Quotients and families</h2>
       ${(() => {
