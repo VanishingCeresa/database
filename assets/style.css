@@ -427,6 +427,6 @@ main h3 { font-size: 17.5px; }
 .copy-btn:hover, .copy-btn:focus-visible { opacity: 1; background: var(--lavender); color: var(--panel); }
 
 /* Parameters of a family in its equation */
-.param { color: #1e8f4e; }
+.param { color: #17703d; }
 @media (prefers-color-scheme: dark) { .param { color: var(--green); } }
 .lm-params { color: var(--muted); margin-top: -.2rem; }
