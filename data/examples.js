@@ -1333,7 +1333,7 @@ window.CERESA_EXAMPLES = {
       },
       "nonhyp": {
         "proved": true,
-        "how": "Stated in [Q, Ex. 4.3.3]."
+        "how": "Following [Q, Ex. 4.3.3]. Let $W \\simeq C_2^4$ be the group of Atkin–Lehner involutions, one for each divisor of $330 = 2\\cdot3\\cdot5\\cdot11$, so $W \\subseteq \\mathrm{Aut}(C)$. By [Rot02, Prop. 1], $\\mathrm{Aut}(C) \\simeq C_2^s$ is an elementary abelian $2$-group, so $s \\ge 4$. If $s > 4$, then $|\\mathrm{Aut}(C)| \\ge 32 > 16 = 4(g-1)$, so $C$ has a large automorphism group; but none of the genus $5$ curves with a large automorphism group has $\\mathrm{Aut} \\simeq C_2^s$ with $s > 4$ (see the classification cited in [Q]). Hence $\\mathrm{Aut}(C) = W \\simeq C_2^4$. By the LMFDB, the only curves of genus $5$ with this automorphism group are the Humbert curves, so $C$ is a Humbert curve. Its canonical model is then a smooth complete intersection of three diagonal quadrics in $\\mathbb{P}^4$, so $C$ is canonically embedded and therefore non-hyperelliptic.<br><br>A direct argument: if $C$ were hyperelliptic, with hyperelliptic involution $\\iota$, then $W/(W \\cap \\langle\\iota\\rangle)$, an elementary abelian group of order at least $8$, would embed in $\\mathrm{Aut}(C)/\\langle\\iota\\rangle \\subset \\mathrm{PGL}_2(\\mathbb{C})$. But the finite subgroups of $\\mathrm{PGL}_2(\\mathbb{C})$ (cyclic, dihedral, $A_4$, $S_4$, $A_5$) contain no $C_2^3$."
       },
       "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.3].",
       "methods": [
@@ -1345,6 +1345,7 @@ window.CERESA_EXAMPLES = {
       "verified": "Signature computed on this site, as for $X_0^{210}(1)$.",
       "notes": "Here $S_B = \\{2,3,5,11\\}$ in the notation of [Q], where the curve is written $Y_0(1)$.",
       "references": [
+        "Rot02",
         "Q",
         "Lat23"
       ],
@@ -1740,6 +1741,10 @@ window.CERESA_EXAMPLES = {
     "Har77": {
       "text": "R. Hartshorne, Algebraic Geometry, Graduate Texts in Mathematics 52, Springer, 1977.",
       "url": "https://link.springer.com/book/10.1007/978-1-4757-3849-0"
+    },
+    "Rot02": {
+      "text": "V. Rotger, On the group of automorphisms of Shimura curves and applications, Compositio Math. 131 (2002), 1–13.",
+      "url": "https://arxiv.org/abs/math/0206101"
     },
     "Lat23": {
       "text": "R. Laterveer, On the tautological ring of Humbert curves, Manuscripta Math. 172 (2023).",
