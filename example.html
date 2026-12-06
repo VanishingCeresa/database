@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612060306">
-<link rel="stylesheet" href="assets/style.css?v=202612060306">
-<script src="assets/gate.js?v=202612060306"></script>
-<script defer src="assets/katex/katex.min.js?v=202612060306"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612060306"></script>
-<script defer src="data/examples.js?v=202612060306"></script>
-<script defer src="data/knowls.js?v=202612060306"></script>
-<script defer src="assets/site.js?v=202612060306"></script>
-<script defer src="assets/knowls.js?v=202612060306"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612060314">
+<link rel="stylesheet" href="assets/style.css?v=202612060314">
+<script src="assets/gate.js?v=202612060314"></script>
+<script defer src="assets/katex/katex.min.js?v=202612060314"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612060314"></script>
+<script defer src="data/examples.js?v=202612060314"></script>
+<script defer src="data/knowls.js?v=202612060314"></script>
+<script defer src="assets/site.js?v=202612060314"></script>
+<script defer src="assets/knowls.js?v=202612060314"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -133,12 +133,12 @@ document.addEventListener("DOMContentLoaded", async () => {
           const how = rel.startsWith("quotient") ? "a quotient of"
             : rel.startsWith("member") ? (isFamily ? "a subfamily of the family" : "a member of the family")
             : `related to (${escapeHTML(rel || "from")})`;
-          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${link(other)}${other.name ? ` (${linkKnowls(other.name)})` : ""}.${relation.how ? " " + linkKnowls(relation.how) : ""}</p>`);
+          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${link(other)}.${relation.how ? " " + linkKnowls(relation.how) : ""}</p>`);
         });
         const groups = {};
         children.forEach(c => { const k = /^quotient/i.test(c.rel.relation) ? "Quotients" : "Members"; (groups[k] = groups[k] || []).push(c.ex); });
         Object.entries(groups).forEach(([k, list]) => out.push(rows([[`${k} of this ${isFamily ? "family" : "curve"} in the catalogue`,
-          list.map(c => `${link(c)}${c.name ? ` (${linkKnowls(c.name)})` : ""}`).join("<br>")]])));
+          list.map(c => link(c)).join("<br>")]])));
         return out.join("") || '<p class="muted">None in the catalogue.</p>';
       })()}
 
