@@ -67,10 +67,10 @@ from this file every time the page loads.
 ## Labels
 
 The label is built automatically as `genus.groupidentifier.` followed by a kind digit and a number,
-for example `3.48-33.11` (genus 3, GAP id [48,33], direct application, first such example).
-The kind is `1` for a direct application of a criterion and `0` for a quotient of another example
+for example `3.48-33.01` (genus 3, GAP id [48,33], direct application, first such example).
+The kind is `0` for a direct application of a criterion and `1` for a quotient of another example
 (an example whose `parent` has relation `"Quotient of"`); for a quotient the group identifier is the
-GAP id of the curve it is a quotient of, e.g. `3.504-156.01` for the genus 3 quotient of the
+GAP id of the curve it is a quotient of, e.g. `3.504-156.11` for the genus 3 quotient of the
 Fricke–Macbeath curve. The numbers 1, 2, 3, ... count examples with the same genus, group and kind in the
 order of the data file, so add new examples at the end to keep existing labels unchanged.
 The rule is `assignLabels` in `assets/site.js`.

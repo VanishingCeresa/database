@@ -24,10 +24,10 @@
 //   proof, methods, computation, credit, year, notes, references     shown on the example's own page
 //   seed        true = not yet checked against the references; delete once checked
 //
-// The label is built automatically as genus.groupidentifier.<kind><number>, e.g. 3.48-33.11.
-// kind is 1 for a direct application of a criterion, 0 for a quotient of another example (parent with
+// The label is built automatically as genus.groupidentifier.<kind><number>, e.g. 3.48-33.01.
+// kind is 0 for a direct application of a criterion, 1 for a quotient of another example (parent with
 // relation "Quotient of"); a quotient takes the group identifier of the curve it is a quotient of,
-// e.g. 3.504-156.01. number counts the examples with the same genus, group and kind, in the order of this
+// e.g. 3.504-156.11. number counts the examples with the same genus, group and kind, in the order of this
 // file. Add new examples at the end so that existing labels do not change.
 // To override it for one example, add  "label": "..."  to that example.
 //

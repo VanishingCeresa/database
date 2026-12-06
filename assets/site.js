@@ -171,11 +171,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ---------------------------------------------------------------------------
 // Labels and groups.
-//   label            = genus.groupidentifier.kind number      e.g. 3.48-33.11, 3.504-156.01
+//   label            = genus.groupidentifier.kind number      e.g. 3.48-33.01, 3.504-156.11
 //   group identifier = GAP id [N,i] written N-i: of Aut(C) itself, or for a quotient, of the
 //                      automorphism group of the curve it is a quotient of ("?" when not recorded)
-//   kind             = 0 for a quotient of another example ("parent" with relation "Quotient of"),
-//                      1 for a direct application of a criterion
+//   kind             = 1 for a quotient of another example ("parent" with relation "Quotient of"),
+//                      0 for a direct application of a criterion
 //   number           = 1, 2, 3, ... among the examples with the same genus, group and kind,
 //                      in the order of the data file (so add new examples at the end)
 // An entry may set "label" itself; otherwise it is built as above.
@@ -184,7 +184,7 @@ const isQuotient = r => /^quotient/i.test(r.parent?.relation || "");
 function baseLabel(r, examples) {
   const source = isQuotient(r) ? (examples || []).find(x => x.id === r.parent.id) : r;
   const gap = source?.gap;
-  return `${r.genus}.${gap ? `${gap[0]}-${gap[1]}` : "?"}.${isQuotient(r) ? 0 : 1}`;
+  return `${r.genus}.${gap ? `${gap[0]}-${gap[1]}` : "?"}.${isQuotient(r) ? 1 : 0}`;
 }
 function assignLabels(examples) {
   const seen = {};

@@ -69,7 +69,7 @@ const normGroup = s => String(s ?? "").replace(/\\(mathrm|mathbb|operatorname|rm
 const parseGap = t => { const m = t.match(/^\[?\s*(\d+)\s*[,.\-]\s*(\d+)\s*\]?$/); return m ? [+m[1], +m[2]] : null; };
 
 const SEARCH_FIELDS = [
-  { id: "label",     name: "Label",              hint: "3.48-33.11, or the start of one: 3.48-33" },
+  { id: "label",     name: "Label",              hint: "3.48-33.01, or the start of one: 3.48-33" },
   { id: "genus",     name: "Genus",              hint: "3, 3,5 or 4-7" },
   { id: "dimension", name: "Dimension of the locus", hint: "0, or 1-3" },
   { id: "group",     name: "Automorphism group", hint: "[48,33], or a name: C9, PSL2(F8)" },
