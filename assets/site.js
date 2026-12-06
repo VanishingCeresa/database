@@ -182,10 +182,43 @@ function addTOC(main) {
   first.parentNode.insertBefore(nav, first);
 }
 
+// A "Copy" button on every code block.
+function addCopyButtons(main) {
+  if (!main) return;
+  main.querySelectorAll("pre").forEach(pre => {
+    if (pre.parentElement.classList.contains("code-wrap")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.replaceWith(wrap);
+    wrap.appendChild(pre);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy the code to the clipboard");
+    btn.addEventListener("click", async () => {
+      const text = pre.innerText.replace(/\n$/, "");
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) {}
+        ta.remove();
+      }
+      btn.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    });
+    wrap.appendChild(btn);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderChrome();
   if (!document.body.hasAttribute("data-no-refs")) addPageReferences(document.querySelector("main"));
   if (document.body.hasAttribute("data-toc")) addTOC(document.querySelector("main"));
+  addCopyButtons(document.querySelector("main"));
   if (!document.body.dataset.deferMath) typeset();
 });
 
