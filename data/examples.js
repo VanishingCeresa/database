@@ -1352,11 +1352,14 @@ window.CERESA_EXAMPLES = {
       "verified": "Signature computed on this site, as for $X_0^{210}(1)$.",
       "notes": "Here $S_B = \\{2,3,5,11\\}$ in the notation of [Q], where the curve is written $Y_0(1)$.",
       "references": [
+        "PS25",
         "Rot02",
         "Q",
         "Lat23"
       ],
-      "seed": true
+      "seed": true,
+      "equation": "x_{165}^2 + 275\\,x_{33}^2 + 33\\,x_{330}^2 = 0, \\quad x_{165}^2 + 1331\\,x_{33}^2 = 3\\,x_{22}^2, \\quad x_{165}^2 + 3\\,x_{3}^2 = 7744\\,x_{33}^2 \\quad \\subset \\mathbb{P}^4",
+      "model": "A Humbert model over $\\mathbb{Q}$: the Atkin–Lehner involution $w_m$, for $m \\in \\{3, 22, 33, 165, 330\\}$, changes the sign of $x_m$, and the other involutions are products of these (for instance $w_2 = w_{165}w_{330}$). Equivalently, $x_{165}^2 = -33U$, $x_{33}^2 = 3V$, $x_{330}^2 = U - 25V$, $x_{22}^2 = -11(U - 121V)$, $x_3^2 = 11(U + 704V)$, so $C \\to C/W \\simeq \\mathbb{P}^1$ is branched over $U/V = 0, \\infty, 25, 121, -704$. The curve has no real points, as the first equation shows. Computed on this site from the models in [PS25] of the four non-elliptic genus $1$ quotients $X_0^{330}(1)/\\langle w_m\\rangle$, $m = 3, 22, 33, 165$: the $j$-invariants of their Jacobians determine the five branch points, and their models over $\\mathbb{Q}$ determine the coefficients; for each of the four $m$, the quotient of this model by $w_m$ is isomorphic over $\\mathbb{Q}$ to the model $y^2 = f(x)$ of [PS25]."
     },
     {
       "id": "x0-54",
@@ -1804,6 +1807,10 @@ window.CERESA_EXAMPLES = {
     "TV18": {
       "text": "J. Top and C. Verschoor, Counting points on the Fricke–Macbeath curve over finite fields, J. Théor. Nombres Bordeaux 30 (2018).",
       "url": "https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1019/"
+    },
+    "PS25": {
+      "text": "O. Padurariu and F. Saia, Shimura curve Atkin–Lehner quotients of genus at most two.",
+      "url": "https://arxiv.org/abs/2509.25368"
     }
   }
 };
