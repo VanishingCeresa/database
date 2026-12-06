@@ -25,7 +25,7 @@ function renderRecords(el, all) {
 
 // Signature written as in the LMFDB: [quotient genus; orders of the branch points].
 function signatureHTML(r) {
-  if (!r.gap) return DASH;
+  if (!r.gap || r.signature === null) return DASH;
   const sig = r.signature || [];
   return sig.length ? `$[0;\\,${sig.join(",")}]$` : `$[${escapeHTML(r.genus)};\\,-]$`;
 }

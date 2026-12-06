@@ -560,7 +560,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "notes": "The curve is the normalisation of the affine plane curve above. It has the highest genus among the known examples.",
+      "notes": "The curve is the normalisation of the affine plane curve above, equivalently of $y^4 = x^{14} + 2s x^{12} - x^{10} - 4s x^8 - x^6 + 2s x^4 + x^2$ with $s = \\sqrt{-3}$. It has the highest genus among the known examples. It lies in the LMFDB family <a href=\"https://www.lmfdb.org/HigherGenus/C/Aut/9.192-194.0.2-3-12.6.1\">9.192-194.0.2-3-12.6.1</a>. A Magma computation by the site maintainers confirms that the normalisation has genus $9$ and, over $\\mathbb{Q}(\\zeta_{12})$, automorphism group $[192,194]$; the model comes from a cyclic subgroup $H \\simeq C_4$ with $C/H \\simeq \\mathbb{P}^1$, $N_G(H)/H \\simeq A_4$ and branch signature $2^6 4^4$.",
       "references": [
         "LS24",
         "QZ24"
@@ -1499,6 +1499,121 @@ window.CERESA_EXAMPLES = {
         "QZ23",
         "GJO",
         "Q"
+      ],
+      "seed": true
+    },
+    {
+      "id": "g9-quotient-g3",
+      "type": "curve",
+      "dimension": 0,
+      "name": "Genus 3 quotient of the genus 9 curve",
+      "description": "Quotient of the genus 9 curve by its normal subgroup $V_4$",
+      "equation": "-s X^4 + s Y^3 Z - 6Y^2Z^2 - 4s YZ^3 + 24Z^4 = 0, \\qquad s = 2\\zeta_{12}^2 - 1 = \\sqrt{-3}",
+      "model": "Model of the quotient by the normal Klein four-subgroup, computed with Magma by the site maintainers; there it is written $(1-2z^2)X^4 + (2z^2-1)Y^3Z - 6Y^2Z^2 + 4(1-2z^2)YZ^3 + 24Z^4 = 0$ with $z = \\zeta_{12}$. Checked on this site: in the chart $Z = 1$ it reads $X^4 = Y^3 + 2sY^2 - 4Y - 8s$. Translating $Y$ kills the quadratic term and also the linear term (as $-4 - (2s)^2/3 = 0$), leaving $X^4 = Y^3 - \\tfrac{64}{9}s$. So the curve is smooth and isomorphic over $\\overline{\\mathbb{Q}}$ to $y^4 = x^3 - 1$.",
+      "genus": 3,
+      "field": "$\\mathbb{Q}(\\sqrt{-3})$",
+      "gap": [
+        48,
+        33
+      ],
+      "signature": [
+        2,
+        3,
+        12
+      ],
+      "status": "chow",
+      "criterion": "Quotient of the genus 9 curve",
+      "parent": {
+        "id": "genus9-cyclic-quartic",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "It is a smooth plane quartic (see the model), so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
+      },
+      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. Here this is not new: the quotient is isomorphic to $y^4 = x^3 - 1$, to which the Qiu–Zhang criterion applies directly.",
+      "methods": [
+        "Pushforward along a quotient map"
+      ],
+      "credit": "",
+      "year": "",
+      "verified": "Of the $8$ quotients of genus $3$ of the genus 9 curve, this is the only non-hyperelliptic one; its automorphism group is $[48,33]$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 0$. Magma computation provided by the site maintainers, over $L = \\mathbb{Q}(\\zeta_{12})$ (and over $\\mathbb{Q}(\\zeta_{24})$ for the genus 5 quotients, where the automorphism group does not grow).",
+      "notes": "This quotient is the curve $y^4 = x^3 - 1$ of the catalogue (<a href=\"example.html?id=picard-48\">3.48-33.01</a>), as shown in the model above.",
+      "references": [
+        "LS24",
+        "QZ24"
+      ],
+      "seed": true
+    },
+    {
+      "id": "g9-quotient-g5-28",
+      "type": "curve",
+      "dimension": 0,
+      "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,28]$",
+      "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,28)$",
+      "genus": 5,
+      "field": "number field",
+      "gap": [
+        32,
+        28
+      ],
+      "signature": null,
+      "status": "chow",
+      "criterion": "Quotient of the genus 9 curve",
+      "parent": {
+        "id": "genus9-cyclic-quartic",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "Magma computation provided by the site maintainers."
+      },
+      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. The quotient does not satisfy the invariant criteria itself: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$.",
+      "methods": [
+        "Pushforward along a quotient map"
+      ],
+      "credit": "",
+      "year": "",
+      "verified": "Automorphism group $\\mathrm{SmallGroup}(32,28)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 4$ (out of $\\dim \\bigwedge^3 H^1 = 120$), from the characters $\\chi_{H^1}(g) = \\mathrm{tr}(M) + \\mathrm{tr}(M^{-1})$ and $\\chi_{\\wedge^3} = (\\chi(g)^3 - 3\\chi(g)\\chi(g^2) + 2\\chi(g^3))/6$. Magma computation provided by the site maintainers, over $L = \\mathbb{Q}(\\zeta_{12})$ (and over $\\mathbb{Q}(\\zeta_{24})$ for the genus 5 quotients, where the automorphism group does not grow).",
+      "notes": "Like the genus 3 quotient of the Fricke–Macbeath curve, an example where the cycle vanishes although no invariant criterion applies to the curve itself. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
+      "references": [
+        "LS24"
+      ],
+      "seed": true
+    },
+    {
+      "id": "g9-quotient-g5-27",
+      "type": "curve",
+      "dimension": 0,
+      "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,27]$",
+      "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,27)$",
+      "genus": 5,
+      "field": "number field",
+      "gap": [
+        32,
+        27
+      ],
+      "signature": null,
+      "status": "chow",
+      "criterion": "Quotient of the genus 9 curve",
+      "parent": {
+        "id": "genus9-cyclic-quartic",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "Magma computation provided by the site maintainers."
+      },
+      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. Here the invariants also vanish: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 0$.",
+      "methods": [
+        "Pushforward along a quotient map"
+      ],
+      "credit": "",
+      "year": "",
+      "verified": "Automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$. Magma computation provided by the site maintainers, over $L = \\mathbb{Q}(\\zeta_{12})$ (and over $\\mathbb{Q}(\\zeta_{24})$ for the genus 5 quotients, where the automorphism group does not grow).",
+      "notes": "Its automorphism group is that of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> in the catalogue; whether it is a member of that family is not checked here. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
+      "references": [
+        "LS24"
       ],
       "seed": true
     }

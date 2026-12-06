@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const NONE = '<span class="muted">Not recorded yet.</span>';
   const link = x => `<a href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
   const groupMath = r.group ? `$${r.group}$` : r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : "";
-  const sigMath = !r.gap ? "" : sig.length ? `$[\\,0;\\ ${sig.join(",\\,")}\\,]$` : `$[\\,${escapeHTML(r.genus)};\\ -\\,]$`;
+  const sigMath = !r.gap || r.signature === null ? "" : sig.length ? `$[\\,0;\\ ${sig.join(",\\,")}\\,]$` : `$[\\,${escapeHTML(r.genus)};\\ -\\,]$`;
   // Rows "name: value" as in the LMFDB; rows with no value are left out.
   const rows = list => {
     const body = list.filter(([, v]) => v !== "" && v != null)
