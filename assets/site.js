@@ -106,6 +106,9 @@ function typeset(el) {
         { left: "\\(", right: "\\)", display: false },
       ],
       throwOnError: false,
+      // \htmlClass is used to colour the parameters of a family in its equation.
+      trust: ctx => ctx.command === "\\htmlClass",
+      strict: false,
     });
   }
 }

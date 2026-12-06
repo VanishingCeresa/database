@@ -6,6 +6,9 @@
 //   added       date the example was added, "YYYY-MM-DD"; it carries a NEW badge for 3 months
 //   type        "curve" or "family"
 //   name, equation (TeX) or description (plain text), field    shown on the example's own page
+//   parameters  for a family: the parameters in its equation (e.g. ["t"]), shown in colour.
+//               Equations use x, y (affine) or x, y, z (projective) with at most three variables,
+//               and x_0, ..., x_n otherwise.
 //   genus
 //   dimension   dimension of the locus in the moduli space M_g: 0 for a single curve (or finitely many),
 //               for a family the number of independent parameters (r - 3 when C/Aut(C) has genus 0
@@ -142,7 +145,7 @@ window.CERESA_EXAMPLES = {
         {
           "id": "g9-quotient-g5-28",
           "relation": "Quotient of",
-          "how": "It is the quotient of $y^4 = T(T^2+3)^2(T^2-6T-3)$ by the involution $(T,y) \\mapsto (-3/T,\\,-3y/T^2)$, which has no fixed points. The functions $W = T - 3/T$ and $z = y/T$ are invariant and satisfy $z^4 = (W^2+12)(W-6)$; with $u = W - 2$ this is $z^4 = u^3 - 64$, which is isomorphic to $y^4 = x^3 - 1$ over $\\mathbb{Q}(\\sqrt{2})$. Checked on this site."
+          "how": "It is the quotient of $y^4 = x(x^2+3)^2(x^2-6x-3)$ by the involution $(x,y) \\mapsto (-3/x,\\,-3y/x^2)$, which has no fixed points. The functions $W = x - 3/x$ and $z = y/x$ are invariant and satisfy $z^4 = (W^2+12)(W-6)$; with $u = W - 2$ this is $z^4 = u^3 - 64$, which is isomorphic to $y^4 = x^3 - 1$ over $\\mathbb{Q}(\\sqrt{2})$. Checked on this site."
         }
       ],
       "proofs": [
@@ -244,7 +247,12 @@ window.CERESA_EXAMPLES = {
         "statement": "For $C_f\\colon y^3 = f(x) = x^4+ax^2+bx+c$, the Ceresa cycle is torsion in the Chow group if and only if the point $$P_f = \\bigl(a^2+12c,\\ 72ac-2a^3-27b^2\\bigr)$$ is a torsion point of the elliptic curve $E_f\\colon y^2 = 4x^3 - 27\\,\\mathrm{disc}(f)$.",
         "source": "[LS24, Theorem C]"
       },
-      "verified": "Recomputed on this site with ceresa_check.py: $G=C_3$, signature $(3,3,3,3,3)$: $A=2$ and $B=0$, so (B) applies and (A) does not."
+      "verified": "Recomputed on this site with ceresa_check.py: $G=C_3$, signature $(3,3,3,3,3)$: $A=2$ and $B=0$, so (B) applies and (A) does not.",
+      "parameters": [
+        "a",
+        "b",
+        "c"
+      ]
     },
     {
       "id": "bielliptic-picard",
@@ -290,14 +298,17 @@ window.CERESA_EXAMPLES = {
         "statement": "The Ceresa cycle of $C_t\\colon y^3 = x^4+2tx^2+1$ is torsion in the Chow group if and only if $$Q_t = \\bigl(\\sqrt[3]{t^2-1},\\ t\\bigr)$$ is a torsion point of the elliptic curve $y^2 = x^3+1$.",
         "source": "[LS23, Theorem 1.1]"
       },
-      "verified": "Recomputed on this site with ceresa_check.py: $G=C_6$, signature $(2,3,3,6)$: $A=2$ and $B=0$."
+      "verified": "Recomputed on this site with ceresa_check.py: $G=C_6$, signature $(2,3,3,6)$: $A=2$ and $B=0$.",
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "bring",
       "type": "curve",
       "dimension": 0,
       "name": "Bring's curve",
-      "equation": "\\textstyle\\sum x_i = \\sum x_i^2 = \\sum x_i^3 = 0 \\ \\subset \\mathbb{P}^4",
+      "equation": "\\textstyle\\sum_{i=0}^{4} x_i = \\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} x_i^3 = 0 \\quad \\subset \\mathbb{P}^4",
       "genus": 4,
       "field": "$\\mathbb{Q}$",
       "gap": [
@@ -420,7 +431,10 @@ window.CERESA_EXAMPLES = {
       ],
       "seed": true,
       "equation": "y^3 = (x^3+t)^2\\,(t x^3 - 1)",
-      "verified": "Recomputed on this site with ceresa_check.py: $G=S_3\\times S_3$, signature $(2,2,2,3)$: $A=0$, and non-hyperelliptic."
+      "verified": "Recomputed on this site with ceresa_check.py: $G=S_3\\times S_3$, signature $(2,2,2,3)$: $A=0$, and non-hyperelliptic.",
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "wiman-160",
@@ -531,8 +545,8 @@ window.CERESA_EXAMPLES = {
         }
       ],
       "intro": "The classical modular curve $X_0(72)$, of genus $5$ [Q, Ex. 4.2.4]. It is also one of Wiman's two curves of genus $5$ with a large automorphism group, here $\\mathrm{GL}_2(\\mathbb{Z}/4)$ of order $96$, studied in [QZ24, §4.1.5].",
-      "equation": "xw = y^2 - z^2, \\quad y^2 + z^2 = t^2, \\quad w^2 + 2t^2 = 3x^2 \\quad \\subset \\mathbb{P}^4",
-      "model": "Canonical model computed on this site with PARI/GP. With the newforms $f_{72}$, $f_{36}$, $f_{24}$ of levels $72$, $36$, $24$ (LMFDB 72.2.a.a, 36.2.a.a, 24.2.a.a), the coordinates are the basis $x = f_{72}(q)$, $y = f_{36}(q)$, $z = 2f_{36}(q^2)$, $w = f_{24}(q) - 3f_{24}(q^3)$, $t = f_{24}(q) + 3f_{24}(q^3)$ of $S_2(\\Gamma_0(72))$, and the three quadrics are the relations among them, checked to precision $q^{400}$, beyond the Sturm bound. A complete intersection of three quadrics in $\\mathbb{P}^4$ has degree $8 = 2g-2$, so this is the whole canonical curve. Over $\\mathbb{Q}(\\sqrt{-3})$, with $u, v = w \\pm \\sqrt{-3}\\,x$, the equations become diagonal: $u^2 - v^2 = 4\\sqrt{-3}\\,(y^2 - z^2)$, $y^2 + z^2 = t^2$, $u^2 + v^2 + 4t^2 = 0$, so $X_0(72)$ is a Humbert curve.",
+      "equation": "x_0x_3 = x_1^2 - x_2^2, \\quad x_1^2 + x_2^2 = x_4^2, \\quad x_3^2 + 2x_4^2 = 3x_0^2 \\quad \\subset \\mathbb{P}^4",
+      "model": "Canonical model computed on this site with PARI/GP. With the newforms $f_{72}$, $f_{36}$, $f_{24}$ of levels $72$, $36$, $24$ (LMFDB 72.2.a.a, 36.2.a.a, 24.2.a.a), the coordinates are the basis $x_0 = f_{72}(q)$, $x_1 = f_{36}(q)$, $x_2 = 2f_{36}(q^2)$, $x_3 = f_{24}(q) - 3f_{24}(q^3)$, $x_4 = f_{24}(q) + 3f_{24}(q^3)$ of $S_2(\\Gamma_0(72))$, and the three quadrics are the relations among them, checked to precision $q^{400}$, beyond the Sturm bound. A complete intersection of three quadrics in $\\mathbb{P}^4$ has degree $8 = 2g-2$, so this is the whole canonical curve. Over $\\mathbb{Q}(\\sqrt{-3})$, with $u, v = x_3 \\pm \\sqrt{-3}\\,x_0$, the equations become diagonal: $u^2 - v^2 = 4\\sqrt{-3}\\,(x_1^2 - x_2^2)$, $x_1^2 + x_2^2 = x_4^2$, $u^2 + v^2 + 4x_4^2 = 0$, so $X_0(72)$ is a Humbert curve.",
       "relations": [
         {
           "id": "humbert",
@@ -719,7 +733,10 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "bielliptic-t3",
@@ -794,7 +811,10 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "u"
+      ]
     },
     {
       "id": "lefschetz-15",
@@ -873,7 +893,12 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "a",
+        "b",
+        "c"
+      ]
     },
     {
       "id": "ls-d5",
@@ -911,14 +936,17 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "humbert",
       "type": "family",
       "dimension": 2,
       "name": "Humbert curves",
-      "equation": "\\textstyle\\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} a_i x_i^2 = \\sum_{i=0}^{4} a_i^2 x_i^2 = 0 \\ \\subset \\mathbb{P}^4",
+      "equation": "\\textstyle\\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} a_i x_i^2 = \\sum_{i=0}^{4} a_i^2 x_i^2 = 0 \\quad \\subset \\mathbb{P}^4",
       "genus": 5,
       "gonality": {
         "value": 4,
@@ -965,6 +993,13 @@ window.CERESA_EXAMPLES = {
           "year": "2024",
           "text": "$C_2^4$ with signature $(2,2,2,2,2)$ has no invariants on $\\bigwedge^3 H^1(C)$ (computed on this site with ceresa_check.py), so criterion (A) of [LS24] applies."
         }
+      ],
+      "parameters": [
+        "a_0",
+        "a_1",
+        "a_2",
+        "a_3",
+        "a_4"
       ]
     },
     {
@@ -1011,7 +1046,10 @@ window.CERESA_EXAMPLES = {
         "LS24",
         "BDDS26"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "ls-d9",
@@ -1050,7 +1088,10 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "ls-d15",
@@ -1089,7 +1130,10 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "parameters": [
+        "t"
+      ]
     },
     {
       "id": "ls-d9-72",
@@ -1673,14 +1717,14 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "verified": "Computed on this site with SymPy and NumPy: genus $5$ from a basis of holomorphic differentials, the $3$ canonical quadrics, and the automorphism group, of order $32$: $16$ automorphisms are visible on the model (the $\\mu_4$-action on $y$ and lifts of Möbius maps of $T$), and the other $16$ are lifts of automorphisms of the Picard curve below. On the holomorphic differentials, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$. This agrees with the Magma computation of the site maintainers (automorphism group $\\mathrm{SmallGroup}(32,28)$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$).",
+      "verified": "Computed on this site with SymPy and NumPy: genus $5$ from a basis of holomorphic differentials, the $3$ canonical quadrics, and the automorphism group, of order $32$: $16$ automorphisms are visible on the model (the $\\mu_4$-action on $y$ and lifts of Möbius maps of $x$), and the other $16$ are lifts of automorphisms of the Picard curve below. On the holomorphic differentials, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$. This agrees with the Magma computation of the site maintainers (automorphism group $\\mathrm{SmallGroup}(32,28)$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$).",
       "notes": "Like the genus 3 quotient of the Fricke–Macbeath curve, an example where the cycle vanishes although no invariant criterion applies to the curve itself. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
       "references": [
         "LS24"
       ],
       "seed": true,
-      "equation": "y^4 = T\\,(T^2+3)^2\\,(T^2-6T-3)",
-      "model": "It is the quotient of the genus 9 curve $y^4 = q(x)\\,x^2(x^4-1)^2$ with $q = x^4 + 2\\sqrt{-3}\\,x^2 + 1$ by the involution $(x,y) \\mapsto (-x,y)$, which has no fixed points. With $X = x^2$ the quotient is $y^4 = X(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,T/3$ turns the model in $X$ into this one up to a constant factor, which a scaling of $y$ removes; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1^2 = x_0(3x_2 + x_4)$, $x_3^2 = x_2x_4$, $x_0^2 = x_3x_4 - 3x_2x_3 - 6x_2x_4$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{(T^2+3)\\,dT}{y^2}$, $\\frac{(T^2+3)\\,dT}{y^3}$, $\\frac{T(T^2+3)\\,dT}{y^3}$, $\\frac{T^2(T^2+3)\\,dT}{y^3}$."
+      "equation": "y^4 = x\\,(x^2+3)^2\\,(x^2-6x-3)",
+      "model": "It is the quotient of the genus 9 curve $v^4 = q(u)\\,u^2(u^4-1)^2$ with $q = u^4 + 2\\sqrt{-3}\\,u^2 + 1$ by the involution $(u,v) \\mapsto (-u,v)$, which has no fixed points. With $X = u^2$ the quotient is $v^4 = X(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,x/3$, followed by a scaling of $v$, turns this into the model above; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1^2 = x_0(3x_2 + x_4)$, $x_3^2 = x_2x_4$, $x_0^2 = x_3x_4 - 3x_2x_3 - 6x_2x_4$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{(x^2+3)\\,dT}{y^2}$, $\\frac{(x^2+3)\\,dT}{y^3}$, $\\frac{x(x^2+3)\\,dT}{y^3}$, $\\frac{x^2(x^2+3)\\,dT}{y^3}$."
     },
     {
       "id": "g9-quotient-g5-27",
@@ -1712,14 +1756,14 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = T(T^2+3)^2(T^2-6T-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $[32,27]$ quotient. Magma computation of the site maintainers: automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
+      "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = x(x^2+3)^2(x^2-6x-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $[32,27]$ quotient. Magma computation of the site maintainers: automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
       "notes": "Its automorphism group is that of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> in the catalogue; whether it is a member of that family is not checked here. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
       "references": [
         "LS24"
       ],
       "seed": true,
-      "equation": "y^4 = T^3\\,(T^2+3)^2\\,(T^2-6T-3)",
-      "model": "It is the quotient of the genus 9 curve $y^4 = q(x)\\,x^2(x^4-1)^2$ with $q = x^4 + 2\\sqrt{-3}\\,x^2 + 1$ by the involution $(x,y) \\mapsto (-x,-y)$, which has no fixed points. With $X = x^2$ and $Y = xy$ the quotient is $Y^4 = X^3(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,T/3$ turns the model in $X$ into this one up to a constant factor, which a scaling of $y$ removes; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1x_3 = x_0x_4$, $x_2^2 = x_1x_4 + 3x_0x_3$, $x_0x_1 = x_4^2 - 6x_3x_4 - 3x_3^2$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{T\\,dT}{y}$, $\\frac{T(T^2+3)\\,dT}{y^2}$, $\\frac{T^2(T^2+3)\\,dT}{y^3}$, $\\frac{T^3(T^2+3)\\,dT}{y^3}$."
+      "equation": "y^4 = x^3\\,(x^2+3)^2\\,(x^2-6x-3)",
+      "model": "It is the quotient of the genus 9 curve $v^4 = q(u)\\,u^2(u^4-1)^2$ with $q = u^4 + 2\\sqrt{-3}\\,u^2 + 1$ by the involution $(u,v) \\mapsto (-u,-v)$, which has no fixed points. With $X = u^2$ and $V = uv$ the quotient is $V^4 = X^3(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,x/3$, followed by a scaling of $V$, turns this into the model above; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1x_3 = x_0x_4$, $x_2^2 = x_1x_4 + 3x_0x_3$, $x_0x_1 = x_4^2 - 6x_3x_4 - 3x_3^2$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{x\\,dT}{y}$, $\\frac{x(x^2+3)\\,dT}{y^2}$, $\\frac{x^2(x^2+3)\\,dT}{y^3}$, $\\frac{x^3(x^2+3)\\,dT}{y^3}$."
     }
   ],
   "references": {

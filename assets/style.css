@@ -425,3 +425,9 @@ main h3 { font-size: 17.5px; }
 .code-wrap > pre { max-width: none; }
 .copy-btn { position: absolute; top: .5rem; right: .6rem; font: 600 .75rem var(--sans, inherit); color: var(--lavender); background: var(--panel); border: 1px solid var(--lavender); border-radius: var(--r-pill); padding: .15rem .65rem; cursor: pointer; opacity: .85; }
 .copy-btn:hover, .copy-btn:focus-visible { opacity: 1; background: var(--lavender); color: var(--panel); }
+
+/* Parameters of a family in its equation */
+:root { --param: #b5462f; }
+@media (prefers-color-scheme: dark) { :root { --param: #ff9e7d; } }
+.param { color: var(--param); }
+.lm-params { color: var(--muted); margin-top: -.2rem; }
