@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     tbody.innerHTML = out.map(r => `
       <tr class="row" data-href="example.html?id=${encodeURIComponent(r.id)}" title="${escapeAttr(plainText(r.name).replace(/^./, c => c.toUpperCase()))}">
-        <td data-col="label"><a class="label" href="example.html?id=${encodeURIComponent(r.id)}">${escapeHTML(labelOf(r))}</a>${r.type === "family" ? '<span class="tag">family</span>' : ""}</td>
+        <td data-col="label"><a class="label" href="example.html?id=${encodeURIComponent(r.id)}">${escapeHTML(labelOf(r))}</a>${r.type === "family" ? '<span class="tag">family</span>' : ""}${newBadgeHTML(r)}</td>
         <td data-col="genus" class="num">${escapeHTML(r.genus)}</td>
         <td data-col="dimension" class="num">${r.dimension ?? DASH}</td>
         <td data-col="group">${r.group || r.gap ? groupHTML(r) : DASH}</td>

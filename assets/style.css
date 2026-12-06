@@ -404,3 +404,11 @@ main h3 { font-size: 17.5px; }
 .search[hidden] { display: none; }
 #search-toggle + * { margin: 0; }
 #catalogue .legend { text-align: center; font-size: .9em; margin-top: .6rem; }
+
+/* NEW badge on recently added examples */
+@keyframes bf { 0%, 49% { fill: #E24B4A } 50%, 100% { fill: #FAC775 } }
+@keyframes bt { 0%, 49% { fill: #FAC775 } 50%, 100% { fill: #E24B4A } }
+.new-badge .bf { animation: bf 1.2s steps(1) infinite; }
+.new-badge .bt { animation: bt 1.2s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .new-badge .bf, .new-badge .bt { animation: none; } }
+.new-badge { vertical-align: middle; margin-left: .35rem; }

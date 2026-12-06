@@ -265,3 +265,18 @@ function decidedHTML(r, examples) {
   if (!isQuotient(r) && r.criterion) return `${escapeHTML(r.criterion)} (${rel.replace(/^M/, "m")})`;
   return rel;
 }
+
+// NEW badge: shown for 3 months after the date in r.added ("YYYY-MM-DD").
+function isNew(r, now = new Date()) {
+  if (!r.added) return false;
+  const end = new Date(r.added + "T00:00:00");
+  if (isNaN(end)) return false;
+  end.setMonth(end.getMonth() + 3);
+  return now < end;
+}
+function newBadgeHTML(r) {
+  if (!isNew(r)) return "";
+  return `<svg class="new-badge" width="44" height="26" viewBox="0 0 100 60" role="img" aria-label="New"><title>Added ${escapeHTML(r.added)}</title>`
+    + `<polygon class="bf" fill="#E24B4A" points="98,30 83.4,32.9 94.4,40.7 78.3,38.3 83.9,49.8 68.9,42.5 68.4,55.9 56.6,44.7 50,58 43.4,44.7 31.6,55.9 31.1,42.5 16.1,49.8 21.7,38.3 5.6,40.7 16.6,32.9 2,30 16.6,27.1 5.6,19.3 21.7,21.7 16.1,10.2 31.1,17.5 31.6,4.1 43.4,15.3 50,2 56.6,15.3 68.4,4.1 68.9,17.5 83.9,10.2 78.3,21.7 94.4,19.3 83.4,27.1"/>`
+    + `<text class="bt" x="50" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="#FAC775" style="font-family: Arial, Helvetica, sans-serif;">NEW</text></svg>`;
+}

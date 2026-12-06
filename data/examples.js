@@ -2,6 +2,7 @@
 //
 // Each example:
 //   id          short name used in the page address (example.html?id=...); never change it once published
+//   added       date the example was added, "YYYY-MM-DD"; it carries a NEW badge for 3 months
 //   type        "curve" or "family"
 //   name, equation (TeX) or description (plain text), field    shown on the example's own page
 //   genus
@@ -1086,6 +1087,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d9-72",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The member of the $D_9$ family with automorphism group $[72,15]$",
@@ -1126,6 +1128,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d12-48",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The member of the $D_{12}$ family with automorphism group $[48,15]$",
@@ -1167,6 +1170,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d15-60",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The member of the $D_{15}$ family with automorphism group $[60,8]$",
@@ -1207,6 +1211,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "y83-component",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "A component of the {{shimura-curve|Shimura curve}} $Y(8,3)$",
@@ -1247,6 +1252,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "shimura-210",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The {{shimura-curve|Shimura curve}} $X_0^{210}(1)$",
@@ -1296,6 +1302,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "shimura-330",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The {{shimura-curve|Shimura curve}} $X_0^{330}(1)$",
@@ -1345,6 +1352,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "x0-54",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular curve $X_0(54)$",
@@ -1382,6 +1390,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "modular-quartic-217",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular {{plane-quartic|plane quartic}} $C^A_{217}$",
@@ -1421,6 +1430,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "modular-quartic-295",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular {{plane-quartic|plane quartic}} $C^A_{295}$",
@@ -1460,6 +1470,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "modular-quartic-329",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular {{plane-quartic|plane quartic}} $C^C_{329}$",
@@ -1499,6 +1510,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "modular-quartic-475",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular {{plane-quartic|plane quartic}} $C^E_{475}$",
@@ -1538,6 +1550,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "modular-quartic-1175",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular {{plane-quartic|plane quartic}} $C^D_{1175}$",
@@ -1577,6 +1590,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "modular-quartic-459",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "The modular {{plane-quartic|plane quartic}} $C^{B,I}_{459}$",
@@ -1617,6 +1631,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "g9-quotient-g5-28",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,28]$",
@@ -1653,6 +1668,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "g9-quotient-g5-27",
+      "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,27]$",
