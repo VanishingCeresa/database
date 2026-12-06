@@ -407,3 +407,5 @@ main h3 { font-size: 17.5px; }
 
 /* NEW badge on recently added examples (catalogue only) */
 .new-badge { vertical-align: middle; margin-left: .35rem; }
+
+.lm-body .footnote { font-size: .9em; color: var(--muted); margin-top: .4rem; }

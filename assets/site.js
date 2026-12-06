@@ -229,7 +229,7 @@ function gonalityOf(r) {
 function gonalityHTML(r) {
   const g = gonalityOf(r);
   if (!g) return "";
-  return `$${g.value}$${g.how ? ` &nbsp;<span class="muted">(${linkKnowls(g.how)})</span>` : ""}`;
+  return `$${g.value}$${g.how ? "*" : ""}`;
 }
 // Short names of the criteria for the catalogue table (the full name is shown on hover and on the example page).
 const CRITERION_ABBREV = [
