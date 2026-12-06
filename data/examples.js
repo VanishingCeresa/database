@@ -138,6 +138,11 @@ window.CERESA_EXAMPLES = {
           "id": "genus9-cyclic-quartic",
           "relation": "Quotient of",
           "how": "It is the quotient by the normal Klein four-subgroup, the only non-hyperelliptic one among the $8$ quotients of genus $3$; a Magma computation by the site maintainers gives the model $-s X^4 + s Y^3 Z - 6Y^2Z^2 - 4s YZ^3 + 24Z^4 = 0$ with $s = 2\\zeta_{12}^2 - 1 = \\sqrt{-3}$. Checked on this site: in the chart $Z = 1$ this reads $X^4 = Y^3 + 2sY^2 - 4Y - 8s$, and translating $Y$ removes both the quadratic and the linear term (as $-4 - (2s)^2/3 = 0$), leaving $X^4 = Y^3 - \\tfrac{64}{9}s$, which is isomorphic to $y^4 = x^3 - 1$."
+        },
+        {
+          "id": "g9-quotient-g5-28",
+          "relation": "Quotient of",
+          "how": "It is the quotient of $y^4 = T(T^2+3)^2(T^2-6T-3)$ by the involution $(T,y) \\mapsto (-3/T,\\,-3y/T^2)$, which has no fixed points. The functions $W = T - 3/T$ and $z = y/T$ are invariant and satisfy $z^4 = (W^2+12)(W-6)$; with $u = W - 2$ this is $z^4 = u^3 - 64$, which is isomorphic to $y^4 = x^3 - 1$ over $\\mathbb{Q}(\\sqrt{2})$. Checked on this site."
         }
       ],
       "proofs": [
@@ -1640,7 +1645,7 @@ window.CERESA_EXAMPLES = {
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,28]$",
       "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,28)$",
       "genus": 5,
-      "field": "$\\overline{\\mathbb{Q}}$",
+      "field": "$\\mathbb{Q}$",
       "gap": [
         32,
         28
@@ -1654,7 +1659,7 @@ window.CERESA_EXAMPLES = {
       },
       "nonhyp": {
         "proved": true,
-        "how": "Magma computation provided by the site maintainers."
+        "how": "Its canonical model is cut out by $3$ quadrics in $\\mathbb{P}^4$ (see the equation section); a hyperelliptic curve of genus $5$ would satisfy $6$. Computed on this site, in agreement with the Magma computation of the site maintainers."
       },
       "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. The quotient does not satisfy the invariant criteria itself: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$.",
       "methods": [
@@ -1662,12 +1667,14 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "verified": "Automorphism group $\\mathrm{SmallGroup}(32,28)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 4$ (out of $\\dim \\bigwedge^3 H^1 = 120$), from the characters $\\chi_{H^1}(g) = \\mathrm{tr}(M) + \\mathrm{tr}(M^{-1})$ and $\\chi_{\\wedge^3} = (\\chi(g)^3 - 3\\chi(g)\\chi(g^2) + 2\\chi(g^3))/6$. Magma computation provided by the site maintainers, over $L = \\mathbb{Q}(\\zeta_{12})$ (and over $\\mathbb{Q}(\\zeta_{24})$ for the genus 5 quotients, where the automorphism group does not grow).",
+      "verified": "Computed on this site with SymPy and NumPy: genus $5$ from a basis of holomorphic differentials, the $3$ canonical quadrics, and the automorphism group, of order $32$: $16$ automorphisms are visible on the model (the $\\mu_4$-action on $y$ and lifts of Möbius maps of $T$), and the other $16$ are lifts of automorphisms of the Picard curve below. On the holomorphic differentials, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$. This agrees with the Magma computation of the site maintainers (automorphism group $\\mathrm{SmallGroup}(32,28)$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$).",
       "notes": "Like the genus 3 quotient of the Fricke–Macbeath curve, an example where the cycle vanishes although no invariant criterion applies to the curve itself. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "equation": "y^4 = T\\,(T^2+3)^2\\,(T^2-6T-3)",
+      "model": "It is the quotient of the genus 9 curve $y^4 = q(x)\\,x^2(x^4-1)^2$ with $q = x^4 + 2\\sqrt{-3}\\,x^2 + 1$ by the involution $(x,y) \\mapsto (-x,y)$, which has no fixed points. With $X = x^2$ the quotient is $y^4 = X(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,T/3$ turns the model in $X$ into this one up to a constant factor, which a scaling of $y$ removes; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1^2 = x_0(3x_2 + x_4)$, $x_3^2 = x_2x_4$, $x_0^2 = x_3x_4 - 3x_2x_3 - 6x_2x_4$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{(T^2+3)\\,dT}{y^2}$, $\\frac{(T^2+3)\\,dT}{y^3}$, $\\frac{T(T^2+3)\\,dT}{y^3}$, $\\frac{T^2(T^2+3)\\,dT}{y^3}$."
     },
     {
       "id": "g9-quotient-g5-27",
@@ -1677,7 +1684,7 @@ window.CERESA_EXAMPLES = {
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,27]$",
       "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,27)$",
       "genus": 5,
-      "field": "$\\overline{\\mathbb{Q}}$",
+      "field": "$\\mathbb{Q}$",
       "gap": [
         32,
         27
@@ -1691,7 +1698,7 @@ window.CERESA_EXAMPLES = {
       },
       "nonhyp": {
         "proved": true,
-        "how": "Magma computation provided by the site maintainers."
+        "how": "Its canonical model is cut out by $3$ quadrics in $\\mathbb{P}^4$ (see the equation section); a hyperelliptic curve of genus $5$ would satisfy $6$. Computed on this site, in agreement with the Magma computation of the site maintainers."
       },
       "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. Here the invariants also vanish: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 0$.",
       "methods": [
@@ -1699,12 +1706,14 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "verified": "Automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$. Magma computation provided by the site maintainers, over $L = \\mathbb{Q}(\\zeta_{12})$ (and over $\\mathbb{Q}(\\zeta_{24})$ for the genus 5 quotients, where the automorphism group does not grow).",
+      "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = T(T^2+3)^2(T^2-6T-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $[32,27]$ quotient. Magma computation of the site maintainers: automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
       "notes": "Its automorphism group is that of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> in the catalogue; whether it is a member of that family is not checked here. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "equation": "y^4 = T^3\\,(T^2+3)^2\\,(T^2-6T-3)",
+      "model": "It is the quotient of the genus 9 curve $y^4 = q(x)\\,x^2(x^4-1)^2$ with $q = x^4 + 2\\sqrt{-3}\\,x^2 + 1$ by the involution $(x,y) \\mapsto (-x,-y)$, which has no fixed points. With $X = x^2$ and $Y = xy$ the quotient is $Y^4 = X^3(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,T/3$ turns the model in $X$ into this one up to a constant factor, which a scaling of $y$ removes; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1x_3 = x_0x_4$, $x_2^2 = x_1x_4 + 3x_0x_3$, $x_0x_1 = x_4^2 - 6x_3x_4 - 3x_3^2$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{T\\,dT}{y}$, $\\frac{T(T^2+3)\\,dT}{y^2}$, $\\frac{T^2(T^2+3)\\,dT}{y^3}$, $\\frac{T^3(T^2+3)\\,dT}{y^3}$."
     }
   ],
   "references": {
