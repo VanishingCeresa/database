@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612061302">
-<link rel="stylesheet" href="assets/style.css?v=202612061302">
-<script src="assets/gate.js?v=202612061302"></script>
-<script defer src="assets/katex/katex.min.js?v=202612061302"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612061302"></script>
-<script defer src="data/examples.js?v=202612061302"></script>
-<script defer src="data/knowls.js?v=202612061302"></script>
-<script defer src="assets/site.js?v=202612061302"></script>
-<script defer src="assets/knowls.js?v=202612061302"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612061303">
+<link rel="stylesheet" href="assets/style.css?v=202612061303">
+<script src="assets/gate.js?v=202612061303"></script>
+<script defer src="assets/katex/katex.min.js?v=202612061303"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612061303"></script>
+<script defer src="data/examples.js?v=202612061303"></script>
+<script defer src="data/knowls.js?v=202612061303"></script>
+<script defer src="assets/site.js?v=202612061303"></script>
+<script defer src="assets/knowls.js?v=202612061303"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -68,6 +68,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   const sigMark = sigMath ? autMark("Quotient genus, then the orders of the branch points of $C\\to C/\\mathrm{Aut}(C)$.") : "";
   const autFootnotes = () => autNotes.map((t, i) => `<p class="footnote">${"*".repeat(i + 1)} ${t}</p>`).join("");
   const lmfdb = lmfdbURL(r);
+  // Several equations "E1, \quad E2, \quad E3 \quad \subset P^n" are shown as a system: a brace on the left, one equation per line.
+  function systemTeX(eq) {
+    const m = eq.match(/^(.*?)\s*\\quad\s*(\\subset[\s\S]*)$/);
+    const body = m ? m[1] : eq, tail = m ? m[2] : "";
+    const parts = body.split(/\s*,\s*\\quad\s*/);
+    if (parts.length < 2) return eq;
+    return `\\begin{cases} ${parts.join(" \\\\[2pt] ")} \\end{cases}${tail ? " \\quad " + tail : ""}`;
+  }
 
   main.innerHTML = `
   <div class="lm">
@@ -80,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       <p>${intro}</p>
 
       <h2>Equation</h2>
-      ${r.equation ? `<div class="lm-eq">$$${r.equation}$$</div>` : r.description ? `<p>${linkKnowls(r.description)}</p>` : `<p>${NONE}</p>`}
+      ${r.equation ? `<div class="lm-eq">$$${systemTeX(r.equation)}$$</div>` : r.description ? `<p>${linkKnowls(r.description)}</p>` : `<p>${NONE}</p>`}
       ${r.model ? `<p>${linkKnowls(r.model)}</p>` : ""}
 
       <h2>Invariants</h2>
