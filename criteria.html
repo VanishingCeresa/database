@@ -3,24 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LS and QZ vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612060314">
-<link rel="stylesheet" href="assets/style.css?v=202612060314">
-<script src="assets/gate.js?v=202612060314"></script>
-<script defer src="assets/katex/katex.min.js?v=202612060314"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612060314"></script>
-<script defer src="data/examples.js?v=202612060314"></script>
-<script defer src="data/knowls.js?v=202612060314"></script>
-<script defer src="assets/site.js?v=202612060314"></script>
-<script defer src="assets/knowls.js?v=202612060314"></script>
+<title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612060321">
+<link rel="stylesheet" href="assets/style.css?v=202612060321">
+<script src="assets/gate.js?v=202612060321"></script>
+<script defer src="assets/katex/katex.min.js?v=202612060321"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612060321"></script>
+<script defer src="data/examples.js?v=202612060321"></script>
+<script defer src="data/knowls.js?v=202612060321"></script>
+<script defer src="assets/site.js?v=202612060321"></script>
+<script defer src="assets/knowls.js?v=202612060321"></script>
 </head>
-<body data-section="criteria">
+<body data-section="criteria" data-toc>
 <header class="site"></header>
 <main>
-  <h1 class="wide">LS and QZ vanishing criteria</h1>
+  <h1 class="wide">Vanishing criteria</h1>
   <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, $J$ is its <a class="knowl" data-knowl="jacobian">Jacobian</a>,
     and $\kappa(C)$ is its <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a>, taken with $\mathbb{Q}$-coefficients. Both criteria are stated in terms of the action of
     <a class="knowl" data-knowl="automorphism-group">$\mathrm{Aut}(C)$</a> on cohomology.</p>
+
+  <h2 id="background">Background</h2>
+  <p>Fix a divisor $e$ of degree $1$ on $C$, with $\mathbb{Q}$-coefficients, and let $\iota_e \colon C \to J$, $P \mapsto [P - e]$, be the Abel–Jacobi map.
+    The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> is
+    $$\kappa(C, e) = [\iota_e(C)] - [-1]^*[\iota_e(C)] \in \mathrm{CH}_1(J)_{\mathbb{Q}},$$
+    and the Gross–Kudla–Schoen <a class="knowl" data-knowl="modified-diagonal">modified diagonal cycle</a> is
+    $$\Delta(C, e) = \Delta_{123} - \Delta_{12} - \Delta_{13} - \Delta_{23} + \Delta_1 + \Delta_2 + \Delta_3 \in \mathrm{CH}_1(C^3)_{\mathbb{Q}},$$
+    where $\Delta_{123} = \{(x,x,x)\}$ is the small diagonal, $\Delta_{12} = \{(x,x,e)\}$ and so on, and $\Delta_1 = \{(x,e,e)\}$ and so on.
+    Both are homologically trivial. With $\mathbb{Q}$-coefficients, &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients.</p>
+  <div class="thm" id="zhang"><p><span class="thm-head">Theorem 1</span> [Zha10, Theorem 1.5.5]. <em>If $\Delta(C, e) = 0$, then $(2g-2)\,e = K_C$ in $\mathrm{CH}^1(C)_{\mathbb{Q}}$ and $\kappa(C, e) = 0$.
+    Conversely, if $\kappa(C, e) = 0$, then $\Delta(C, e) = 0$.</em></p></div>
+  <p>So the vanishing of the modified diagonal cycle is equivalent to the vanishing of the Ceresa cycle, and the natural base point is the canonical one, $\xi = K_C/(2g-2)$:
+    throughout this site, $\kappa(C) = \kappa(C, \xi)$ and &ldquo;the Ceresa cycle vanishes&rdquo; means that $\kappa(C)$ is torsion, equivalently that $\Delta(C, \xi)$ is.
+    The criteria below are stated for one or the other, depending on the source; by Theorem 1 they say the same.</p>
 
   <h2 id="laga-shnidman">Laga–Shnidman</h2>
   <div class="thm"><p><span class="thm-head">Criterion A (Laga–Shnidman).</span> <em>If $H^3(J)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="rational-equivalence">rational equivalence</a>.</em> [LS24, Theorem A]</p></div>
@@ -30,6 +44,20 @@
   <h2 id="qiu-zhang">Qiu–Zhang</h2>
   <div class="thm"><p><span class="thm-head">Criterion (Qiu–Zhang).</span> <em>If $\bigl(H^1(C)^{\otimes 3}\bigr)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C) = 0$ in the <a class="knowl" data-knowl="chow-group">Chow group</a>.</em> [QZ24]</p></div>
   <p class="todo">Add details here.</p>
+
+  <h2 id="quotients">Quotients</h2>
+  <p>A vanishing result passes from a curve to all of its quotients, and more generally to every curve it covers.</p>
+  <div class="thm" id="quotient-prop"><p><span class="thm-head">Proposition 2</span> [LR25, Proposition 6.1]. <em>Let $\pi \colon C \to D$ be a finite morphism of curves of genus at least $2$, and let $e$ be a divisor of degree $1$ on $C$.
+    If $\kappa(C, e) = 0$ in $\mathrm{CH}_1(J_C)_{\mathbb{Q}}$, then $\kappa(D, \pi_* e) = 0$ in $\mathrm{CH}_1(J_D)_{\mathbb{Q}}$.
+    In particular, if the Ceresa cycle of $C$ vanishes, then so does the Ceresa cycle of every quotient $C/H$ by a subgroup $H \subseteq \mathrm{Aut}(C)$ with $C/H$ of genus at least $2$.</em></p></div>
+  <div class="proof"><p><em>Proof.</em> The morphism $\pi$ induces $\alpha = \pi_* \colon J_C \to J_D$, $[\textstyle\sum n_i P_i] \mapsto [\sum n_i \pi(P_i)]$, and
+    $\alpha \circ \iota_e = \iota_{\pi_* e} \circ \pi$, since $[P - e] \mapsto [\pi(P) - \pi_* e]$. So $\alpha$ maps $\iota_e(C)$ onto $\iota_{\pi_*e}(D)$ with degree $\deg \pi$, and
+    $\alpha_*[\iota_e(C)] = \deg(\pi)\,[\iota_{\pi_* e}(D)]$. As $\alpha$ is a homomorphism, it commutes with $[-1]$, hence
+    $$\alpha_*\,\kappa(C, e) = \deg(\pi)\, \kappa(D, \pi_* e).$$
+    If $\kappa(C, e) = 0$, the right-hand side vanishes, and since $\deg \pi \neq 0$ and the coefficients are rational, $\kappa(D, \pi_* e) = 0$. $\square$</p></div>
+  <p>[LR25] state the contrapositive: if the Ceresa cycle of $D$ is nonzero for every base point, then that of $C$ is nonzero for every base point; they apply it to the coverings $X_0(N) \to X_0(p)$ for primes $p \mid N$.
+    For the canonical base point, if $\kappa(C) = 0$, then $\kappa(D, \pi_*\xi_C) = 0$, so by Theorem 1, $\Delta(D, \pi_*\xi_C) = 0$ and $(2g_D - 2)\,\pi_*\xi_C = K_D$; that is, $\pi_*\xi_C = \xi_D$ in $\mathrm{CH}^1(D)_{\mathbb{Q}}$ and $\kappa(D) = 0$.
+    In the catalogue, examples obtained this way are labelled with kind $1$ (see <a href="conventions.html">conventions</a>), for instance the genus $3$ quotient of the Fricke–Macbeath curve and the quotients of the genus $9$ curve.</p>
 
   <p>Before applying either criterion, <a href="non-hyperelliptic.html">check that the curve is not hyperelliptic</a>. To check the hypotheses in practice, see the <a href="implementation.html">implementation</a>.</p>
 </main>

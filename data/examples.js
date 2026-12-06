@@ -1721,6 +1721,14 @@ window.CERESA_EXAMPLES = {
       "text": "T. Bhatnagar, S. Devadas, T. D'Nelly-Warady and P. Srinivasan, Covers of curves, Ceresa cycles, and unlikely intersections.",
       "url": "https://arxiv.org/abs/2603.01445"
     },
+    "LR25": {
+      "text": "E. Lupoian and J. Rawson, Ceresa cycles of X_0(N).",
+      "url": "https://arxiv.org/abs/2501.14060"
+    },
+    "Zha10": {
+      "text": "S.-W. Zhang, Gross–Schoen cycles and dualising sheaves, Invent. Math. 179 (2010), 1–73.",
+      "url": "https://doi.org/10.1007/s00222-009-0209-3"
+    },
     "Bea21": {
       "text": "A. Beauville, A non-hyperelliptic curve with torsion Ceresa class, C. R. Math. Acad. Sci. Paris 359 (2021).",
       "url": "https://www.numdam.org/articles/10.5802/crmath.226/"

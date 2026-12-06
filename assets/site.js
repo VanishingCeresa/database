@@ -23,7 +23,7 @@ const NAV = [
   ]},
   { label: "Vanishing criteria", href: "criteria.html", section: "criteria", items: [
       ["non-hyperelliptic.html", "Testing non-hyperellipticity"],
-      ["criteria.html", "LS and QZ vanishing criteria"],
+      ["criteria.html", "Vanishing criteria"],
       ["implementation.html", "Implementation"],
   ]},
   { label: "Open questions", href: "questions.html", section: "questions" },
@@ -163,9 +163,29 @@ function addPageReferences(scope) {
   scope.append(h, ul);
 }
 
+// Table of contents: pages with data-toc on <body> get a list of their sections (h2, and h3 under them),
+// placed after the introduction. Headings need an id.
+function addTOC(main) {
+  const heads = [...main.querySelectorAll("h2[id], h3[id]")];
+  if (heads.length < 2) return;
+  const items = [];
+  heads.forEach(h => {
+    if (h.tagName === "H3" && items.length) items[items.length - 1].subs.push(h);
+    else items.push({ h, subs: [] });
+  });
+  const a = h => `<a href="#${h.id}">${escapeHTML(h.textContent)}</a>`;
+  const nav = document.createElement("nav");
+  nav.className = "toc";
+  nav.innerHTML = '<p class="toc-title">Contents</p><ol>' + items.map(it =>
+    `<li>${a(it.h)}${it.subs.length ? `<ol>${it.subs.map(h => `<li>${a(h)}</li>`).join("")}</ol>` : ""}</li>`).join("") + "</ol>";
+  const first = main.querySelector("h2");
+  first.parentNode.insertBefore(nav, first);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderChrome();
   if (!document.body.hasAttribute("data-no-refs")) addPageReferences(document.querySelector("main"));
+  if (document.body.hasAttribute("data-toc")) addTOC(document.querySelector("main"));
   if (!document.body.dataset.deferMath) typeset();
 });
 
