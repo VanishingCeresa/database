@@ -252,7 +252,7 @@ window.CERESA_EXAMPLES = {
 
       "dimension": 0,
       "name": "{{plane-quartic|Plane quartics}} from {{shimura-curve|Shimura curves}}",
-      "description": "Five explicit Shimura curves of genus 3",
+      "description": "Six explicit genus-3 quotients of modular curves: $C^A_{217}$, $C^A_{295}$, $C^C_{329}$, $C^E_{475}$, $C^D_{1175}$ and $C^{B,I}_{459}$ in the notation of González-Jiménez and Oyono",
       "genus": 3,
       "field": "number fields",
       "gap": [
@@ -274,9 +274,10 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2023",
-      "notes": "These curves have trivial automorphism group, so automorphisms are not the only reason for vanishing.",
+      "notes": "[QZ23, Theorem 4.3.1] states that all six curves have vanishing modified diagonal cycle; the first five have trivial automorphism group and $C^{B,I}_{459}$ has automorphism group of order at most 2. So automorphisms are not the reason for vanishing. <b>Warning.</b> The proof checks, for each curve, a condition on the Atkin–Lehner signs of its newforms. The catalogue (version 3) reports an audit giving $w_7 = w_{31} = +1$ for $C^A_{217}$, which is incompatible with that condition. LMFDB has two Galois orbits of dimension 3 at level 217: 217.2.a.a with signs $(-1,-1)$ and 217.2.a.b with signs $(+1,+1)$, so the condition holds for $C^A_{217}$ only if its Jacobian corresponds to 217.2.a.a. This is an unresolved issue with the published argument, not a proof that the cycle has infinite order. The later paper [Q] does not discuss these curves.",
       "references": [
-        "QZ23"
+        "QZ23",
+        "Q"
       ],
       "seed": true
     },
@@ -1006,6 +1007,257 @@ window.CERESA_EXAMPLES = {
         "LS24"
       ],
       "seed": true
+    },
+    {
+      "id": "ls-d9-72",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The member of the $D_9$ family with automorphism group $[72,15]$",
+      "description": "Special member of the one-parameter $D_9$ family whose automorphism group has order 72",
+      "genus": 6,
+      "field": "number field",
+      "gap": [
+        72,
+        15
+      ],
+      "signature": [
+        2,
+        4,
+        9
+      ],
+      "status": "conditional",
+      "conjecture": "Hodge conjecture",
+      "criterion": "Laga–Shnidman (B)",
+      "parent": {
+        "id": "ls-d9",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "The automorphism group contains the dihedral group of the $D_9$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
+      },
+      "proof": "It is a member of the $D_9$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "methods": [
+        "Specialisation of a family"
+      ],
+      "credit": "J. Laga and A. Shnidman",
+      "year": "2024",
+      "notes": "Listed in the catalogue (version 3) as the point of the $D_{18}$ pencil $y^9 = R_1R_3^t$ with group $\\mathrm{SG}(72,15)$ and signature $(0;2,4,9)$. The parameter value is not recorded here.",
+      "references": [
+        "LS24"
+      ],
+      "seed": true
+    },
+    {
+      "id": "ls-d12-48",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The member of the $D_{12}$ family with automorphism group $[48,15]$",
+      "description": "Special member of the one-parameter $D_{12}$ family whose automorphism group has order 48",
+      "genus": 6,
+      "field": "number field",
+      "gap": [
+        48,
+        15
+      ],
+      "signature": [
+        2,
+        6,
+        8
+      ],
+      "status": "conditional",
+      "conjecture": "Hodge conjecture",
+      "criterion": "Laga–Shnidman (B)",
+      "parent": {
+        "id": "ls-d12",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "The automorphism group contains the dihedral group of the $D_{12}$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
+      },
+      "proof": "It is a member of the $D_{12}$ family, which satisfies criterion (B) [LS24, Example 3.9]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "methods": [
+        "Specialisation of a family"
+      ],
+      "credit": "J. Laga and A. Shnidman",
+      "year": "2024",
+      "notes": "Listed in the catalogue (version 3) as the point of the $D_{24}$ pencil $y^{12} = R_1^3R_4^t$ with group $\\mathrm{SG}(48,15)$ and signature $(0;2,6,8)$. Every smooth member of this family, so also this curve, has Ceresa cycle of infinite order in the Chow group [BDDS26, Theorem 3]. The parameter value is not recorded here.",
+      "references": [
+        "LS24",
+        "BDDS26"
+      ],
+      "seed": true
+    },
+    {
+      "id": "ls-d15-60",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The member of the $D_{15}$ family with automorphism group $[60,8]$",
+      "description": "Special member of the one-parameter $D_{15}$ family whose automorphism group has order 60",
+      "genus": 8,
+      "field": "number field",
+      "gap": [
+        60,
+        8
+      ],
+      "signature": [
+        2,
+        6,
+        10
+      ],
+      "status": "conditional",
+      "conjecture": "Hodge conjecture",
+      "criterion": "Laga–Shnidman (B)",
+      "parent": {
+        "id": "ls-d15",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "The automorphism group contains the dihedral group of the $D_{15}$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
+      },
+      "proof": "It is a member of the $D_{15}$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "methods": [
+        "Specialisation of a family"
+      ],
+      "credit": "J. Laga and A. Shnidman",
+      "year": "2024",
+      "notes": "Listed in the catalogue (version 3) as the point of the $D_{30}$ pencil $y^{15} = R_1^3R_5^t$ with group $\\mathrm{SG}(60,8)$ and signature $(0;2,6,10)$. The parameter value is not recorded here.",
+      "references": [
+        "LS24"
+      ],
+      "seed": true
+    },
+    {
+      "id": "y83-component",
+      "type": "curve",
+      "dimension": 0,
+      "name": "A component of the {{shimura-curve|Shimura curve}} $Y(8,3)$",
+      "description": "A geometric component of the Shimura curve $Y(8,3)$, isomorphic to $Y(8,3)/\\langle w_2\\rangle$",
+      "genus": 4,
+      "field": "number field",
+      "gap": [
+        24,
+        12
+      ],
+      "signature": [
+        2,
+        2,
+        2,
+        4
+      ],
+      "group": "S_4",
+      "status": "chow",
+      "criterion": "Qiu (Shimura curves)",
+      "nonhyp": {
+        "proved": true,
+        "how": "Shown in [Q, Ex. 4.5.6]: no curve of genus 4 whose automorphism group contains $S_4$ is hyperelliptic."
+      },
+      "proof": "Qiu proves that the {{modified-diagonal|modified diagonal cycle}} vanishes in the Chow group, by showing that the relevant invariant trilinear forms on automorphic representations vanish [Q, Ex. 4.5.6].",
+      "methods": [
+        "Shimura curves",
+        "Automorphic representations"
+      ],
+      "credit": "C. Qiu",
+      "year": "2023–2025",
+      "verified": "Signature computed on this site: by Riemann–Hurwitz, $(0;2,2,2,4)$ is the only signature for an action of $S_4$ in genus 4 with one-dimensional moduli, which is the family of [Q, Ex. 4.5.6].",
+      "notes": "$\\mathrm{Aut}(C) \\cong S_4$ and $J(C)$ is isogenous to $E_1^3 \\times E_2$, with $E_1$ without CM and $E_2$ with CM by $\\mathbb{Q}(\\sqrt{-3})$ [Q, Ex. 4.5.6]. It is not one of the curves of [QZ24, §4].",
+      "references": [
+        "Q",
+        "QZ24"
+      ],
+      "seed": true
+    },
+    {
+      "id": "shimura-210",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The {{shimura-curve|Shimura curve}} $X_0^{210}(1)$",
+      "description": "Shimura curve of discriminant $210 = 2\\cdot3\\cdot5\\cdot7$ and level 1",
+      "genus": 5,
+      "field": "number field",
+      "gap": [
+        16,
+        14
+      ],
+      "signature": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "group": "C_2^4",
+      "status": "chow",
+      "criterion": "Laterveer",
+      "parent": {
+        "id": "humbert",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "Stated in [Q, Ex. 4.3.3]."
+      },
+      "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.3].",
+      "methods": [
+        "Automorphism groups",
+        "Tautological ring"
+      ],
+      "credit": "C. Qiu",
+      "year": "2023–2025",
+      "verified": "Signature computed on this site: $C_2^4$ acting in genus 5 forces the signature $(0;2,2,2,2,2)$ by Riemann–Hurwitz (a quotient of genus 1 would need one branch point, impossible for an abelian group).",
+      "notes": "Here $S_B = \\{2,3,5,7\\}$ in the notation of [Q], where the curve is written $Y_0(1)$.",
+      "references": [
+        "Q",
+        "Lat23"
+      ],
+      "seed": true
+    },
+    {
+      "id": "shimura-330",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The {{shimura-curve|Shimura curve}} $X_0^{330}(1)$",
+      "description": "Shimura curve of discriminant $330 = 2\\cdot3\\cdot5\\cdot11$ and level 1",
+      "genus": 5,
+      "field": "number field",
+      "gap": [
+        16,
+        14
+      ],
+      "signature": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "group": "C_2^4",
+      "status": "chow",
+      "criterion": "Laterveer",
+      "parent": {
+        "id": "humbert",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "Stated in [Q, Ex. 4.3.3]."
+      },
+      "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.3].",
+      "methods": [
+        "Automorphism groups",
+        "Tautological ring"
+      ],
+      "credit": "C. Qiu",
+      "year": "2023–2025",
+      "verified": "Signature computed on this site, as for $X_0^{210}(1)$.",
+      "notes": "Here $S_B = \\{2,3,5,11\\}$ in the notation of [Q], where the curve is written $Y_0(1)$.",
+      "references": [
+        "Q",
+        "Lat23"
+      ],
+      "seed": true
     }
   ],
   "references": {
@@ -1052,6 +1304,10 @@ window.CERESA_EXAMPLES = {
     "LS24": {
       "text": "J. Laga and A. Shnidman, Vanishing criteria for Ceresa cycles, Compositio Math. 161 (2025).",
       "url": "https://arxiv.org/abs/2406.03891"
+    },
+    "Q": {
+      "text": "C. Qiu, Finiteness properties for Shimura curves and modified diagonal cycles.",
+      "url": "https://arxiv.org/abs/2310.20600"
     },
     "QZ23": {
       "text": "C. Qiu and W. Zhang, Vanishing results for the modified diagonal cycles II: Shimura curves.",
