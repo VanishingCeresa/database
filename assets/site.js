@@ -217,6 +217,20 @@ function compareExamples(a, b) {
 // "Decided by" column. When an example is obtained from another one (a quotient, say),
 // give it  "parent": { "id": "<id of the other example>", "relation": "Quotient of" }
 // and the column shows the relation with a link to that example's label.
+// Gonality over an algebraically closed field: r.gonality = { value, how } if recorded; otherwise
+// it is filled in for non-hyperelliptic curves of genus 3 and 4, where it is always 3.
+function gonalityOf(r) {
+  if (r.gonality) return r.gonality;
+  if (!r.nonhyp?.proved) return null;
+  if (r.genus === 3) return { value: 3, how: "a non-hyperelliptic curve of genus $3$ is a plane quartic, and projection from a point of the curve has degree $3$" };
+  if (r.genus === 4) return { value: 3, how: "the canonical model lies on a quadric in $\\mathbb{P}^3$, and a line of a ruling of the quadric meets the curve in $3$ points" };
+  return null;
+}
+function gonalityHTML(r) {
+  const g = gonalityOf(r);
+  if (!g) return '<span class="muted">not recorded</span>';
+  return `$${g.value}$${g.how ? ` &nbsp;<span class="muted">(${linkKnowls(g.how)})</span>` : ""}`;
+}
 function decidedHTML(r, examples) {
   const p = r.parent && examples.find(x => x.id === r.parent.id);
   if (!p) return escapeHTML(r.criterion);

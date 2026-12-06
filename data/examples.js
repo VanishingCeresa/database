@@ -408,6 +408,7 @@ window.CERESA_EXAMPLES = {
       "name": "Wiman's curve with 160 automorphisms",
       "description": "Equation in [QZ24, §4.1.4]",
       "genus": 5,
+      "gonality": {"value": 4, "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
       "field": "number field",
       "gap": [
         160,
@@ -445,6 +446,7 @@ window.CERESA_EXAMPLES = {
       "name": "Wiman's curve with 96 automorphisms",
       "description": "Equation in [QZ24, §4.1.5]",
       "genus": 5,
+      "gonality": {"value": 4, "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
       "field": "number field",
       "gap": [
         96,
@@ -484,6 +486,7 @@ window.CERESA_EXAMPLES = {
       "name": "A one-parameter family of genus 5",
       "description": "Curves with a $(\\mathbb{Z}/2)^2 \\wr \\mathbb{Z}/2$-action of signature $(2,2,2,4)$",
       "genus": 5,
+      "gonality": {"value": 4, "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
       "field": "number fields",
       "gap": [
         32,
@@ -851,6 +854,7 @@ window.CERESA_EXAMPLES = {
       "name": "Humbert curves",
       "equation": "\\textstyle\\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} a_i x_i^2 = \\sum_{i=0}^{4} a_i^2 x_i^2 = 0 \\ \\subset \\mathbb{P}^4",
       "genus": 5,
+      "gonality": {"value": 4, "how": "A Humbert curve's canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
       "field": "any, characteristic $\\neq 2$",
       "gap": [
         16,
@@ -1179,6 +1183,7 @@ window.CERESA_EXAMPLES = {
       "name": "The {{shimura-curve|Shimura curve}} $X_0^{210}(1)$",
       "description": "Shimura curve of discriminant $210 = 2\\cdot3\\cdot5\\cdot7$ and level 1",
       "genus": 5,
+      "gonality": {"value": 4, "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
       "field": "number field",
       "gap": [
         16,
@@ -1224,6 +1229,7 @@ window.CERESA_EXAMPLES = {
       "name": "The {{shimura-curve|Shimura curve}} $X_0^{330}(1)$",
       "description": "Shimura curve of discriminant $330 = 2\\cdot3\\cdot5\\cdot11$ and level 1",
       "genus": 5,
+      "gonality": {"value": 4, "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
       "field": "number field",
       "gap": [
         16,
@@ -1268,6 +1274,9 @@ window.CERESA_EXAMPLES = {
       "dimension": 0,
       "name": "The modular curve $X_0(54)$",
       "description": "The classical modular curve $X_0(54)$, of genus 4",
+      "equation": "x_0x_3 - x_1x_2 + x_2x_3 = 0, \\quad x_0^2x_2 - x_0x_2^2 - x_1^3 + x_1^2x_3 - 3x_1x_3^2 + x_2^3 + 3x_3^3 = 0 \\quad \\subset \\mathbb{P}^3",
+      "model": "Canonical model computed on this site with PARI/GP: $x_0, \\dots, x_3$ is the basis of $S_2(\\Gamma_0(54))$ in echelon form, with $q$-expansions $q - q^{7} - 2q^{10} - \\cdots$, $q^2 - 2q^{8} - q^{14} + \\cdots$, $q^4 - q^{10} - 3q^{13} + \\cdots$, $q^5 - q^{8} - q^{11} + \\cdots$. The quadric and the cubic are the relations among them, checked to precision $q^{300}$, beyond the Sturm bounds.",
+      "gonality": {"value": 3, "how": "also over $\\mathbb{Q}$: the quadric is $x_0x_3 = x_2(x_1 - x_3)$, whose rulings are defined over $\\mathbb{Q}$, so $(x_0 : x_2)$ is a map of degree $3$ to $\\mathbb{P}^1$ defined over $\\mathbb{Q}$"},
       "genus": 4,
       "field": "$\\mathbb{Q}$",
       "gap": null,
@@ -1285,8 +1294,8 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu",
       "year": "2023–2025",
-      "verified": "Checked on this site: the model $y^3 = x^6 - 1$ given in [Q, Ex. 4.2.3] is not $X_0(54)$. Indeed $J_0(54)$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$, and $E_{54a}$, $E_{54b}$ have $j = 9261/8$, which is not an integer, so they have no CM; but $y^3 = x^6 - 1$ is a quotient of the Fermat sextic, so its Jacobian has CM.",
-      "notes": "<b>Automorphism group not recorded.</b> [Q, Ex. 4.2.3] states $\\mathrm{Aut}(X_0(54)_{\\mathbb{C}}) \\cong C_6 \\times S_3$ (GAP $[36,12]$). That is exactly the automorphism group of $y^3 = x^6 - 1$, which is not $X_0(54)$ (see above), so it is left open here until it is checked. No equation is given for the same reason.",
+      "verified": "The model $y^3 = x^6 - 1$ given in [Q, Ex. 4.2.3] is not $X_0(54)$. Indeed $J_0(54)$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$, and $E_{54a}$, $E_{54b}$ have $j = 9261/8$, which is not an integer, so they have no CM; but $y^3 = x^6 - 1$ is a quotient of the Fermat sextic, so its Jacobian has CM.",
+      "notes": "<b>Automorphism group not recorded.</b> [Q, Ex. 4.2.3] states $\\mathrm{Aut}(X_0(54)_{\\mathbb{C}}) \\cong C_6 \\times S_3$ (GAP $[36,12]$). That is exactly the automorphism group of $y^3 = x^6 - 1$, which is not $X_0(54)$ (see above), so it is left open here until it is checked.",
       "references": [
         "Q"
       ],

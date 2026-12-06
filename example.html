@@ -79,6 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ["Genus", `$g = ${escapeHTML(r.genus)}$`],
         ["Dimension of the locus", r.dimension != null ? `$${r.dimension}$` + (r.dimension === 0 ? (isFamily ? " (finitely many curves)" : " (a single curve)") : ` (${isFamily ? "a family" : "a curve"} in a ${r.dimension}-dimensional locus of $\\mathcal{M}_{${escapeHTML(r.genus)}}$)`) : ""],
         ["Field of definition", linkKnowls(r.field)],
+        ["Gonality", gonalityHTML(r)],
       ])}
 
       <h2>${knowlHead("automorphism-group", "Automorphism group")}</h2>
