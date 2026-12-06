@@ -1301,11 +1301,14 @@ window.CERESA_EXAMPLES = {
       "verified": "Signature computed on this site: $C_2^4$ acting in genus 5 forces the signature $(0;2,2,2,2,2)$ by Riemann–Hurwitz (a quotient of genus 1 would need one branch point, impossible for an abelian group).",
       "notes": "Here $S_B = \\{2,3,5,7\\}$ in the notation of [Q], where the curve is written $Y_0(1)$.",
       "references": [
+        "PS25",
         "Rot02",
         "Q",
         "Lat23"
       ],
-      "seed": true
+      "seed": true,
+      "equation": "x_2^2 = 28\\,x_0^2 - 3\\,x_1^2, \\quad x_3^2 = 5\\,x_1^2 - 4\\,x_0^2, \\quad x_4^2 = 8\\,x_1^2 - 75\\,x_0^2 \\quad \\subset \\mathbb{P}^4",
+      "model": "A Humbert model over $\\mathbb{Q}$. The Atkin–Lehner involutions $w_{30}, w_{105}, w_{42}, w_{70}, w_{210}$ change the sign of $x_0, x_1, x_2, x_3, x_4$ respectively, and the other involutions are products of these (for instance $w_2 = w_{105}w_{210}$). The map $C \\to C/W \\simeq \\mathbb{P}^1$, $(x_0^2 : x_1^2)$, is branched over $x_0^2/x_1^2 = 0, \\infty, 3/28, 5/4, 8/75$. The curve has no real points: $x_2^2 \\ge 0$ and $x_4^2 \\ge 0$ give $\\tfrac{75}{8}x_0^2 \\le x_1^2 \\le \\tfrac{28}{3}x_0^2$, so $x_0 = x_1 = 0$. Computed on this site from the models in [PS25] of the four non-elliptic genus $1$ quotients $X_0^{210}(1)/\\langle w_m\\rangle$, $m = 30, 42, 70, 105$, as for $X_0^{330}(1)$: the $j$-invariants of their Jacobians determine the five branch points, and their models over $\\mathbb{Q}$ determine the coefficients (both uniquely). For each of the four $m$, the quotient of this model by $w_m$ is isomorphic over $\\mathbb{Q}$ to the model $y^2 = f(x)$ of [PS25]."
     },
     {
       "id": "shimura-330",
@@ -1359,7 +1362,7 @@ window.CERESA_EXAMPLES = {
       ],
       "seed": true,
       "equation": "x_2^2 = x_0^2 + x_1^2, \\quad 9\\,x_3^2 = 64\\,x_1^2 - 11\\,x_0^2, \\quad x_4^2 = 32\\,x_0^2 - 243\\,x_1^2 \\quad \\subset \\mathbb{P}^4",
-      "model": "A Humbert model over $\\mathbb{Q}$. The Atkin–Lehner involutions $w_3, w_{22}, w_{33}, w_{165}, w_{330}$ change the sign of $x_0, x_1, x_2, x_3, x_4$ respectively, and the other involutions are products of these (for instance $w_2 = w_{165}w_{330}$). The map $C \\to C/W \\simeq \\mathbb{P}^1$, $(x_0^2 : x_1^2)$, is branched over $x_0^2/x_1^2 = 0, \\infty, -1, 64/11, 243/32$. The curve has no real points, as $x_4^2 = 32x_0^2 - 243x_1^2$ and $9x_3^2 = 64x_1^2 - 11x_0^2$ cannot both be non-negative unless $x_0 = x_1 = 0$. Checked on this site against the models in [PS25] of the four non-elliptic genus $1$ quotients $X_0^{330}(1)/\\langle w_m\\rangle$, $m = 3, 22, 33, 165$: the $j$-invariants of their Jacobians determine the five branch points, and their models over $\\mathbb{Q}$ determine the coefficients; for each of the four $m$, the quotient of this model by $w_m$ is isomorphic over $\\mathbb{Q}$ to the model $y^2 = f(x)$ of [PS25]. An equivalent model is $x_{165}^2 + 275x_{33}^2 + 33x_{330}^2 = 0$, $x_{165}^2 + 1331x_{33}^2 = 3x_{22}^2$, $x_{165}^2 + 3x_3^2 = 7744x_{33}^2$, via $x_3 = 165x_0$, $x_{22} = 165x_1$, $x_{33} = 3x_2$, $x_{165} = 99x_3$, $x_{330} = 3x_4$ (on the left, $x_m$ is the coordinate changed by $w_m$)."
+      "model": "A Humbert model over $\\mathbb{Q}$. The Atkin–Lehner involutions $w_3, w_{22}, w_{33}, w_{165}, w_{330}$ change the sign of $x_0, x_1, x_2, x_3, x_4$ respectively, and the other involutions are products of these (for instance $w_2 = w_{165}w_{330}$). The map $C \\to C/W \\simeq \\mathbb{P}^1$, $(x_0^2 : x_1^2)$, is branched over $x_0^2/x_1^2 = 0, \\infty, -1, 64/11, 243/32$. The curve has no real points, as $x_4^2 = 32x_0^2 - 243x_1^2$ and $9x_3^2 = 64x_1^2 - 11x_0^2$ cannot both be non-negative unless $x_0 = x_1 = 0$. Checked on this site against the models in [PS25] of the four non-elliptic genus $1$ quotients $X_0^{330}(1)/\\langle w_m\\rangle$, $m = 3, 22, 33, 165$: the $j$-invariants of their Jacobians determine the five branch points, and their models over $\\mathbb{Q}$ determine the coefficients; for each of the four $m$, the quotient of this model by $w_m$ is isomorphic over $\\mathbb{Q}$ to the model $y^2 = f(x)$ of [PS25]. An equivalent model with smaller coefficients, also checked against [PS25]: $x_{330}^2 = 8x_{33}^2 - 11x_{22}^2$, $x_3^2 = 25x_{33}^2 - 4x_{22}^2$, $x_{165}^2 = 12x_{22}^2 - 11x_{33}^2$, where $x_m$ is the coordinate changed by $w_m$."
     },
     {
       "id": "x0-54",
