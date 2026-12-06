@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       <h2>Invariants</h2>
       ${rows([
         ["Genus", `$g = ${escapeHTML(r.genus)}$`],
-        ["Dimension of the locus", r.dimension != null ? `$${r.dimension}$` + (r.dimension === 0 ? (isFamily ? " (finitely many curves)" : " (a single curve)") : ` (${isFamily ? "a family" : "a curve"} in a ${r.dimension}-dimensional locus of $\\mathcal{M}_{${escapeHTML(r.genus)}}$)`) : ""],
+        ["Dimension of the locus", r.dimension != null ? `$${r.dimension}$` : ""],
         ["Field of definition", linkKnowls(r.field)],
         ["Gonality", gonalityHTML(r)],
       ])}
