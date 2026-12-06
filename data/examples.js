@@ -469,14 +469,13 @@ window.CERESA_EXAMPLES = {
       "id": "wiman-96",
       "type": "curve",
       "dimension": 0,
-      "name": "Wiman's curve with 96 automorphisms",
-      "description": "Equation in [QZ24, §4.1.5]",
+      "name": "The modular curve $X_0(72)$ (Wiman's curve with 96 automorphisms)",
       "genus": 5,
       "gonality": {
         "value": 4,
         "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
       },
-      "field": "number field",
+      "field": "$\\mathbb{Q}$",
       "gap": [
         96,
         195
@@ -491,7 +490,7 @@ window.CERESA_EXAMPLES = {
       "criterion": "Qiu–Zhang",
       "nonhyp": {
         "proved": true,
-        "how": "Stated in [QZ24, §4]. Add the argument here."
+        "how": "$X_0(72)$ is not in <a href=\"non-hyperelliptic.html#ogg\">Ogg's list</a> of hyperelliptic curves $X_0(N)$ [Ogg74, Theorem 2]."
       },
       "proof": "The invariants $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)}$ vanish, by a character-table computation, so the Qiu–Zhang criterion applies.",
       "methods": [
@@ -500,11 +499,12 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "This curve is the modular curve $X_0(72)$ [Q, Ex. 4.2.4]. Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
+      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
       "references": [
         "QZ24",
         "Q",
-        "Lat23"
+        "Lat23",
+        "Ogg74"
       ],
       "seed": true,
       "proofs": [
@@ -521,6 +521,16 @@ window.CERESA_EXAMPLES = {
           "credit": "R. Laterveer",
           "year": "2022",
           "text": "$\\mathrm{Aut}(C) \\simeq \\mathrm{GL}_2(\\mathbb{Z}/4)$ contains $C_2^4$, the kernel of reduction modulo $2$. A curve of genus $5$ with an action of $C_2^4$ has signature $(0;2,2,2,2,2)$ for it, by Riemann–Hurwitz, so it is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ],
+      "intro": "The classical modular curve $X_0(72)$, of genus $5$ [Q, Ex. 4.2.4]. It is also one of Wiman's two curves of genus $5$ with a large automorphism group, here $\\mathrm{GL}_2(\\mathbb{Z}/4)$ of order $96$, studied in [QZ24, §4.1.5].",
+      "equation": "xw = y^2 - z^2, \\quad y^2 + z^2 = t^2, \\quad w^2 + 2t^2 = 3x^2 \\quad \\subset \\mathbb{P}^4",
+      "model": "Canonical model computed on this site with PARI/GP. With the newforms $f_{72}$, $f_{36}$, $f_{24}$ of levels $72$, $36$, $24$ (LMFDB 72.2.a.a, 36.2.a.a, 24.2.a.a), the coordinates are the basis $x = f_{72}(q)$, $y = f_{36}(q)$, $z = 2f_{36}(q^2)$, $w = f_{24}(q) - 3f_{24}(q^3)$, $t = f_{24}(q) + 3f_{24}(q^3)$ of $S_2(\\Gamma_0(72))$, and the three quadrics are the relations among them, checked to precision $q^{400}$, beyond the Sturm bound. A complete intersection of three quadrics in $\\mathbb{P}^4$ has degree $8 = 2g-2$, so this is the whole canonical curve. Over $\\mathbb{Q}(\\sqrt{-3})$, with $u, v = w \\pm \\sqrt{-3}\\,x$, the equations become diagonal: $u^2 - v^2 = 4\\sqrt{-3}\\,(y^2 - z^2)$, $y^2 + z^2 = t^2$, $u^2 + v^2 + 4t^2 = 0$, so $X_0(72)$ is a Humbert curve.",
+      "relations": [
+        {
+          "id": "humbert",
+          "relation": "Member of",
+          "how": "The diagonal form of the model above exhibits it as a Humbert curve."
         }
       ]
     },
