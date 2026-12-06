@@ -1651,6 +1651,10 @@ window.CERESA_EXAMPLES = {
       "text": "E. González-Jiménez and R. Oyono, Non-hyperelliptic modular curves of genus 3, J. Number Theory 130 (2010), 862–878.",
       "url": "https://arxiv.org/abs/2602.17167"
     },
+    "Har77": {
+      "text": "R. Hartshorne, Algebraic Geometry, Graduate Texts in Mathematics 52, Springer, 1977.",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-3849-0"
+    },
     "Lat23": {
       "text": "R. Laterveer, On the tautological ring of Humbert curves, Manuscripta Math. 172 (2023).",
       "url": "https://arxiv.org/abs/2211.15291"

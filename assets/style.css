@@ -350,8 +350,8 @@ ul.refs { padding-left: 1.2rem; }
 .lm .katex { font-size: 1.1em; }
 .lm .muted { color: var(--muted); }
 .lm-crumbs { margin-bottom: .2rem; }
-.lm h1.lm-title { font: 700 28.8px/1.2 var(--display); color: var(--ink); letter-spacing: 0; max-width: none; margin: 0 0 1rem; }
-.lm-body > h2 { font: 700 18.24px/1.4 var(--display); color: var(--lavender); margin: 1.4rem 0 .6rem; padding: 2px 0 5px; max-width: none; }
+.lm h1.lm-title { font: 700 32px/1.2 var(--display); color: var(--ink); letter-spacing: 0; max-width: none; margin: 0 0 1rem; }
+.lm-body > h2 { font: 700 22px/1.35 var(--display); color: var(--lavender); margin: 1.4rem 0 .6rem; padding: 2px 0 5px; max-width: none; }
 .lm-body p, .lm-body ul { padding-left: 8.4px; margin: .9em 0; max-width: 95ch; }
 .lm-body li { max-width: none; }
 .lm-rows { border-collapse: collapse; margin: 0 0 .4rem 8.4px; width: auto; }
@@ -395,9 +395,9 @@ ul.refs.page-refs li { margin: .4rem 0; }
 /* ---------- One text size for the whole site: that of the example pages (15.2px) ---------- */
 body { font-size: 15.2px; line-height: 1.5; }
 .katex { font-size: 1.1em; }
-main h1 { font-size: 28.8px; line-height: 1.2; }
-main h2 { font-size: 18.24px; line-height: 1.4; margin: 1.4rem 0 .6rem; }
-main h3 { font-size: 15.2px; }
+main h1 { font-size: 32px; line-height: 1.2; }
+main h2 { font-size: 22px; line-height: 1.35; margin: 1.8rem 0 .7rem; }
+main h3 { font-size: 17.5px; }
 .lede, .purpose, .knowl-box, .recs p, .recs li > *, .chips li, .thm, table.info, table.info th,
 #tbl, table.plain, .notice, .search-intro { font-size: 15.2px; }
 .proof { font-size: 15.2px; }
