@@ -1285,7 +1285,7 @@ window.CERESA_EXAMPLES = {
       "criterion": "Qiu (modular curves)",
       "nonhyp": {
         "proved": true,
-        "how": "$X_0(54)$ is not in Ogg's list of hyperelliptic curves $X_0(N)$ [Q, (4.4)]."
+        "how": "$X_0(54)$ is not in <a href=\"non-hyperelliptic.html#ogg\">Ogg's list</a> of hyperelliptic curves $X_0(N)$ [Ogg74, Theorem 2]."
       },
       "proof": "Qiu shows that the {{modified-diagonal|modified diagonal cycle}} vanishes in the Chow group by checking that no triple of automorphic representations occurring in $H^1$ admits an invariant trilinear form; for $N=54$ this is [Q, Example 4.1.9]. By [Q, Theorem 4.2.1], $X_0(54)$ and $X_0(72)$ are the only non-hyperelliptic curves $X_0(N)$ with this property.",
       "methods": [
@@ -1297,7 +1297,8 @@ window.CERESA_EXAMPLES = {
       "verified": "The model $y^3 = x^6 - 1$ given in [Q, Ex. 4.2.3] is not $X_0(54)$. Indeed $J_0(54)$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$, and $E_{54a}$, $E_{54b}$ have $j = 9261/8$, which is not an integer, so they have no CM; but $y^3 = x^6 - 1$ is a quotient of the Fermat sextic, so its Jacobian has CM.",
       "notes": "<b>Automorphism group not recorded.</b> [Q, Ex. 4.2.3] states $\\mathrm{Aut}(X_0(54)_{\\mathbb{C}}) \\cong C_6 \\times S_3$ (GAP $[36,12]$). That is exactly the automorphism group of $y^3 = x^6 - 1$, which is not $X_0(54)$ (see above), so it is left open here until it is checked.",
       "references": [
-        "Q"
+        "Q",
+        "Ogg74"
       ],
       "seed": true
     }
@@ -1350,6 +1351,10 @@ window.CERESA_EXAMPLES = {
     "Q": {
       "text": "C. Qiu, Finiteness properties for Shimura curves and modified diagonal cycles.",
       "url": "https://arxiv.org/abs/2310.20600"
+    },
+    "Ogg74": {
+      "text": "A. P. Ogg, Hyperelliptic modular curves, Bull. Soc. Math. France 102 (1974), 449–462.",
+      "url": "https://www.numdam.org/item/10.24033/bsmf.1789.pdf"
     },
     "QZ23": {
       "text": "C. Qiu and W. Zhang, Vanishing results for the modified diagonal cycles II: Shimura curves.",

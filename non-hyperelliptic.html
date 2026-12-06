@@ -51,6 +51,19 @@ Genus(C);</pre>
   <div class="thm" id="qz-cor-3-1-2"><p><span class="thm-head">Corollary 2</span> [QZ24, Cor. 3.1.2]. <em>A <a class="knowl" data-knowl="hurwitz-curve">Hurwitz curve</a> is not hyperelliptic.</em></p></div>
   <div class="proof"><p><span class="proof-head">Proof.</span> Here $g \ge 3$ and $|\mathrm{Aut}(X)| = 84(g-1) &gt; \max\{8(g+1),\, 120\}$; apply <a href="#qz-lemma-3-1-1">Lemma 1</a>.<span class="qed">$\square$</span></p></div>
 
+  <h2 id="canonical">Canonically embedded curves</h2>
+  <p>A curve is non-hyperelliptic exactly when its canonical map is an embedding. So a curve that is given already canonically embedded is non-hyperelliptic, and this is often the quickest test.</p>
+  <div class="thm" id="canonical-prop"><p><span class="thm-head">Proposition 3.</span> <em>Let $C \subset \mathbb{P}^{g-1}$ be a smooth curve of genus $g \ge 3$ and degree $2g-2$, not contained in a hyperplane. Then $C$ is canonically embedded, and in particular $C$ is not hyperelliptic.</em></p></div>
+  <div class="proof"><p><span class="proof-head">Proof.</span>
+    Let $L = \mathcal{O}(1)|_C$, of degree $2g-2$. Since $C$ spans $\mathbb{P}^{g-1}$, $h^0(C, L) \ge g$. By Riemann–Roch, $h^0(L) = g - 1 + h^0(K_C - L)$, and $K_C - L$ has degree $0$, so $h^0(L) \ge g$ forces $K_C - L$ to be effective of degree $0$, i.e. $L \simeq K_C$. Then the embedding is the canonical map, which is therefore injective, so $C$ is not hyperelliptic.<span class="qed">□</span></p></div>
+  <p>For example: a smooth plane quartic ($g = 3$); a smooth complete intersection of a quadric and a cubic in $\mathbb{P}^3$ ($g = 4$); a smooth complete intersection of three quadrics in $\mathbb{P}^4$ ($g = 5$), such as a Humbert curve.</p>
+
+  <h2 id="special">Special cases</h2>
+  <h3 id="modular">Modular curves</h3>
+  <div class="thm" id="ogg"><p><span class="thm-head">Theorem 4</span> [Ogg74, Theorem 2]. <em>The modular curve $X_0(N)$ is hyperelliptic if and only if
+    $$N \in \{22, 23, 26, 28, 29, 30, 31, 33, 35, 37, 39, 40, 41, 46, 47, 48, 50, 59, 71\}.$$</em></p></div>
+  <p>These $19$ curves all have genus $2 \le g \le 6$. For every $N \ne 37$ in the list the hyperelliptic involution comes from an automorphism of the upper half-plane normalising $\Gamma_0(N)$; for $N = 37$ it does not [Ogg74]. So, for example, $X_0(54)$ and $X_0(72)$, of genus $4$ and $5$, are not hyperelliptic.</p>
+
   <h2 id="tests">By hand</h2>
   <ol class="steps">
     <li><strong>Genus 3.</strong> A curve of genus $3$ is non-hyperelliptic exactly when it is isomorphic to a <a class="knowl" data-knowl="plane-quartic">smooth plane quartic</a>.</li>

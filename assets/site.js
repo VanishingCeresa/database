@@ -228,7 +228,7 @@ function gonalityOf(r) {
 }
 function gonalityHTML(r) {
   const g = gonalityOf(r);
-  if (!g) return '<span class="muted">not recorded</span>';
+  if (!g) return "";
   return `$${g.value}$${g.how ? ` &nbsp;<span class="muted">(${linkKnowls(g.how)})</span>` : ""}`;
 }
 function decidedHTML(r, examples) {
