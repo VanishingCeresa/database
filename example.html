@@ -49,7 +49,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     ? `<a class="knowl" data-knowl="${id}" href="#" role="button">${text}</a>` : text;
 
   const parent = r.parent && data.examples.find(x => x.id === r.parent.id);
-  const children = data.examples.filter(x => x.parent?.id === r.id);
+  // Relations: the main one is r.parent; r.relations lists further ones, e.g. a curve that is also a quotient of another.
+  const relationsOf = x => [x.parent, ...(x.relations || [])].filter(Boolean);
+  const children = data.examples.filter(x => x !== r && relationsOf(x).some(rel => rel.id === r.id))
+    .map(x => ({ ex: x, rel: relationsOf(x).find(rel => rel.id === r.id) }));
   const refs = (r.references || []).map(k => {
     const ref = data.references[k] || { text: k };
     const t = escapeHTML(ref.text);
@@ -101,7 +104,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         ["Decided by", decidedHTML(r, data.examples).replace(/class="label" /g, "")],
         ["Proved by", r.credit ? escapeHTML(r.credit) + (r.year ? ` (${escapeHTML(r.year)})` : "") : ""],
       ])}
-      ${r.proof ? `<p>${linkKnowls(r.proof)}</p>` : ""}
+      ${(() => {
+        // r.proofs lists further, independent proofs: { criterion, status, conjecture, credit, year, text }.
+        const extra = r.proofs || [];
+        if (!extra.length) return r.proof ? `<p>${linkKnowls(r.proof)}</p>` : "";
+        const head = (i, p) => `<b>Proof ${i}</b> (${escapeHTML(p.criterion || "")}${p.credit ? `; ${escapeHTML(p.credit)}${p.year ? `, ${escapeHTML(p.year)}` : ""}` : ""}).`;
+        return `<p>There are ${extra.length + 1} proofs.</p>`
+          + `<p>${head(1, r)} ${linkKnowls(r.proof || "")}</p>`
+          + extra.map((p, i) => `<p>${head(i + 2, p)}${p.status && p.status !== r.status ? ` Torsion in the ${statusHTML(p.status)}${p.conjecture ? ` assuming the ${escapeHTML(p.conjecture)}` : ""}.` : ""} ${linkKnowls(p.text)}</p>`).join("");
+      })()}
       ${r.locus ? `<p id="locus"><b>Criterion in the ${escapeHTML(r.locus.group)}.</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
       ${r.computation ? `<p><b>Computation.</b> ${linkKnowls(r.computation)}</p>` : ""}
       ${(r.methods || []).length ? `<p><b>Methods.</b> ${(r.methods).map(linkKnowls).join("; ")}.</p>` : ""}
@@ -109,15 +120,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       <h2>Quotients and families</h2>
       ${(() => {
         const out = [];
-        if (parent) {
-          const rel = (r.parent.relation || "").toLowerCase();
+        relationsOf(r).forEach(relation => {
+          const other = data.examples.find(x => x.id === relation.id);
+          if (!other) return;
+          const rel = (relation.relation || "").toLowerCase();
           const how = rel.startsWith("quotient") ? "a quotient of"
             : rel.startsWith("member") ? (isFamily ? "a subfamily of the family" : "a member of the family")
             : `related to (${escapeHTML(rel || "from")})`;
-          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${link(parent)}${parent.name ? ` (${linkKnowls(parent.name)})` : ""}.</p>`);
-        }
+          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${link(other)}${other.name ? ` (${linkKnowls(other.name)})` : ""}.${relation.how ? " " + linkKnowls(relation.how) : ""}</p>`);
+        });
         const groups = {};
-        children.forEach(c => { const k = /^quotient/i.test(c.parent.relation) ? "Quotients" : "Members"; (groups[k] = groups[k] || []).push(c); });
+        children.forEach(c => { const k = /^quotient/i.test(c.rel.relation) ? "Quotients" : "Members"; (groups[k] = groups[k] || []).push(c.ex); });
         Object.entries(groups).forEach(([k, list]) => out.push(rows([[`${k} of this ${isFamily ? "family" : "curve"} in the catalogue`,
           list.map(c => `${link(c)}${c.name ? ` (${linkKnowls(c.name)})` : ""}`).join("<br>")]])));
         return out.join("") || '<p class="muted">None in the catalogue.</p>';

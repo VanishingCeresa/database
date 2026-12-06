@@ -16,6 +16,12 @@
 //   criterion   short name of the criterion that decides it
 //   parent      when the example is obtained from another one: { "id": "fricke-macbeath", "relation": "Quotient of" }.
 //               The "Decided by" column then links to that example
+//   relations   optional further relations, same form as parent plus "how", e.g. a curve that is also a quotient
+//               of another example: [{ "id": "...", "relation": "Quotient of", "how": "..." }]
+//   proofs      optional further proofs of vanishing, besides proof/criterion/credit/year:
+//               [{ "criterion", "status", "credit", "year", "text" }]. List every genuinely different proof,
+//               but not one that obviously follows from another (e.g. Qiu–Zhang implies Laga–Shnidman (A)).
+//               Two entries for the same curve should be merged into one entry, with relations and proofs.
 //   nonhyp      { proved: true, how: "why the curve is not hyperelliptic" }
 //   locus       for a family: { group, statement, source } saying exactly which members are torsion (or that none are)
 //   verified    what was recomputed on this site
@@ -40,7 +46,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "beauville-picard",
       "type": "curve",
-
       "dimension": 0,
       "name": "Beauville's {{picard-curve|Picard curve}}",
       "equation": "y^3 = x^4 + x",
@@ -77,12 +82,20 @@ window.CERESA_EXAMPLES = {
         "LS24"
       ],
       "seed": true,
-      "verified": "Recomputed on this site with ceresa_check.py: $G=C_9$, signature $(3,9,9)$: $A=0$, and non-hyperelliptic."
+      "verified": "Recomputed on this site with ceresa_check.py: $G=C_9$, signature $(3,9,9)$: $A=0$, and non-hyperelliptic.",
+      "proofs": [
+        {
+          "criterion": "Laga–Shnidman, Theorem C",
+          "status": "chow",
+          "credit": "J. Laga and A. Shnidman",
+          "year": "2024",
+          "text": "It is a {{picard-curve|Picard curve}} with $f = x^4 + x$, so $I = 0$, $J = -27$, $\\mathrm{disc}(f) = -27$ and $P_f = (0, -27)$ on $v^2 = 4u^3 + 729$. A point with $u = 0$ on $v^2 = 4u^3 + k$ has order $3$, so the cycle is torsion by [LS24, Theorem C] (checked on this site)."
+        }
+      ]
     },
     {
       "id": "picard-48",
       "type": "curve",
-
       "dimension": 0,
       "name": "The curve $y^4 = x^3 - 1$",
       "equation": "y^4 = x^3 - 1",
@@ -110,19 +123,46 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "Also given by $y^3 = x^4 + 1$; this is the cyclic Fermat quotient $D^{12}$ of [LiSh22], who proved torsion in the Griffiths group. By [LS24, Example 3.1] it is the only non-hyperelliptic curve of genus 3 to which the Qiu–Zhang criterion applies.",
+      "notes": "Also given by $y^3 = x^4 + 1$. By [LS24, Example 3.1] it is the only non-hyperelliptic curve of genus 3 to which the Qiu–Zhang criterion applies.",
       "references": [
         "QZ24",
         "LiSh22",
         "LS24"
       ],
       "seed": true,
-      "verified": "Recomputed on this site with ceresa_check.py: already the subgroup $C_{12}$ with signature $(3,4,12)$ gives $A=0$, and non-hyperelliptic."
+      "verified": "Recomputed on this site with ceresa_check.py: already the subgroup $C_{12}$ with signature $(3,4,12)$ gives $A=0$, and non-hyperelliptic.",
+      "relations": [
+        {
+          "id": "genus9-cyclic-quartic",
+          "relation": "Quotient of",
+          "how": "It is the quotient by the normal Klein four-subgroup, the only non-hyperelliptic one among the $8$ quotients of genus $3$; a Magma computation by the site maintainers gives the model $-s X^4 + s Y^3 Z - 6Y^2Z^2 - 4s YZ^3 + 24Z^4 = 0$ with $s = 2\\zeta_{12}^2 - 1 = \\sqrt{-3}$. Checked on this site: in the chart $Z = 1$ this reads $X^4 = Y^3 + 2sY^2 - 4Y - 8s$, and translating $Y$ removes both the quadratic and the linear term (as $-4 - (2s)^2/3 = 0$), leaving $X^4 = Y^3 - \\tfrac{64}{9}s$, which is isomorphic to $y^4 = x^3 - 1$."
+        }
+      ],
+      "proofs": [
+        {
+          "criterion": "Laga–Shnidman, Theorem C",
+          "status": "chow",
+          "credit": "J. Laga and A. Shnidman",
+          "year": "2024",
+          "text": "As $y^3 = x^4 + 1$ it is a {{picard-curve|Picard curve}} $y^3 = f(x)$. By [LS24, Theorem C] the Ceresa cycle of a Picard curve is torsion exactly when $P_f = (I, J)$ is torsion on $E_f \\colon v^2 = 4u^3 - 27\\,\\mathrm{disc}(f)$, where $f = x^4 + ax^2 + bx + c$, $I = a^2 + 12c$, $J = 72ac - 2a^3 - 27b^2$. Here $I = 12$, $J = 0$ and $\\mathrm{disc}(f) = 256$, so $P_f = (12, 0)$ has order $2$ (checked on this site)."
+        },
+        {
+          "criterion": "Quotient of the genus 9 curve",
+          "status": "chow",
+          "text": "It is a quotient of the <a href=\"example.html?id=genus9-cyclic-quartic\">genus 9 curve</a> (see Quotients and families), whose modified diagonal cycle vanishes, and vanishing passes to quotients by pushforward."
+        },
+        {
+          "criterion": "Lilienfeldt–Shnidman",
+          "status": "griffiths",
+          "credit": "D. Lilienfeldt and A. Shnidman",
+          "year": "2022",
+          "text": "Earlier, as the cyclic Fermat quotient $D^{12}$, the cycle was shown to be torsion in the {{griffiths-group|Griffiths group}} [LiSh22]."
+        }
+      ]
     },
     {
       "id": "fm-quotient",
       "type": "curve",
-
       "dimension": 0,
       "name": "Genus 3 quotient of the Fricke–Macbeath curve",
       "description": "Quotient of the Fricke–Macbeath curve by an involution",
@@ -156,7 +196,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "picard-family",
       "type": "family",
-
       "dimension": 2,
       "name": "{{picard-curve|Picard curves}}",
       "equation": "y^3 = x^4 + a x^2 + b x + c",
@@ -202,7 +241,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "bielliptic-picard",
       "type": "family",
-
       "dimension": 1,
       "name": "{{bielliptic|Bielliptic}} Picard curves",
       "equation": "y^3 = x^4 + 2t\\,x^2 + 1",
@@ -249,7 +287,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "bring",
       "type": "curve",
-
       "dimension": 0,
       "name": "Bring's curve",
       "equation": "\\textstyle\\sum x_i = \\sum x_i^2 = \\sum x_i^3 = 0 \\ \\subset \\mathbb{P}^4",
@@ -284,12 +321,20 @@ window.CERESA_EXAMPLES = {
         "Q"
       ],
       "seed": true,
-      "verified": "Recomputed on this site with ceresa_check.py: $G=S_5$, signature $(2,4,5)$: $A=0$, and non-hyperelliptic."
+      "verified": "Recomputed on this site with ceresa_check.py: $G=S_5$, signature $(2,4,5)$: $A=0$, and non-hyperelliptic.",
+      "proofs": [
+        {
+          "criterion": "Qiu (modular curves)",
+          "status": "chow",
+          "credit": "C. Qiu",
+          "year": "2023–2025",
+          "text": "Bring's curve is a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.5], and Qiu shows by the vanishing of local trilinear forms that the modified diagonal cycle of $Y(2,5)$ vanishes [Q, Theorem 4.5.3]."
+        }
+      ]
     },
     {
       "id": "trigonal-72",
       "type": "curve",
-
       "dimension": 0,
       "name": "A cyclic trigonal curve of genus 4",
       "equation": "y^3 = (x^3 - 1)^2 (x^3 + 1)",
@@ -322,12 +367,16 @@ window.CERESA_EXAMPLES = {
       "references": [
         "QZ24"
       ],
-      "seed": true
+      "seed": true,
+      "parent": {
+        "id": "family-g4",
+        "relation": "Member of",
+        "how": "It is the member $t = -1$: then $(x^3+t)^2(tx^3-1) = -(x^3-1)^2(x^3+1)$, and $y \\mapsto -y$ gives the equation above (checked on this site)."
+      }
     },
     {
       "id": "family-g4",
       "type": "family",
-
       "dimension": 1,
       "name": "A one-parameter family with $S_3 \\times S_3$ symmetry",
       "genus": 4,
@@ -368,12 +417,14 @@ window.CERESA_EXAMPLES = {
     {
       "id": "wiman-160",
       "type": "curve",
-
       "dimension": 0,
       "name": "Wiman's curve with 160 automorphisms",
       "description": "Equation in [QZ24, §4.1.4]",
       "genus": 5,
-      "gonality": {"value": 4, "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
+      "gonality": {
+        "value": 4,
+        "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
       "field": "number field",
       "gap": [
         160,
@@ -399,19 +450,31 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
       "references": [
-        "QZ24"
+        "QZ24",
+        "Lat23"
       ],
-      "seed": true
+      "seed": true,
+      "proofs": [
+        {
+          "criterion": "Laterveer",
+          "status": "chow",
+          "credit": "R. Laterveer",
+          "year": "2022",
+          "text": "$\\mathrm{Aut}(C)$ contains $C_2^4$. A curve of genus $5$ with an action of $C_2^4$ has signature $(0;2,2,2,2,2)$ for it, by Riemann–Hurwitz, so it is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ]
     },
     {
       "id": "wiman-96",
       "type": "curve",
-
       "dimension": 0,
       "name": "Wiman's curve with 96 automorphisms",
       "description": "Equation in [QZ24, §4.1.5]",
       "genus": 5,
-      "gonality": {"value": 4, "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
+      "gonality": {
+        "value": 4,
+        "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
       "field": "number field",
       "gap": [
         96,
@@ -439,19 +502,38 @@ window.CERESA_EXAMPLES = {
       "notes": "This curve is the modular curve $X_0(72)$ [Q, Ex. 4.2.4]. Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
       "references": [
         "QZ24",
-        "Q"
+        "Q",
+        "Lat23"
       ],
-      "seed": true
+      "seed": true,
+      "proofs": [
+        {
+          "criterion": "Qiu (modular curves)",
+          "status": "chow",
+          "credit": "C. Qiu",
+          "year": "2023–2025",
+          "text": "The curve is $X_0(72)$ [Q, Ex. 4.2.4], and Qiu shows by the vanishing of local trilinear forms that the modified diagonal cycle of $X_0(72)$ vanishes [Q, Theorem 4.2.1, Ex. 4.1.9]."
+        },
+        {
+          "criterion": "Laterveer",
+          "status": "chow",
+          "credit": "R. Laterveer",
+          "year": "2022",
+          "text": "$\\mathrm{Aut}(C) \\simeq \\mathrm{GL}_2(\\mathbb{Z}/4)$ contains $C_2^4$, the kernel of reduction modulo $2$. A curve of genus $5$ with an action of $C_2^4$ has signature $(0;2,2,2,2,2)$ for it, by Riemann–Hurwitz, so it is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ]
     },
     {
       "id": "family-g5",
       "type": "family",
-
       "dimension": 1,
       "name": "A one-parameter family of genus 5",
       "description": "Curves with a $(\\mathbb{Z}/2)^2 \\wr \\mathbb{Z}/2$-action of signature $(2,2,2,4)$",
       "genus": 5,
-      "gonality": {"value": 4, "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
+      "gonality": {
+        "value": 4,
+        "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
       "field": "number fields",
       "gap": [
         32,
@@ -479,14 +561,23 @@ window.CERESA_EXAMPLES = {
       "year": "2022",
       "notes": "Equations are not known. [QZ24, §4.2.2]",
       "references": [
-        "QZ24"
+        "QZ24",
+        "Lat23"
       ],
-      "seed": true
+      "seed": true,
+      "proofs": [
+        {
+          "criterion": "Laterveer",
+          "status": "chow",
+          "credit": "R. Laterveer",
+          "year": "2022",
+          "text": "$\\mathrm{Aut}(C) \\simeq C_2^2 \\wr C_2$ contains $C_2^4$. A curve of genus $5$ with an action of $C_2^4$ has signature $(0;2,2,2,2,2)$ for it, by Riemann–Hurwitz, so it is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ]
     },
     {
       "id": "fricke-macbeath",
       "type": "curve",
-
       "dimension": 0,
       "name": "Fricke–Macbeath curve",
       "description": "The unique Hurwitz curve of genus 7",
@@ -531,7 +622,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "genus9-cyclic-quartic",
       "type": "curve",
-
       "dimension": 0,
       "name": "A cyclic fourfold cover of genus 9",
       "equation": "y^4 = \\bigl(x^4 + 2\\sqrt{-3}\\,x^2 + 1\\bigr)\\,\\bigl(x(x^4-1)\\bigr)^2",
@@ -572,7 +662,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "picard-torsion-family",
       "type": "family",
-
       "dimension": 1,
       "name": "A family of Picard curves over $\\mathbb{Q}$ with torsion Ceresa cycle",
       "equation": "y^3 = x^4 - 12x^2 + t\\,x - 12",
@@ -617,7 +706,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "bielliptic-t3",
       "type": "curve",
-
       "dimension": 0,
       "name": "The bielliptic Picard curve with $t=3$",
       "equation": "y^3 = x^4 + 6x^2 + 1",
@@ -660,7 +748,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-trivial-aut",
       "type": "family",
-
       "dimension": 1,
       "name": "A family of plane quartics with trivial automorphism group",
       "equation": "y^4 = xy^3 + u\\,x^3 + 3y^2 - 2u\\,x - u\\,y - 1",
@@ -694,7 +781,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "lefschetz-15",
       "type": "curve",
-
       "dimension": 0,
       "name": "The curve $y^3 = x^5 + 1$",
       "equation": "y^3 = x^5 + 1",
@@ -734,7 +820,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-trigonal-g4",
       "type": "family",
-
       "dimension": 3,
       "name": "A three-parameter family of cyclic trigonal curves",
       "equation": "y^3 = x^2(x-1)^2\\,(x^3+ax^2+bx+c)",
@@ -775,7 +860,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d5",
       "type": "family",
-
       "dimension": 1,
       "name": "A one-parameter family with $D_5$ symmetry",
       "equation": "y^5 = \\frac{x+1}{x-1}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{2}",
@@ -814,12 +898,14 @@ window.CERESA_EXAMPLES = {
     {
       "id": "humbert",
       "type": "family",
-
       "dimension": 2,
       "name": "Humbert curves",
       "equation": "\\textstyle\\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} a_i x_i^2 = \\sum_{i=0}^{4} a_i^2 x_i^2 = 0 \\ \\subset \\mathbb{P}^4",
       "genus": 5,
-      "gonality": {"value": 4, "how": "A Humbert curve's canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
+      "gonality": {
+        "value": 4,
+        "how": "A Humbert curve's canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
       "field": "any, characteristic $\\neq 2$",
       "gap": [
         16,
@@ -846,17 +932,26 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "R. Laterveer",
       "year": "2022",
-      "verified": "Recomputed on this site with ceresa_check.py: $G=C_2^4$, signature $(2,2,2,2,2)$: $A=0$, so criterion (A) also applies, and non-hyperelliptic.",
+      "verified": "Recomputed on this site with ceresa_check.py: $G=C_2^4$, signature $(2,2,2,2,2)$: $A=0$, and non-hyperelliptic.",
       "notes": "A two-dimensional family. The equation is the usual model as an intersection of three diagonal quadrics; check it against [Lat23].",
       "references": [
-        "Lat23"
+        "Lat23",
+        "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "proofs": [
+        {
+          "criterion": "Laga–Shnidman (A)",
+          "status": "chow",
+          "credit": "J. Laga and A. Shnidman",
+          "year": "2024",
+          "text": "$C_2^4$ with signature $(2,2,2,2,2)$ has no invariants on $\\bigwedge^3 H^1(C)$ (computed on this site with ceresa_check.py), so criterion (A) of [LS24] applies."
+        }
+      ]
     },
     {
       "id": "ls-d12",
       "type": "family",
-
       "dimension": 1,
       "name": "A one-parameter family with $D_{12}$ symmetry",
       "equation": "y^{12} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{4}",
@@ -903,7 +998,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d9",
       "type": "family",
-
       "dimension": 1,
       "name": "A one-parameter family with $D_9$ symmetry",
       "equation": "y^{9} = \\frac{x+1}{x-1}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{3}",
@@ -943,7 +1037,6 @@ window.CERESA_EXAMPLES = {
     {
       "id": "ls-d15",
       "type": "family",
-
       "dimension": 1,
       "name": "A one-parameter family with $D_{15}$ symmetry",
       "equation": "y^{15} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{5}",
@@ -1148,7 +1241,10 @@ window.CERESA_EXAMPLES = {
       "name": "The {{shimura-curve|Shimura curve}} $X_0^{210}(1)$",
       "description": "Shimura curve of discriminant $210 = 2\\cdot3\\cdot5\\cdot7$ and level 1",
       "genus": 5,
-      "gonality": {"value": 4, "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
+      "gonality": {
+        "value": 4,
+        "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
       "field": "number field",
       "gap": [
         16,
@@ -1194,7 +1290,10 @@ window.CERESA_EXAMPLES = {
       "name": "The {{shimura-curve|Shimura curve}} $X_0^{330}(1)$",
       "description": "Shimura curve of discriminant $330 = 2\\cdot3\\cdot5\\cdot11$ and level 1",
       "genus": 5,
-      "gonality": {"value": 4, "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"},
+      "gonality": {
+        "value": 4,
+        "how": "It is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
       "field": "number field",
       "gap": [
         16,
@@ -1241,7 +1340,10 @@ window.CERESA_EXAMPLES = {
       "description": "The classical modular curve $X_0(54)$, of genus 4",
       "equation": "x_0x_3 - x_1x_2 + x_2x_3 = 0, \\quad x_0^2x_2 - x_0x_2^2 - x_1^3 + x_1^2x_3 - 3x_1x_3^2 + x_2^3 + 3x_3^3 = 0 \\quad \\subset \\mathbb{P}^3",
       "model": "Canonical model computed on this site with PARI/GP: $x_0, \\dots, x_3$ is the basis of $S_2(\\Gamma_0(54))$ in echelon form, with $q$-expansions $q - q^{7} - 2q^{10} - \\cdots$, $q^2 - 2q^{8} - q^{14} + \\cdots$, $q^4 - q^{10} - 3q^{13} + \\cdots$, $q^5 - q^{8} - q^{11} + \\cdots$. The quadric and the cubic are the relations among them, checked to precision $q^{300}$, beyond the Sturm bounds.",
-      "gonality": {"value": 3, "how": "also over $\\mathbb{Q}$: the quadric is $x_0x_3 = x_2(x_1 - x_3)$, whose rulings are defined over $\\mathbb{Q}$, so $(x_0 : x_2)$ is a map of degree $3$ to $\\mathbb{P}^1$ defined over $\\mathbb{Q}$"},
+      "gonality": {
+        "value": 3,
+        "how": "also over $\\mathbb{Q}$: the quadric is $x_0x_3 = x_2(x_1 - x_3)$, whose rulings are defined over $\\mathbb{Q}$, so $(x_0 : x_2)$ is a map of degree $3$ to $\\mathbb{P}^1$ defined over $\\mathbb{Q}$"
+      },
       "genus": 4,
       "field": "$\\mathbb{Q}$",
       "gap": null,
@@ -1499,49 +1601,6 @@ window.CERESA_EXAMPLES = {
         "QZ23",
         "GJO",
         "Q"
-      ],
-      "seed": true
-    },
-    {
-      "id": "g9-quotient-g3",
-      "type": "curve",
-      "dimension": 0,
-      "name": "Genus 3 quotient of the genus 9 curve",
-      "description": "Quotient of the genus 9 curve by its normal subgroup $V_4$",
-      "equation": "-s X^4 + s Y^3 Z - 6Y^2Z^2 - 4s YZ^3 + 24Z^4 = 0, \\qquad s = 2\\zeta_{12}^2 - 1 = \\sqrt{-3}",
-      "model": "Model of the quotient by the normal Klein four-subgroup, computed with Magma by the site maintainers; there it is written $(1-2z^2)X^4 + (2z^2-1)Y^3Z - 6Y^2Z^2 + 4(1-2z^2)YZ^3 + 24Z^4 = 0$ with $z = \\zeta_{12}$. Checked on this site: in the chart $Z = 1$ it reads $X^4 = Y^3 + 2sY^2 - 4Y - 8s$. Translating $Y$ kills the quadratic term and also the linear term (as $-4 - (2s)^2/3 = 0$), leaving $X^4 = Y^3 - \\tfrac{64}{9}s$. So the curve is smooth and isomorphic over $\\overline{\\mathbb{Q}}$ to $y^4 = x^3 - 1$.",
-      "genus": 3,
-      "field": "$\\mathbb{Q}(\\sqrt{-3})$",
-      "gap": [
-        48,
-        33
-      ],
-      "signature": [
-        2,
-        3,
-        12
-      ],
-      "status": "chow",
-      "criterion": "Quotient of the genus 9 curve",
-      "parent": {
-        "id": "genus9-cyclic-quartic",
-        "relation": "Quotient of"
-      },
-      "nonhyp": {
-        "proved": true,
-        "how": "It is a smooth plane quartic (see the model), so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
-      },
-      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. Here this is not new: the quotient is isomorphic to $y^4 = x^3 - 1$, to which the Qiu–Zhang criterion applies directly.",
-      "methods": [
-        "Pushforward along a quotient map"
-      ],
-      "credit": "",
-      "year": "",
-      "verified": "Of the $8$ quotients of genus $3$ of the genus 9 curve, this is the only non-hyperelliptic one; its automorphism group is $[48,33]$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 0$. Magma computation provided by the site maintainers, over $L = \\mathbb{Q}(\\zeta_{12})$ (and over $\\mathbb{Q}(\\zeta_{24})$ for the genus 5 quotients, where the automorphism group does not grow).",
-      "notes": "This quotient is the curve $y^4 = x^3 - 1$ of the catalogue (<a href=\"example.html?id=picard-48\">3.48-33.01</a>), as shown in the model above.",
-      "references": [
-        "LS24",
-        "QZ24"
       ],
       "seed": true
     },
