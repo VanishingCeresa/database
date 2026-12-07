@@ -1777,7 +1777,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model is cut out by $3$ quadrics in $\\mathbb{P}^4$ (see the equation section); a hyperelliptic curve of genus $5$ would satisfy $6$. Computed on this site, in agreement with the Magma computation of the site maintainers."
       },
-      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. Here the invariants also vanish: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 0$.",
+      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
         "Pushforward along a quotient map"
       ],
@@ -1786,7 +1786,9 @@ window.CERESA_EXAMPLES = {
       "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = x(x^2+3)^2(x^2-6x-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $C_2^2 \\wr C_2$ quotient. Magma computation of the site maintainers: automorphism group $C_2^2 \\wr C_2$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
       "notes": "A member of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> with automorphism group $C_2^2 \\wr C_2$, with parameter $s = e^{i\\pi/6}$, and so a <a href=\"example.html?id=humbert\">Humbert curve</a>; see the relations below. The signature $(0;2,2,2,4)$ is the one of the family, since its automorphism group is also $C_2^2 \\wr C_2$.",
       "references": [
-        "LS24"
+        "LS24",
+        "QZ24",
+        "Lat23"
       ],
       "seed": true,
       "equation": "y^4 = x^3\\,(x^2+3)^2\\,(x^2-6x-3)",
@@ -1803,7 +1805,23 @@ window.CERESA_EXAMPLES = {
           "how": "Computed on this site: the net of the $3$ canonical quadrics above is simultaneously diagonalisable (its discriminant, a plane quintic, is a union of $5$ lines, and in the basis of their $5$ vertices all three quadrics are diagonal), so the curve is a Humbert curve; its $5$ branch points are Möbius-equivalent to $0, \\pm 1, \\pm s$ with $s = e^{i\\pi/6}$, that is $s^2 + s^{-2} = 1$. Checked numerically to $60$ digits."
         }
       ],
-      "group": "C_2^2 \\wr C_2"
+      "group": "C_2^2 \\wr C_2",
+      "proofs": [
+        {
+          "criterion": "Qiu–Zhang",
+          "status": "chow",
+          "credit": "C. Qiu and W. Zhang",
+          "year": "2022",
+          "text": "It is a member of the <a href=\"example.html?id=family-g5\">one-parameter family</a> with group $C_2^2 \\wr C_2$ ($s = e^{i\\pi/6}$), and so a <a href=\"example.html?id=humbert\">Humbert curve</a> (see the relations below). For every Humbert curve the base group $C_2^4$ has no invariants in $H^1(C)^{\\otimes 3}$ (see the Humbert curves page), so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ and the Qiu–Zhang criterion applies. In particular $H^3(J)^{\\mathrm{Aut}(C)} = \\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 0$, so the curve also satisfies criterion (A) of [LS24]; this agrees with the Magma computation $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$ of the site maintainers."
+        },
+        {
+          "criterion": "Laterveer",
+          "status": "chow",
+          "credit": "R. Laterveer",
+          "year": "2022",
+          "text": "It is a member of the <a href=\"example.html?id=family-g5\">one-parameter family</a> with group $C_2^2 \\wr C_2$ ($s = e^{i\\pi/6}$), and so a <a href=\"example.html?id=humbert\">Humbert curve</a> (see the relations below). Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ]
     },
     {
       "id": "xh-40",
