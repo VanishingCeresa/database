@@ -143,19 +143,47 @@ document.addEventListener("DOMContentLoaded", async () => {
       <h2>Quotients and families</h2>
       ${(() => {
         const out = [];
-        relationsOf(r).forEach(relation => {
-          const other = data.examples.find(x => x.id === relation.id);
+        const byId = id => data.examples.find(x => x.id === id);
+        const isMember = rel => /^member/i.test(rel.relation || "");
+        // Nested memberships are shown as one chain A → B → ...: the families that a family is a member of, recursively.
+        const memberChain = (id, seen = new Set()) => {
+          if (seen.has(id)) return [];
+          seen.add(id);
+          const up = relationsOf(byId(id) || {}).filter(isMember).find(rel => byId(rel.id));
+          return up ? [up, ...memberChain(up.id, seen)] : [];
+        };
+        const rels = relationsOf(r);
+        const chains = new Map(rels.filter(isMember).map(rel => [rel.id, memberChain(rel.id)]));
+        // a membership already implied by the chain of another one is folded into that chain
+        const implied = new Set([...chains.values()].flatMap(ch => ch.map(x => x.id)));
+        rels.forEach(relation => {
+          const other = byId(relation.id);
           if (!other) return;
+          if (isMember(relation) && implied.has(relation.id)) return;
           const rel = (relation.relation || "").toLowerCase();
           const how = rel.startsWith("quotient") ? "a quotient of"
             : rel.startsWith("member") ? (isFamily ? "a subfamily of the family" : "a member of the family")
             : `related to (${escapeHTML(rel || "from")})`;
-          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${link(other)}.${relation.how ? " " + linkKnowls(relation.how) : ""}</p>`);
+          const chain = isMember(relation) ? chains.get(relation.id) : [];
+          const target = [link(other), ...chain.map(x => link(byId(x.id)))].join(" → ");
+          // explanations: this relation's, then those of the folded direct memberships
+          const folded = chain.map(x => rels.find(y => isMember(y) && y.id === x.id)).filter(Boolean);
+          const hows = [...new Set([relation, ...folded].map(x => x.how).filter(Boolean))].map(linkKnowls).join(" ");
+          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${target}.${hows ? " " + hows : ""}</p>`);
         });
         const groups = {};
         children.forEach(c => { const k = /^quotient/i.test(c.rel.relation) ? "Quotients" : "Members"; (groups[k] = groups[k] || []).push(c.ex); });
-        Object.entries(groups).forEach(([k, list]) => out.push(rows([[`${k} of this ${isFamily ? "family" : "curve"} in the catalogue`,
-          list.map(c => link(c)).join("<br>")]])));
+        Object.entries(groups).forEach(([k, list]) => {
+          let items = list.map(c => link(c));
+          if (k === "Members") {
+            // a member that is also a member of a subfamily listed here is shown as "member → subfamily"
+            const ids = new Set(list.map(c => c.id));
+            const via = c => relationsOf(c).filter(isMember).find(rel => rel.id !== r.id && ids.has(rel.id));
+            const subs = new Set(list.map(via).filter(Boolean).map(rel => rel.id));
+            items = list.filter(c => !subs.has(c.id)).map(c => { const v = via(c); return v ? `${link(c)} → ${link(byId(v.id))}` : link(c); });
+          }
+          out.push(rows([[`${k} of this ${isFamily ? "family" : "curve"} in the catalogue`, items.join("<br>")]]));
+        });
         return out.join("") || '<p class="muted">None in the catalogue.</p>';
       })()}
 
