@@ -271,7 +271,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const graphToggle = root.querySelector("#graph-toggle");
   const graphBox = root.querySelector("#relgraph");
   let graph = null;
+  // the graph is as wide as the table (which is only as wide as its columns)
+  const tableWrap = root.querySelector(".table-wrap");
+  const matchWidth = () => { graphBox.style.width = `${tableWrap.offsetWidth}px`; };
+  if (window.ResizeObserver) new ResizeObserver(matchWidth).observe(tableWrap);
   graphToggle.addEventListener("click", () => {
+    matchWidth();
     graphBox.hidden = !graphBox.hidden;
     graphToggle.setAttribute("aria-expanded", String(!graphBox.hidden));
     graphToggle.classList.toggle("on", !graphBox.hidden);

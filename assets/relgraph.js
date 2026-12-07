@@ -1,5 +1,5 @@
 // Graph of the relations between examples (quotients and family memberships), drawn in an SVG.
-// Nodes can be dragged; dragging the background pans, the wheel (or a pinch) zooms, a click on a node opens its page.
+// Nodes can be dragged inside the drawing area; a click on a node opens its page.
 // Edges point from an example to the one it is related to: A ⇢ B (dashed) = A is a quotient of B,
 // A → B (solid) = A is a member of the family B. A membership implied by a chain of memberships is not drawn.
 
@@ -24,7 +24,7 @@ function renderRelationGraph(box, rows) {
   const used = new Set(edges.flatMap(e => [e.from, e.to]));
   const nodes = rows.filter(r => used.has(r.id)).map((r, i, arr) => {
     const a = 2 * Math.PI * i / arr.length;
-    return { r, id: r.id, label: labelOf(r), x: 300 * Math.cos(a), y: 300 * Math.sin(a), vx: 0, vy: 0, fixed: false };
+    return { r, id: r.id, label: labelOf(r), x: 0, y: 0, vx: 0, vy: 0, fixed: false };
   });
   const byId = new Map(nodes.map(n => [n.id, n]));
   const links = edges.map(e => ({ ...e, s: byId.get(e.from), t: byId.get(e.to) }));
@@ -36,7 +36,7 @@ function renderRelationGraph(box, rows) {
       <span class="relgraph-key"><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" class="rg-edge rg-quotient"/></svg> A ⇢ B: A is a quotient of B</span>
       <span class="relgraph-key"><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" class="rg-edge rg-member"/></svg> A → B: A is a member of the family B</span>
       <span class="relgraph-key"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" rx="2" class="rg-key-family"/></svg> family <svg width="14" height="14"><circle cx="7" cy="7" r="5" class="rg-key-curve"/></svg> curve</span>
-      <span class="muted">Drag a node to move it, drag the background to pan, scroll to zoom; click a node to open it.</span>
+      <span class="muted">Drag a node to move it; click a node to open it.</span>
       <button type="button" class="chip relgraph-reset">Reset layout</button>
     </div>
     <svg class="relgraph-svg" role="img" aria-label="Graph of the relations between the examples">
@@ -45,10 +45,9 @@ function renderRelationGraph(box, rows) {
         <marker id="rg-arrow-quotient" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rg-head rg-quotient"/></marker>
         <marker id="rg-arrow-other" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rg-head rg-other"/></marker>
       </defs>
-      <g class="rg-view"><g class="rg-links"></g><g class="rg-nodes"></g></g>
+      <g class="rg-links"></g><g class="rg-nodes"></g>
     </svg>`;
   const svg = box.querySelector("svg.relgraph-svg");
-  const view = svg.querySelector(".rg-view");
   const gl = svg.querySelector(".rg-links"), gn = svg.querySelector(".rg-nodes");
 
   links.forEach(l => {
@@ -77,14 +76,17 @@ function renderRelationGraph(box, rows) {
     n.el = g;
   });
 
-  // ---- force layout
+  // ---- force layout, in the pixel coordinates of the drawing area; nodes are kept inside it
+  let W = 800, H = 300;
+  const MX = 46, MT = 26, MB = 14;                  // margins: room for the labels above the nodes
+  const clamp = n => { n.x = Math.max(MX, Math.min(W - MX, n.x)); n.y = Math.max(MT, Math.min(H - MB, n.y)); };
   let alpha = 1;
   function tick() {
-    const k = 90;                                   // ideal edge length
+    const k = 70;                                   // ideal edge length
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j];
       let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 0.01;
-      const f = 6000 / d2 * alpha, d = Math.sqrt(d2);
+      const f = 4000 / d2 * alpha, d = Math.sqrt(d2);
       dx /= d; dy /= d;
       a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
     }
@@ -95,10 +97,11 @@ function renderRelationGraph(box, rows) {
       l.s.vx += dx * f; l.s.vy += dy * f; l.t.vx -= dx * f; l.t.vy -= dy * f;
     });
     nodes.forEach(n => {
-      n.vx -= n.x * 0.004 * alpha; n.vy -= n.y * 0.004 * alpha;   // weak pull to the centre
+      n.vx -= (n.x - W / 2) * 0.003 * alpha; n.vy -= (n.y - H / 2) * 0.006 * alpha;   // weak pull to the centre
       if (n.fixed) { n.vx = n.vy = 0; return; }
       n.vx *= 0.6; n.vy *= 0.6;
       n.x += Math.max(-30, Math.min(30, n.vx)); n.y += Math.max(-30, Math.min(30, n.vy));
+      clamp(n);
     });
     alpha = Math.max(alpha * 0.985, 0.002);
   }
@@ -123,83 +126,51 @@ function renderRelationGraph(box, rows) {
     requestAnimationFrame(step);
   }
 
-  // ---- view: pan and zoom
-  const vt = { x: 0, y: 0, s: 1 };
-  const applyView = () => view.setAttribute("transform", `translate(${vt.x},${vt.y}) scale(${vt.s})`);
+  // ---- size of the drawing area; on a resize the nodes are moved proportionally
   function fit() {
-    const w = svg.clientWidth || 800, h = svg.clientHeight || 520;
-    const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
-    const minX = Math.min(...xs) - 60, maxX = Math.max(...xs) + 60, minY = Math.min(...ys) - 40, maxY = Math.max(...ys) + 30;
-    vt.s = Math.min(1.6, w / (maxX - minX), h / (maxY - minY));
-    vt.x = w / 2 - vt.s * (minX + maxX) / 2; vt.y = h / 2 - vt.s * (minY + maxY) / 2;
-    applyView();
+    const w = svg.clientWidth || W, h = svg.clientHeight || H;
+    if (w === W && h === H) return;
+    nodes.forEach(n => { n.x = MX + (n.x - MX) * (w - 2 * MX) / Math.max(1, W - 2 * MX); n.y = MT + (n.y - MT) * (h - MT - MB) / Math.max(1, H - MT - MB); });
+    W = w; H = h; nodes.forEach(clamp); draw();
   }
-  const toGraph = (cx, cy) => { const b = svg.getBoundingClientRect(); return { x: (cx - b.left - vt.x) / vt.s, y: (cy - b.top - vt.y) / vt.s }; };
+  const toLocal = (cx, cy) => { const b = svg.getBoundingClientRect(); return { x: cx - b.left, y: cy - b.top }; };
 
-  let drag = null;                                  // { node } or { pan, x0, y0, vx0, vy0 }
-  let moved = false;
-  const pointers = new Map();
-  let pinch = null;
+  let drag = null, moved = false;
   svg.addEventListener("pointerdown", e => {
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    svg.setPointerCapture(e.pointerId);
-    if (pointers.size === 2) {
-      const [p, q] = [...pointers.values()];
-      pinch = { d: Math.hypot(p.x - q.x, p.y - q.y), s: vt.s, x: vt.x, y: vt.y, cx: (p.x + q.x) / 2, cy: (p.y + q.y) / 2 };
-      if (drag?.node) drag.node.fixed = false;
-      drag = null; return;
-    }
-    moved = false;
     const g = e.target.closest(".rg-node");
     const node = g && nodes.find(n => n.el === g);
-    if (node) { drag = { node }; node.fixed = true; alpha = Math.max(alpha, 0.3); run(); }
-    else drag = { pan: true, x0: e.clientX, y0: e.clientY, vx0: vt.x, vy0: vt.y };
+    if (!node) return;
+    svg.setPointerCapture(e.pointerId);
+    moved = false; drag = { node }; node.fixed = true; alpha = Math.max(alpha, 0.3); run();
   });
   svg.addEventListener("pointermove", e => {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pinch && pointers.size === 2) {
-      const [p, q] = [...pointers.values()];
-      const s = Math.max(0.2, Math.min(4, pinch.s * Math.hypot(p.x - q.x, p.y - q.y) / pinch.d));
-      const b = svg.getBoundingClientRect(), cx = pinch.cx - b.left, cy = pinch.cy - b.top;
-      vt.x = cx - (cx - pinch.x) * s / pinch.s; vt.y = cy - (cy - pinch.y) * s / pinch.s; vt.s = s; applyView();
-      return;
-    }
     if (!drag) return;
     moved = true;
-    if (drag.node) { const p = toGraph(e.clientX, e.clientY); drag.node.x = p.x; drag.node.y = p.y; alpha = Math.max(alpha, 0.15); draw(); }
-    else { vt.x = drag.vx0 + e.clientX - drag.x0; vt.y = drag.vy0 + e.clientY - drag.y0; applyView(); }
+    const p = toLocal(e.clientX, e.clientY); drag.node.x = p.x; drag.node.y = p.y; clamp(drag.node);
+    alpha = Math.max(alpha, 0.15); draw();
   });
-  const end = e => {
-    pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinch = null;
+  const end = () => {
     if (!drag) return;
-    if (drag.node) {
-      drag.node.fixed = false;
-      if (!moved) location.href = `example.html?id=${encodeURIComponent(drag.node.id)}`;
-    }
+    drag.node.fixed = false;
+    if (!moved) location.href = `example.html?id=${encodeURIComponent(drag.node.id)}`;
     drag = null;
   };
   svg.addEventListener("pointerup", end);
   svg.addEventListener("pointercancel", end);
-  svg.addEventListener("wheel", e => {
-    e.preventDefault();
-    const b = svg.getBoundingClientRect(), cx = e.clientX - b.left, cy = e.clientY - b.top;
-    const s = Math.max(0.2, Math.min(4, vt.s * Math.exp(-e.deltaY * 0.0015)));
-    vt.x = cx - (cx - vt.x) * s / vt.s; vt.y = cy - (cy - vt.y) * s / vt.s; vt.s = s; applyView();
-  }, { passive: false });
   svg.addEventListener("keydown", e => {
     const g = e.target.closest?.(".rg-node");
     if (g && (e.key === "Enter" || e.key === " ")) { const n = nodes.find(n => n.el === g); if (n) location.href = `example.html?id=${encodeURIComponent(n.id)}`; }
   });
 
   function layout() {
-    nodes.forEach((n, i) => { const a = 2 * Math.PI * i / nodes.length; n.x = 300 * Math.cos(a); n.y = 300 * Math.sin(a); n.vx = n.vy = 0; });
+    W = svg.clientWidth || W; H = svg.clientHeight || H;
+    nodes.forEach((n, i) => { const a = 2 * Math.PI * i / nodes.length; n.x = W / 2 + (W / 2 - MX) * Math.cos(a); n.y = H / 2 + (H / 2 - MT) * Math.sin(a); n.vx = n.vy = 0; });
     alpha = 1;
     for (let i = 0; i < 400; i++) tick();
-    draw(); fit();
+    draw();
   }
   box.querySelector(".relgraph-reset").addEventListener("click", layout);
   layout();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(svg);
   return { refit: fit };
 }
