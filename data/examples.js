@@ -121,7 +121,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic. See also [QZ24, Lemma 3.1.1]."
       },
-      "proof": "The invariants $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)}$ vanish, by a character-table computation. The Qiu–Zhang criterion then gives vanishing of the {{modified-diagonal|modified diagonal cycle}}, which is equivalent to vanishing of the Ceresa cycle.",
+      "proof": "The invariants $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)}$ vanish, by a character-table computation. The Qiu–Zhang criterion then gives vanishing of the Ceresa cycle.",
       "methods": [
         "Invariant trilinear forms on $H^1(C)$",
         "Character tables"
@@ -160,7 +160,7 @@ window.CERESA_EXAMPLES = {
           "criterion": "Quotient of the genus 9 curve",
           "via": "genus9-cyclic-quartic",
           "status": "chow",
-          "text": "It is a quotient of the <a href=\"example.html?id=genus9-cyclic-quartic\">genus 9 curve</a> (see Quotients and families), whose modified diagonal cycle vanishes, and vanishing passes to quotients by pushforward."
+          "text": "It is a quotient of the <a href=\"example.html?id=genus9-cyclic-quartic\">genus 9 curve</a> (see Quotients and families), whose Ceresa cycle vanishes, and vanishing passes to quotients by pushforward."
         },
         {
           "criterion": "Lilienfeldt–Shnidman",
@@ -187,7 +187,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Shown by Top–Verschoor, as cited in [QZ24, Cor. 3.3.2]."
       },
-      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the Fricke–Macbeath curve vanishes, and vanishing passes to the quotient by pushforward. The quotient does not satisfy the Qiu–Zhang criterion itself: its invariants $\\bigl((H^1)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}}$ are non-zero.",
+      "proof": "The Ceresa cycle of the Fricke–Macbeath curve vanishes, and vanishing passes to the quotient by pushforward. The quotient does not satisfy the Qiu–Zhang criterion itself: its invariants $\\bigl((H^1)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}}$ are non-zero.",
       "methods": [
         "Pushforward along a quotient map"
       ],
@@ -327,7 +327,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "[QZ24, Lemma 3.1.1] together with Klein's classification."
       },
-      "proof": "$H^1(C)$ is twice a single irreducible representation of $S_5 \\cong \\mathrm{PGL}_2(\\mathbb{F}_5)$, and its triple tensor power has no invariants. The Qiu–Zhang criterion gives vanishing of the {{modified-diagonal|modified diagonal cycle}}.",
+      "proof": "$H^1(C)$ is twice a single irreducible representation of $S_5 \\cong \\mathrm{PGL}_2(\\mathbb{F}_5)$, and its triple tensor power has no invariants. The Qiu–Zhang criterion gives vanishing of the Ceresa cycle.",
       "methods": [
         "Invariant trilinear forms on $H^1(C)$",
         "Representations of $\\mathrm{PGL}_2(\\mathbb{F}_q)$"
@@ -347,7 +347,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu",
           "year": "2023–2025",
-          "text": "Bring's curve is a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.5], and Qiu shows by the vanishing of local trilinear forms that the modified diagonal cycle of $Y(2,5)$ vanishes [Q, Theorem 4.5.3]."
+          "text": "Bring's curve is a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.5], and Qiu shows by the vanishing of local trilinear forms that the Ceresa cycle of $Y(2,5)$ vanishes [Q, Theorem 4.5.3]."
         }
       ]
     },
@@ -529,7 +529,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
+      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing Ceresa cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
       "references": [
         "QZ24",
         "Q",
@@ -543,7 +543,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu",
           "year": "2023–2025",
-          "text": "The curve is $X_0(72)$ [Q, Ex. 4.2.4], and Qiu shows by the vanishing of local trilinear forms that the modified diagonal cycle of $X_0(72)$ vanishes [Q, Theorem 4.2.1, Ex. 4.1.9]."
+          "text": "The curve is $X_0(72)$ [Q, Ex. 4.2.4], and Qiu shows by the vanishing of local trilinear forms that the Ceresa cycle of $X_0(72)$ vanishes [Q, Theorem 4.2.1, Ex. 4.1.9]."
         },
         {
           "criterion": "Laterveer",
@@ -655,7 +655,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The Fricke–Macbeath curve is a {{hurwitz-curve|Hurwitz curve}}, so it is not hyperelliptic by <a href=\"non-hyperelliptic.html#qz-cor-3-1-2\">[QZ24, Cor. 3.1.2]</a>."
       },
-      "proof": "$H^1(C)$ is twice a cuspidal representation of $\\mathrm{PGL}_2(\\mathbb{F}_8)$, and its triple tensor power has no invariants (also found by Bisogno–Li–Litt–Srinivasan). The Qiu–Zhang criterion gives vanishing of the {{modified-diagonal|modified diagonal cycle}}.",
+      "proof": "$H^1(C)$ is twice a cuspidal representation of $\\mathrm{PGL}_2(\\mathbb{F}_8)$, and its triple tensor power has no invariants (also found by Bisogno–Li–Litt–Srinivasan). The Qiu–Zhang criterion gives vanishing of the Ceresa cycle.",
       "methods": [
         "Invariant trilinear forms on $H^1(C)$",
         "Representations of $\\mathrm{PGL}_2(\\mathbb{F}_q)$"
@@ -1013,7 +1013,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu and W. Zhang",
           "year": "2022",
-          "text": "Write $C$ as $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, with $W \\simeq C_2^4$ acting by sign changes of the coordinates (modulo the overall sign); the characters of $W$ are the even subsets $S \\subseteq \\{0, \\dots, 4\\}$, $\\varepsilon \\mapsto \\prod_{k \\in S} \\varepsilon_k$. With $t = U/V$, the differentials $\\omega_k = x_k\\,dt/(x_0x_1x_2x_3x_4)$ are holomorphic and form a basis of $H^0(C, \\Omega^1)$, and $\\varepsilon$ multiplies $\\omega_k$ by $\\varepsilon_k \\prod_j \\varepsilon_j$: its character is $\\chi_k = \\{0, \\dots, 4\\} \\smallsetminus \\{k\\}$. So $H^1(C) = \\bigoplus_k V_k$, where $W$ acts on the $2$-dimensional $V_k = H^1(E_k)$ by the real character $\\chi_k$. On $V_a \\otimes V_b \\otimes V_c$, $W$ acts by $\\chi_a\\chi_b\\chi_c$: this is $\\chi_c \\neq 1$ if $a = b$ (and similarly for the other repetitions), and the $2$-element set $\\{0, \\dots, 4\\} \\smallsetminus \\{a, b, c\\}$, also nontrivial, if $a, b, c$ are distinct. Hence $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{C_2^4} = 0$, so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ for every Humbert curve, and the Qiu–Zhang criterion gives the vanishing of the modified diagonal cycle in the Chow group. Since $H^3(J) = \\bigwedge^3 H^1(C) \\subseteq H^1(C)^{\\otimes 3}$, criterion (A) of [LS24] applies as well. Agrees with ceresa_check.py ($G = C_2^4$, signature $(2,2,2,2,2)$: no invariants on $\\bigwedge^3 H^1$)."
+          "text": "Write $C$ as $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, with $W \\simeq C_2^4$ acting by sign changes of the coordinates (modulo the overall sign); the characters of $W$ are the even subsets $S \\subseteq \\{0, \\dots, 4\\}$, $\\varepsilon \\mapsto \\prod_{k \\in S} \\varepsilon_k$. With $t = U/V$, the differentials $\\omega_k = x_k\\,dt/(x_0x_1x_2x_3x_4)$ are holomorphic and form a basis of $H^0(C, \\Omega^1)$, and $\\varepsilon$ multiplies $\\omega_k$ by $\\varepsilon_k \\prod_j \\varepsilon_j$: its character is $\\chi_k = \\{0, \\dots, 4\\} \\smallsetminus \\{k\\}$. So $H^1(C) = \\bigoplus_k V_k$, where $W$ acts on the $2$-dimensional $V_k = H^1(E_k)$ by the real character $\\chi_k$. On $V_a \\otimes V_b \\otimes V_c$, $W$ acts by $\\chi_a\\chi_b\\chi_c$: this is $\\chi_c \\neq 1$ if $a = b$ (and similarly for the other repetitions), and the $2$-element set $\\{0, \\dots, 4\\} \\smallsetminus \\{a, b, c\\}$, also nontrivial, if $a, b, c$ are distinct. Hence $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{C_2^4} = 0$, so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ for every Humbert curve, and the Qiu–Zhang criterion gives the vanishing of the Ceresa cycle in the Chow group. Since $H^3(J) = \\bigwedge^3 H^1(C) \\subseteq H^1(C)^{\\otimes 3}$, criterion (A) of [LS24] applies as well. Agrees with ceresa_check.py ($G = C_2^4$, signature $(2,2,2,2,2)$: no invariants on $\\bigwedge^3 H^1$)."
         }
       ],
       "parameters": [
@@ -1307,7 +1307,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Shown in [Q, Ex. 4.5.6]: no curve of genus 4 whose automorphism group contains $S_4$ is hyperelliptic."
       },
-      "proof": "Qiu proves that the {{modified-diagonal|modified diagonal cycle}} vanishes in the Chow group, by showing that the relevant invariant trilinear forms on automorphic representations vanish [Q, Ex. 4.5.6].",
+      "proof": "Qiu proves that the Ceresa cycle vanishes in the Chow group, by showing that the relevant invariant trilinear forms on automorphic representations vanish [Q, Ex. 4.5.6].",
       "methods": [
         "Shimura curves",
         "Automorphic representations"
@@ -1453,7 +1453,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "$X_0(54)$ is not in <a href=\"non-hyperelliptic.html#ogg\">Ogg's list</a> of hyperelliptic curves $X_0(N)$ [Ogg74, Theorem 2]."
       },
-      "proof": "Qiu shows that the {{modified-diagonal|modified diagonal cycle}} vanishes in the Chow group by checking that no triple of automorphic representations occurring in $H^1$ admits an invariant trilinear form; for $N=54$ this is [Q, Example 4.1.9]. By [Q, Theorem 4.2.1], $X_0(54)$ and $X_0(72)$ are the only non-hyperelliptic curves $X_0(N)$ with this property.",
+      "proof": "Qiu shows that the Ceresa cycle vanishes in the Chow group by checking that no triple of automorphic representations occurring in $H^1$ admits an invariant trilinear form; for $N=54$ this is [Q, Example 4.1.9]. By [Q, Theorem 4.2.1], $X_0(54)$ and $X_0(72)$ are the only non-hyperelliptic curves $X_0(N)$ with this property.",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations"
@@ -1491,7 +1491,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
       },
-      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $7$, $31$ [QZ23, (4.1)].",
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the Ceresa cycle vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $7$, $31$ [QZ23, (4.1)].",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations",
@@ -1531,7 +1531,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
       },
-      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $5$, $59$ [QZ23, (4.1)].",
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the Ceresa cycle vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $5$, $59$ [QZ23, (4.1)].",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations",
@@ -1571,7 +1571,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
       },
-      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $7$, $47$ [QZ23, (4.1)].",
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the Ceresa cycle vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the primes $7$, $47$ [QZ23, (4.1)].",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations",
@@ -1611,7 +1611,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
       },
-      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the prime $19$ only [QZ23, (4.2)].",
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the Ceresa cycle vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the prime $19$ only [QZ23, (4.2)].",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations",
@@ -1651,7 +1651,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
       },
-      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the prime $47$ only [QZ23, (4.2)].",
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the Ceresa cycle vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: sign test at the prime $47$ only [QZ23, (4.2)].",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations",
@@ -1691,7 +1691,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is a smooth plane quartic, so it is canonically embedded and not hyperelliptic (<a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>)."
       },
-      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the {{modified-diagonal|modified diagonal cycle}} vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: Prasad's criterion at $p = 3$, checked with Sage [QZ23, (4.3)].",
+      "proof": "[QZ23, Theorem 4.3.1 (1)] states that the Ceresa cycle vanishes, via the vanishing of invariant trilinear forms on the automorphic representations occurring in $H^1(C)$: Prasad's criterion at $p = 3$, checked with Sage [QZ23, (4.3)].",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations",
@@ -1733,7 +1733,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model is cut out by $3$ quadrics in $\\mathbb{P}^4$ (see the equation section); a hyperelliptic curve of genus $5$ would satisfy $6$. Computed on this site, in agreement with the Magma computation of the site maintainers."
       },
-      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. The quotient does not satisfy the invariant criteria itself: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$.",
+      "proof": "The Ceresa cycle of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward. The quotient does not satisfy the invariant criteria itself: $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$.",
       "methods": [
         "Pushforward along a quotient map"
       ],
@@ -1777,7 +1777,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model is cut out by $3$ quadrics in $\\mathbb{P}^4$ (see the equation section); a hyperelliptic curve of genus $5$ would satisfy $6$. Computed on this site, in agreement with the Magma computation of the site maintainers."
       },
-      "proof": "The {{modified-diagonal|modified diagonal cycle}} of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
+      "proof": "The Ceresa cycle of the genus 9 curve vanishes, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
         "Pushforward along a quotient map"
       ],
