@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612072341">
-<link rel="stylesheet" href="assets/style.css?v=202612072341">
-<script src="assets/gate.js?v=202612072341"></script>
-<script defer src="assets/katex/katex.min.js?v=202612072341"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612072341"></script>
-<script defer src="data/examples.js?v=202612072341"></script>
-<script defer src="data/knowls.js?v=202612072341"></script>
-<script defer src="assets/site.js?v=202612072341"></script>
-<script defer src="assets/knowls.js?v=202612072341"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612072351">
+<link rel="stylesheet" href="assets/style.css?v=202612072351">
+<script src="assets/gate.js?v=202612072351"></script>
+<script defer src="assets/katex/katex.min.js?v=202612072351"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612072351"></script>
+<script defer src="data/examples.js?v=202612072351"></script>
+<script defer src="data/knowls.js?v=202612072351"></script>
+<script defer src="assets/site.js?v=202612072351"></script>
+<script defer src="assets/knowls.js?v=202612072351"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const NONE = '<span class="muted">Not recorded yet.</span>';
   const link = x => `<a href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
   const groupMath = r.group ? `$${r.group}$` : r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : "";
-  const sigMath = !r.gap || r.signature === null ? "" : sig.length ? `$[\\,0;\\ ${sig.join(",\\,")}\\,]$` : `$[\\,${escapeHTML(r.genus)};\\ -\\,]$`;
+  const sigMath = !r.gap || r.signature === null ? "" : sig.length ? `$[\\,${r.orbitGenus || 0};\\ ${sig.join(",\\,")}\\,]$` : `$[\\,${escapeHTML(r.genus)};\\ -\\,]$`;
   // Rows "name: value" as in the LMFDB; rows with no value are left out.
   const rows = list => {
     const body = list.filter(([, v]) => v !== "" && v != null)

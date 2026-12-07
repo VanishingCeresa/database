@@ -15,6 +15,7 @@
 //               and r branch points)
 //   gap         GAP id of the automorphism group, as [order, number], e.g. [48, 33]
 //   signature   orders of the branch points of C -> C/Aut(C), e.g. [2, 3, 12]
+//   orbitGenus  genus of C/Aut(C), when it is not 0 (the signature is then [orbitGenus; signature])
 //   group       symbol of the group in TeX, e.g. "C_9" (C_n = cyclic). Leave it out to show the GAP id instead
 //   status      where the Ceresa cycle is torsion: "chow", "griffiths" or "conditional"
 //   conjecture  only for "conditional": the conjecture it depends on
@@ -1899,8 +1900,16 @@ window.CERESA_EXAMPLES = {
       "type": "curve",
       "dimension": 0,
       "genus": 4,
-      "gap": null,
-      "signature": [],
+      "gap": [
+        10,
+        1
+      ],
+      "signature": [
+        2,
+        2,
+        5,
+        5
+      ],
       "seed": true,
       "parent": {
         "id": "ls-d15-60",
@@ -1935,8 +1944,8 @@ window.CERESA_EXAMPLES = {
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
       "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by $\\sigma: x \\mapsto 1/x$. The quotient by $C_5 = \\langle y \\mapsto \\zeta_{5}\\,y\\rangle$ is the line with coordinate $q = (y^5/u)^2/v^3$ (so $v = q^3$), and $\\sigma$ acts on it by $q \\mapsto -1/q$ (checked numerically). On the curve $Y^5 = u$ over the $q$-line, branched at $q^3 = \\pm i$, the quotient by $\\sigma$ has coordinate $s = q - 1/q$: the points with $q^3 = i$ not fixed by $\\sigma$ give $s = \\pm i$ (exponent $1$), and the fixed points $q = \\pm i$ give $s = \\pm 2i$ (exponent $2$). With $x = s/i$ this is the curve above.",
-      "verified": "Computed on this site: genus $4$, the residual action of $D_5$ has signature $(2,2,5,5)$ with the order-$5$ branch points in different conjugacy classes (the passport of the $D_5$ family), and the invariants of the residual $D_5$ are $A = 4$, $B = 0$.",
-      "notes": "Its automorphism group contains $D_5$; the full group has not been determined.",
+      "verified": "Computed on this site: genus $4$, the residual action of $D_5$ has signature $(2,2,5,5)$ with the order-$5$ branch points in different conjugacy classes (the passport of the $D_5$ family), and $\\mathrm{Aut} = D_5$, with invariants $A = 4$ and $B = 0$: criterion (B) applies and criterion (A) does not.",
+      "notes": "Its automorphism group is exactly $D_5$. Computed numerically on this site: the canonical model lies on a smooth quadric, so the curve is a curve of bidegree $(3,3)$ in $\\mathbb{P}^1 \\times \\mathbb{P}^1$. An automorphism preserving the two rulings is a pair of Möbius transformations preserving the $12$ branch points of each projection and the curve; we found all of them. No automorphism swaps the rulings, since the two projections have different ramification (one has five points of total ramification, the other twelve simple branch points). This gives $10$ automorphisms, the residual action of $D_5$. Criterion (A) does not apply: with the full automorphism group, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 4$, so the methods available give torsion in the Griffiths group only.",
       "references": [
         "LS24"
       ],
@@ -1946,15 +1955,25 @@ window.CERESA_EXAMPLES = {
           "relation": "Member of",
           "how": "Computed on this site: the residual $D_5$-action has the signature $(2,2,5,5)$ and the passport of the family, and the branch points of the quotient by $C_5$ are $\\pm 1$ (exponent $1$) and $\\pm 2$ (exponent $2$), so it is the member $t = 2$ (equivalently $t = \\pm 2, \\pm\\frac12$)."
         }
-      ]
+      ],
+      "group": "D_5"
     },
     {
       "added": "2026-12-07",
       "type": "curve",
       "dimension": 0,
       "genus": 4,
-      "gap": null,
-      "signature": [],
+      "gap": [
+        6,
+        1
+      ],
+      "signature": [
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
       "seed": true,
       "parent": {
         "id": "ls-d15-60",
@@ -1990,8 +2009,8 @@ window.CERESA_EXAMPLES = {
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
       "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by $h: x \\mapsto -1/x$. The quotient by $C_3 = \\langle y \\mapsto \\zeta_3\\,y\\rangle$ is the line with coordinate $p = (y^3/v)^2/u$ (so $u = p^5$), and $h$ acts on it by $p \\mapsto -1/p$ (checked numerically). On the curve $Y^3 = v$ over the $p$-line, branched at $p^5 = i$ (exponent $1$) and $p^5 = -i$ (exponent $2$), the quotient by $h$ has coordinate $s = (p - 1/p)/i$. The non-fixed branch points give $s = \\varphi^{-1}, -\\varphi$ (exponent $1$) and $s = \\varphi, -\\varphi^{-1}$ (exponent $2$), with $\\varphi = \\frac{1+\\sqrt5}{2}$; the fixed points $p = -i$ and $p = i$ give $s = -2$ (exponent $1$) and $s = 2$ (exponent $2$). With $x = s$ this is the curve above.",
-      "verified": "Computed on this site: genus $4$, the residual action of $S_3$ has signature $(2,2,3,3,3)$ with invariants $A = 4$, $B = 0$, and its subgroup $C_3$ has quotient $\\mathbb{P}^1$ with $6$ branch points, exponents $(1,1,1,2,2,2)$.",
-      "notes": "Its automorphism group contains $S_3$; the full group has not been determined.",
+      "verified": "Computed on this site: genus $4$, the residual action of $S_3$ has signature $(2,2,3,3,3)$ with invariants $A = 4$, $B = 0$ (and $\\mathrm{Aut} = S_3$, so criterion (B) applies and criterion (A) does not), and its subgroup $C_3$ has quotient $\\mathbb{P}^1$ with $6$ branch points, exponents $(1,1,1,2,2,2)$.",
+      "notes": "Its automorphism group is exactly $S_3$. Computed numerically on this site: the canonical model lies on a smooth quadric, so the curve is a curve of bidegree $(3,3)$ in $\\mathbb{P}^1 \\times \\mathbb{P}^1$. An automorphism preserving the two rulings is a pair of Möbius transformations preserving the $12$ branch points of each projection and the curve; we found all of them. No automorphism swaps the rulings, since the two projections have different ramification (one is the cyclic trigonal map, with six points of total ramification, the other has twelve simple branch points). This gives $6$ automorphisms, the residual action of $S_3$. Criterion (A) does not apply: with the full automorphism group, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 4$, so the methods available give torsion in the Griffiths group only.",
       "references": [
         "LS24"
       ],
@@ -2001,15 +2020,22 @@ window.CERESA_EXAMPLES = {
           "relation": "Member of",
           "how": "Computed on this site: it is cyclic trigonal, $y^3 = f(x)$ with three simple and three double roots, which is the passport of the family (move the three double roots to $0$, $1$ and $\\infty$)."
         }
-      ]
+      ],
+      "group": "S_3"
     },
     {
       "added": "2026-12-07",
       "type": "curve",
       "dimension": 0,
       "genus": 4,
-      "gap": null,
-      "signature": [],
+      "gap": [
+        2,
+        1
+      ],
+      "signature": [
+        2,
+        2
+      ],
       "seed": true,
       "parent": {
         "id": "ls-d15-60",
@@ -2018,7 +2044,7 @@ window.CERESA_EXAMPLES = {
       "id": "ls-d15-60-q-c2",
       "name": "A genus 4 quotient of the $S_3 \\times D_5$ curve of genus 8, by a reflection of $D_{15}$",
       "description": "Quotient of the genus 8 curve with group $S_3 \\times D_5$ by the involution $x \\mapsto -x$",
-      "field": "$\\mathbb{Q}(i)$",
+      "field": "$\\mathbb{Q}$",
       "status": "conditional",
       "conjecture": "Hodge conjecture",
       "criterion": "Quotient of the genus 8 curve",
@@ -2032,12 +2058,15 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by the reflection $\\tau: (x, y) \\mapsto (-x, 1/y)$ of $D_{15}$. An equation has not been computed.",
-      "verified": "Computed on this site: genus $4$; the residual group is $C_2$, with quotient of genus $2$, and its invariants are $A = 28$, $B = 2$, so criteria (A) and (B) do not apply to it directly.",
-      "notes": "Its automorphism group contains $C_2$; the full group has not been determined.",
+      "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by the reflection $\\tau: (x, y) \\mapsto (-x, 1/y)$ of $D_{15}$. The quotient by $C_3 = \\langle y \\mapsto \\zeta_3\\,y\\rangle$ is the line with coordinate $p = (y^3/v)^2/u$, and the curve is $\\beta^3 = v$ over it, with $\\beta = y/p$ and $v = i\\,\\frac{p^5 - i}{p^5 + i}$. The reflection $\\tau$ acts by $p \\mapsto 1/p$ and $\\beta \\mapsto 1/\\beta$, so $x = p + 1/p$ and $y = \\beta + 1/\\beta$ are invariant. Since $\\beta^3 + \\beta^{-3} = v + 1/v = 4/(p^5 + p^{-5})$, and $z^n + z^{-n}$ is the Dickson polynomial $D_n(z + 1/z)$ ($D_3(y) = y^3 - 3y$, $D_5(x) = x^5 - 5x^3 + 5x$), they satisfy $D_5(x)\\,D_3(y) = 4$. The map to the $x$-line has degree $3$ and $y$ satisfies an irreducible cubic over $\\mathbb{C}(x)$, so this is the quotient. Checked numerically (the relation holds to $10^{-13}$ on the genus 8 curve). The residual involution is $(x, y) \\mapsto (-x, -y)$.",
+      "verified": "Computed on this site: genus $4$; $\\mathrm{Aut} = C_2$ with quotient of genus $2$, and its invariants are $A = 28$, $B = 2$, so neither criterion (A) nor (B) applies directly. The equation was checked numerically.",
+      "notes": "Its automorphism group is exactly $C_2$, generated by $(x,y) \\mapsto (-x,-y)$, with quotient of genus $2$. Computed numerically on this site: the canonical model lies on a smooth quadric, so the curve is a curve of bidegree $(3,3)$ in $\\mathbb{P}^1 \\times \\mathbb{P}^1$. An automorphism preserving the two rulings is a pair of Möbius transformations preserving the $12$ branch points of each projection and the curve; we found all of them. No automorphism swaps the rulings, since the two projections have different ramification (one is the map to the $x$-line, with five points of total ramification, the other has twelve simple branch points). This gives $2$ automorphisms. Criterion (A) does not apply: with the full automorphism group, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 28$, and criterion (B) does not apply either ($B = 2$); the vanishing comes from the genus 8 curve.",
       "references": [
         "LS24"
-      ]
+      ],
+      "group": "C_2",
+      "orbitGenus": 2,
+      "equation": "(x^5 - 5x^3 + 5x)(y^3 - 3y) = 4"
     }
   ],
   "references": {

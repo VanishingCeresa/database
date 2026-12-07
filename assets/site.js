@@ -264,7 +264,7 @@ function groupHTML(r) {
 // Family page on the LMFDB (it exists for quotient genus 0 and small genus).
 function lmfdbURL(r) {
   if (!r.gap || !(r.signature || []).length) return "";
-  return `https://www.lmfdb.org/HigherGenus/C/Aut/${r.genus}.${r.gap[0]}-${r.gap[1]}.0.${r.signature.join("-")}`;
+  return `https://www.lmfdb.org/HigherGenus/C/Aut/${r.genus}.${r.gap[0]}-${r.gap[1]}.${r.orbitGenus || 0}.${r.signature.join("-")}`;
 }
 // Order: genus, then group order, then group number, then signature.
 function compareExamples(a, b) {
