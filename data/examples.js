@@ -991,16 +991,17 @@ window.CERESA_EXAMPLES = {
       "notes": "A two-dimensional family. The equation is the usual model as an intersection of three diagonal quadrics; check it against [Lat23].",
       "references": [
         "Lat23",
-        "LS24"
+        "LS24",
+        "QZ24"
       ],
       "seed": true,
       "proofs": [
         {
-          "criterion": "Laga–Shnidman (A)",
+          "criterion": "Qiu–Zhang",
           "status": "chow",
-          "credit": "J. Laga and A. Shnidman",
-          "year": "2024",
-          "text": "$C_2^4$ with signature $(2,2,2,2,2)$ has no invariants on $\\bigwedge^3 H^1(C)$ (computed on this site with ceresa_check.py), so criterion (A) of [LS24] applies."
+          "credit": "C. Qiu and W. Zhang",
+          "year": "2022",
+          "text": "Write $C$ as $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, with $W \\simeq C_2^4$ acting by sign changes of the coordinates (modulo the overall sign); the characters of $W$ are the even subsets $S \\subseteq \\{0, \\dots, 4\\}$, $\\varepsilon \\mapsto \\prod_{k \\in S} \\varepsilon_k$. With $t = U/V$, the differentials $\\omega_k = x_k\\,dt/(x_0x_1x_2x_3x_4)$ are holomorphic and form a basis of $H^0(C, \\Omega^1)$, and $\\varepsilon$ multiplies $\\omega_k$ by $\\varepsilon_k \\prod_j \\varepsilon_j$: its character is $\\chi_k = \\{0, \\dots, 4\\} \\smallsetminus \\{k\\}$. So $H^1(C) = \\bigoplus_k V_k$, where $W$ acts on the $2$-dimensional $V_k = H^1(E_k)$ by the real character $\\chi_k$. On $V_a \\otimes V_b \\otimes V_c$, $W$ acts by $\\chi_a\\chi_b\\chi_c$: this is $\\chi_c \\neq 1$ if $a = b$ (and similarly for the other repetitions), and the $2$-element set $\\{0, \\dots, 4\\} \\smallsetminus \\{a, b, c\\}$, also nontrivial, if $a, b, c$ are distinct. Hence $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{C_2^4} = 0$, so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ for every Humbert curve, and the Qiu–Zhang criterion gives the vanishing of the modified diagonal cycle in the Chow group. Since $H^3(J) = \\bigwedge^3 H^1(C) \\subseteq H^1(C)^{\\otimes 3}$, criterion (A) of [LS24] applies as well. Agrees with ceresa_check.py ($G = C_2^4$, signature $(2,2,2,2,2)$: no invariants on $\\bigwedge^3 H^1$)."
         }
       ],
       "parameters": [
