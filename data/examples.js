@@ -529,7 +529,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
+      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing modified diagonal cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1]. The modular curve $X_H(48)$, $H = \\{d \\equiv \\pm 1 \\bmod 12\\}$, is isomorphic to it over $\\mathbb{C}$ (computed on this site: both are Humbert curves with Möbius-equivalent branch points).",
       "references": [
         "QZ24",
         "Q",
@@ -575,7 +575,7 @@ window.CERESA_EXAMPLES = {
         "value": 4,
         "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
       },
-      "field": "$\\overline{\\mathbb{Q}}$",
+      "field": "$\\mathbb{Q}(s)$",
       "gap": [
         32,
         27
@@ -591,16 +591,16 @@ window.CERESA_EXAMPLES = {
       "criterion": "Qiu–Zhang",
       "nonhyp": {
         "proved": true,
-        "how": "Stated in [QZ24, §4]. Add the argument here."
+        "how": "Every member is a Humbert curve (see the equation section), and a Humbert curve is an intersection of three quadrics in $\\mathbb{P}^4$, its canonical model; a hyperelliptic curve of genus $5$ has no such model, its canonical image being a rational normal curve. Also stated in [QZ24, §4]."
       },
-      "proof": "The Qiu–Zhang criterion applies to every member of the family. The paper lists the group and signature; add the verification here.",
+      "proof": "The Qiu–Zhang criterion applies to every member of the family: already the base group $C_2^4$ has no invariants in $H^1(C)^{\\otimes 3}$, as for every <a href=\"example.html?id=humbert\">Humbert curve</a>.",
       "methods": [
         "Invariant trilinear forms on $H^1(C)$",
         "Hurwitz spaces"
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "Equations are not known. [QZ24, §4.2.2]",
+      "notes": "The equation above was not in [QZ24, §4.2.2]; it is computed on this site, as explained under the equation. Members in the catalogue: the modular curve $X_H(40)$ ($s = \\sqrt{5}$) and a genus 5 quotient of the genus 9 curve ($s = e^{i\\pi/6}$).",
       "references": [
         "QZ24",
         "Lat23"
@@ -613,6 +613,18 @@ window.CERESA_EXAMPLES = {
           "credit": "R. Laterveer",
           "year": "2022",
           "text": "$\\mathrm{Aut}(C) \\simeq C_2^2 \\wr C_2$ contains $C_2^4$. A curve of genus $5$ with an action of $C_2^4$ has signature $(0;2,2,2,2,2)$ for it, by Riemann–Hurwitz, so it is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ],
+      "equation": "x_1^2 + x_2^2 = 2x_0^2, \\quad x_3^2 + x_4^2 = 2x_0^2, \\quad s\\,(x_2^2 - x_1^2) = x_4^2 - x_3^2 \\quad \\subset \\mathbb{P}^4",
+      "parameters": [
+        "s"
+      ],
+      "model": "Computed on this site. A curve of genus $5$ with an action of $C_2^2 \\wr C_2$ is a <a href=\"example.html?id=humbert\">Humbert curve</a> for the base group $C_2^4$, so it is $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, and $C \\to C/C_2^4 \\simeq \\mathbb{P}^1$ is branched over the $5$ zeros of the $\\ell_k$. The remaining involution acts on $\\mathbb{P}^1$ preserving these $5$ points, so it fixes one of them and swaps the other two pairs; moving its fixed points to $0$ and $\\infty$, the branch points are $0, \\pm 1, \\pm s$, and $\\ell_0 = U$, $\\ell_{1,2} = U \\mp V$, $\\ell_{3,4} = U \\mp sV$ give the equations above. Conversely, for every $s$ with $s^2 \\neq 0, 1$ the involution $x_1 \\leftrightarrow x_2$, $x_3 \\leftrightarrow x_4$ together with the sign changes of the coordinates generates $(C_2^5/\\langle -1 \\rangle) \\rtimes C_2 \\simeq C_2^2 \\wr C_2$: as a module over the swap, $C_2^5/\\langle -1 \\rangle$ is the sum of two regular representations. The parameters $s$, $-s$, $1/s$, $-1/s$ give isomorphic curves. Members with more symmetric branch points have a larger automorphism group.",
+      "relations": [
+        {
+          "id": "humbert",
+          "relation": "Member of",
+          "how": "Every member is a Humbert curve, for the base group $C_2^4$ of $C_2^2 \\wr C_2$: the equations above are diagonal."
         }
       ]
     },
@@ -1749,7 +1761,12 @@ window.CERESA_EXAMPLES = {
         32,
         27
       ],
-      "signature": null,
+      "signature": [
+        2,
+        2,
+        2,
+        4
+      ],
       "status": "chow",
       "criterion": "Quotient of the genus 9 curve",
       "parent": {
@@ -1767,13 +1784,94 @@ window.CERESA_EXAMPLES = {
       "credit": "",
       "year": "",
       "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = x(x^2+3)^2(x^2-6x-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $[32,27]$ quotient. Magma computation of the site maintainers: automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
-      "notes": "Its automorphism group is that of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> in the catalogue; whether it is a member of that family is not checked here. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
+      "notes": "A member of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> with automorphism group $C_2^2 \\wr C_2$, with parameter $s = e^{i\\pi/6}$, and so a <a href=\"example.html?id=humbert\">Humbert curve</a>; see the relations below. The signature $(0;2,2,2,4)$ is the one of the family, since the automorphism group is $[32,27]$.",
       "references": [
         "LS24"
       ],
       "seed": true,
       "equation": "y^4 = x^3\\,(x^2+3)^2\\,(x^2-6x-3)",
-      "model": "It is the quotient of the genus 9 curve $v^4 = q(u)\\,u^2(u^4-1)^2$ with $q = u^4 + 2\\sqrt{-3}\\,u^2 + 1$ by the involution $(u,v) \\mapsto (-u,-v)$, which has no fixed points. With $X = u^2$ and $V = uv$ the quotient is $V^4 = X^3(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,x/3$, followed by a scaling of $V$, turns this into the model above; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1x_3 = x_0x_4$, $x_2^2 = x_1x_4 + 3x_0x_3$, $x_0x_1 = x_4^2 - 6x_3x_4 - 3x_3^2$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{x\\,dT}{y}$, $\\frac{x(x^2+3)\\,dT}{y^2}$, $\\frac{x^2(x^2+3)\\,dT}{y^3}$, $\\frac{x^3(x^2+3)\\,dT}{y^3}$."
+      "model": "It is the quotient of the genus 9 curve $v^4 = q(u)\\,u^2(u^4-1)^2$ with $q = u^4 + 2\\sqrt{-3}\\,u^2 + 1$ by the involution $(u,v) \\mapsto (-u,-v)$, which has no fixed points. With $X = u^2$ and $V = uv$ the quotient is $V^4 = X^3(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,x/3$, followed by a scaling of $V$, turns this into the model above; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1x_3 = x_0x_4$, $x_2^2 = x_1x_4 + 3x_0x_3$, $x_0x_1 = x_4^2 - 6x_3x_4 - 3x_3^2$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dT}{y}$, $\\frac{x\\,dT}{y}$, $\\frac{x(x^2+3)\\,dT}{y^2}$, $\\frac{x^2(x^2+3)\\,dT}{y^3}$, $\\frac{x^3(x^2+3)\\,dT}{y^3}$.",
+      "relations": [
+        {
+          "id": "family-g5",
+          "relation": "Member of",
+          "how": "Computed on this site: the net of the $3$ canonical quadrics above is simultaneously diagonalisable (its discriminant, a plane quintic, is a union of $5$ lines, and in the basis of their $5$ vertices all three quadrics are diagonal), so the curve is a Humbert curve; its $5$ branch points are Möbius-equivalent to $0, \\pm 1, \\pm s$ with $s = e^{i\\pi/6}$, that is $s^2 + s^{-2} = 1$. Checked numerically to $60$ digits."
+        },
+        {
+          "id": "humbert",
+          "relation": "Member of",
+          "how": "Computed on this site: the net of the $3$ canonical quadrics above is simultaneously diagonalisable (its discriminant, a plane quintic, is a union of $5$ lines, and in the basis of their $5$ vertices all three quadrics are diagonal), so the curve is a Humbert curve; its $5$ branch points are Möbius-equivalent to $0, \\pm 1, \\pm s$ with $s = e^{i\\pi/6}$, that is $s^2 + s^{-2} = 1$. Checked numerically to $60$ digits."
+        }
+      ]
+    },
+    {
+      "id": "xh-40",
+      "added": "2026-12-07",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The modular curve $X_H(40)$, $H = \\{d \\equiv \\pm 1 \\bmod 5\\}$",
+      "intro": "The modular curve $X_H(40) = X(\\Gamma_H)$ with $\\Gamma_H = \\{\\gamma \\in \\Gamma_0(40) : d \\equiv \\pm 1 \\bmod 5\\} = \\Gamma_0(8) \\cap \\pm\\Gamma_1(5)$: it parametrises elliptic curves with a cyclic subgroup of order $8$ and a point of order $5$ up to sign. Here $H = \\{1, 9, 11, 19, 21, 29, 31, 39\\} \\subset (\\mathbb{Z}/40)^\\times$ is the kernel of the quadratic character $(\\frac{5}{\\cdot})$. It is a Humbert curve, found on this site by a search of the genus $5$ curves $X_H(N)$.",
+      "genus": 5,
+      "gonality": {
+        "value": 4,
+        "how": "$\\mathrm{Aut}(C)$ contains $C_2^4$, and a curve of genus $5$ with an action of $C_2^4$ is a Humbert curve, so its canonical model is an intersection of three quadrics; hence it is not trigonal (Enriques–Petri), and every curve of genus $5$ has gonality at most $4$"
+      },
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        32,
+        27
+      ],
+      "signature": [
+        2,
+        2,
+        2,
+        4
+      ],
+      "group": "C_2^2 \\wr C_2",
+      "status": "chow",
+      "criterion": "Qiu–Zhang",
+      "nonhyp": {
+        "proved": true,
+        "how": "Its canonical model is cut out by $3$ quadrics in $\\mathbb{P}^4$ (see the equation section); a hyperelliptic curve of genus $5$ would satisfy $6$."
+      },
+      "proof": "It is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and for every Humbert curve $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{C_2^4} = 0$ (see the Humbert curves page), so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ and the Qiu–Zhang criterion applies.",
+      "methods": [
+        "Modular forms",
+        "Canonical models",
+        "Invariant trilinear forms on $H^1(C)$"
+      ],
+      "credit": "C. Qiu and W. Zhang",
+      "year": "2022",
+      "equation": "x_2^2 = x_0^2 + 4x_1^2, \\quad x_3^2 + x_3x_4 = 4x_0^2, \\quad 4x_3^2 + x_4^2 = 16x_0^2 + 64x_1^2 \\quad \\subset \\mathbb{P}^4",
+      "model": "Canonical model computed on this site with PARI/GP. The space $S_2(\\Gamma_H)$ is the sum of $S_2(40, \\chi)$ over the even characters $\\chi$ trivial on $H$, and has dimension $5$; the coordinates are the basis with integer $q$-expansions $x_0 = q - 2q^3 - q^5 + 2q^7 + q^9 + \\cdots$, $x_1 = x_0(q^2)$, $x_2 = q + q^5 - 4q^7 - 3q^9 + 4q^{11} + \\cdots$, $x_3 = 2q - 2q^5 - 2q^9 - 8q^{11} + \\cdots$, $x_4 = -8q^3 + 8q^5 + 8q^7 + \\cdots$, and the three quadrics are the relations among them, checked to precision $q^{700}$, beyond the Sturm bound. On $x_3, x_4$ the pencil diagonalises over $\\mathbb{Q}(\\sqrt{5})$, which gives the diagonal (Humbert) form.",
+      "verified": "Computed on this site with PARI/GP and mpmath: the discriminant of the net of quadrics is a union of $5$ lines, and in the basis of their $5$ vertices all three quadrics are diagonal, so the curve is a Humbert curve. Its branch points are Möbius-equivalent to $0, \\pm 1, \\pm\\sqrt{5}$, a set with exactly one nontrivial Möbius symmetry, so $|\\mathrm{Aut}(C)| = 16 \\cdot 2 = 32$, the group is $C_2^2 \\wr C_2$ and the signature is $(0;2,2,2,4)$. The $j$-invariants of its five elliptic quotients are $55296/5$, $2048$, $2048$, $16384/5$, $16384/5$; no other Humbert curve in the catalogue has these.",
+      "notes": "In the same search, $X_H(48)$ with $H = \\{d \\equiv \\pm 1 \\bmod 12\\}$ is also a Humbert curve, but it is isomorphic over $\\mathbb{C}$ to <a href=\"example.html?id=wiman-96\">$X_0(72)$</a> (the branch points are Möbius-equivalent). No other genus $5$ curve $X_H(N)$ with $\\Gamma_1(N) \\subseteq \\Gamma_H \\subsetneq \\Gamma_0(N)$ is a Humbert curve.",
+      "references": [
+        "QZ24",
+        "Lat23"
+      ],
+      "seed": true,
+      "proofs": [
+        {
+          "criterion": "Laterveer",
+          "status": "chow",
+          "credit": "R. Laterveer",
+          "year": "2022",
+          "text": "It is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
+        }
+      ],
+      "relations": [
+        {
+          "id": "family-g5",
+          "relation": "Member of",
+          "how": "Its branch points are Möbius-equivalent to $0, \\pm 1, \\pm s$ with $s = \\sqrt{5}$."
+        },
+        {
+          "id": "humbert",
+          "relation": "Member of",
+          "how": "Its canonical net of quadrics is simultaneously diagonalisable over $\\mathbb{Q}(\\sqrt{5})$."
+        }
+      ]
     }
   ],
   "references": {
