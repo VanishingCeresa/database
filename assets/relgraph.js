@@ -80,11 +80,11 @@ function renderRelationGraph(box, rows) {
   // ---- force layout
   let alpha = 1;
   function tick() {
-    const k = 120;                                  // ideal edge length
+    const k = 90;                                   // ideal edge length
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j];
       let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 0.01;
-      const f = 9000 / d2 * alpha, d = Math.sqrt(d2);
+      const f = 6000 / d2 * alpha, d = Math.sqrt(d2);
       dx /= d; dy /= d;
       a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
     }
