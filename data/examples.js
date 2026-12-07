@@ -1461,7 +1461,7 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu",
       "year": "2023–2025",
       "verified": "The model $y^3 = x^6 - 1$ given in [Q, Ex. 4.2.3] is not $X_0(54)$. Indeed $J_0(54)$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$, and $E_{54a}$, $E_{54b}$ have $j = 9261/8$, which is not an integer, so they have no CM; but $y^3 = x^6 - 1$ is a quotient of the Fermat sextic, so its Jacobian has CM.",
-      "notes": "<b>Automorphism group not recorded.</b> [Q, Ex. 4.2.3] states $\\mathrm{Aut}(X_0(54)_{\\mathbb{C}}) \\cong C_6 \\times S_3$ (GAP $[36,12]$). That is exactly the automorphism group of $y^3 = x^6 - 1$, which is not $X_0(54)$ (see above), so it is left open here until it is checked.",
+      "notes": "<b>Automorphism group not recorded.</b> [Q, Ex. 4.2.3] states $\\mathrm{Aut}(X_0(54)_{\\mathbb{C}}) \\cong C_6 \\times S_3$. That is exactly the automorphism group of $y^3 = x^6 - 1$, which is not $X_0(54)$ (see above), so it is left open here until it is checked.",
       "references": [
         "Q",
         "Ogg74"
@@ -1715,7 +1715,7 @@ window.CERESA_EXAMPLES = {
       "type": "curve",
       "dimension": 0,
       "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,28]$",
-      "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,28)$",
+      "description": "Quotient of the genus 9 curve by an involution, with automorphism group $[32,28]$",
       "genus": 5,
       "field": "$\\mathbb{Q}$",
       "gap": [
@@ -1739,7 +1739,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "verified": "Computed on this site with SymPy and NumPy: genus $5$ from a basis of holomorphic differentials, the $3$ canonical quadrics, and the automorphism group, of order $32$: $16$ automorphisms are visible on the model (the $\\mu_4$-action on $y$ and lifts of Möbius maps of $x$), and the other $16$ are lifts of automorphisms of the Picard curve below. On the holomorphic differentials, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$. This agrees with the Magma computation of the site maintainers (automorphism group $\\mathrm{SmallGroup}(32,28)$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$).",
+      "verified": "Computed on this site with SymPy and NumPy: genus $5$ from a basis of holomorphic differentials, the $3$ canonical quadrics, and the automorphism group, of order $32$: $16$ automorphisms are visible on the model (the $\\mu_4$-action on $y$ and lifts of Möbius maps of $x$), and the other $16$ are lifts of automorphisms of the Picard curve below. On the holomorphic differentials, $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1\\bigr)^{\\mathrm{Aut}} = 4$. This agrees with the Magma computation of the site maintainers (automorphism group $[32,28]$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$).",
       "notes": "Like the genus 3 quotient of the Fricke–Macbeath curve, an example where the cycle vanishes although no invariant criterion applies to the curve itself. The signature of $C \\to C/\\mathrm{Aut}(C)$ is not recorded.",
       "references": [
         "LS24"
@@ -1753,8 +1753,8 @@ window.CERESA_EXAMPLES = {
       "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
-      "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $[32,27]$",
-      "description": "Quotient of the genus 9 curve by an involution, with automorphism group $\\mathrm{SmallGroup}(32,27)$",
+      "name": "A genus 5 quotient of the genus 9 curve, with automorphism group $C_2^2 \\wr C_2$",
+      "description": "Quotient of the genus 9 curve by an involution, with automorphism group $C_2^2 \\wr C_2$",
       "genus": 5,
       "field": "$\\mathbb{Q}$",
       "gap": [
@@ -1783,8 +1783,8 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "",
       "year": "",
-      "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = x(x^2+3)^2(x^2-6x-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $[32,27]$ quotient. Magma computation of the site maintainers: automorphism group $\\mathrm{SmallGroup}(32,27)$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
-      "notes": "A member of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> with automorphism group $C_2^2 \\wr C_2$, with parameter $s = e^{i\\pi/6}$, and so a <a href=\"example.html?id=humbert\">Humbert curve</a>; see the relations below. The signature $(0;2,2,2,4)$ is the one of the family, since the automorphism group is $[32,27]$.",
+      "verified": "Computed on this site with SymPy: genus $5$ and the $3$ canonical quadrics. It is the other genus 5 quotient: the curve above, $y^4 = x(x^2+3)^2(x^2-6x-3)$, has automorphism group of order $32$ with $4$-dimensional invariants in $\\bigwedge^3 H^1$, so it is the $[32,28]$ quotient, and this one is the $C_2^2 \\wr C_2$ quotient. Magma computation of the site maintainers: automorphism group $C_2^2 \\wr C_2$ and $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1_{\\mathrm{dR}}\\bigr)^{\\mathrm{Aut}} = 0$, over $\\mathbb{Q}(\\zeta_{12})$ and $\\mathbb{Q}(\\zeta_{24})$.",
+      "notes": "A member of the <a href=\"example.html?id=family-g5\">one-parameter family of genus 5</a> with automorphism group $C_2^2 \\wr C_2$, with parameter $s = e^{i\\pi/6}$, and so a <a href=\"example.html?id=humbert\">Humbert curve</a>; see the relations below. The signature $(0;2,2,2,4)$ is the one of the family, since its automorphism group is also $C_2^2 \\wr C_2$.",
       "references": [
         "LS24"
       ],
@@ -1802,7 +1802,8 @@ window.CERESA_EXAMPLES = {
           "relation": "Member of",
           "how": "Computed on this site: the net of the $3$ canonical quadrics above is simultaneously diagonalisable (its discriminant, a plane quintic, is a union of $5$ lines, and in the basis of their $5$ vertices all three quadrics are diagonal), so the curve is a Humbert curve; its $5$ branch points are Möbius-equivalent to $0, \\pm 1, \\pm s$ with $s = e^{i\\pi/6}$, that is $s^2 + s^{-2} = 1$. Checked numerically to $60$ digits."
         }
-      ]
+      ],
+      "group": "C_2^2 \\wr C_2"
     },
     {
       "id": "xh-40",
