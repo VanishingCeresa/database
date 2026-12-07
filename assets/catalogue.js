@@ -161,7 +161,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           <button type="button" class="colpick-all">Show all</button>
         </div>
       </details>
+      <button type="button" class="chip" id="graph-toggle" aria-controls="relgraph" aria-expanded="false">Relations</button>
     </div>
+    <div class="relgraph" id="relgraph" hidden></div>
     <form class="search" id="search" autocomplete="off" hidden>
       <p class="search-intro">The objects returned will satisfy all of the constraints that you enter.</p>
       <div class="search-grid">
@@ -264,6 +266,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   const picker = root.querySelector(".colpick");
   document.addEventListener("click", e => { if (picker.open && !picker.contains(e.target)) picker.open = false; });
   applyColumns();
+
+  // The graph of relations is drawn the first time the Relations button is clicked.
+  const graphToggle = root.querySelector("#graph-toggle");
+  const graphBox = root.querySelector("#relgraph");
+  let graph = null;
+  graphToggle.addEventListener("click", () => {
+    graphBox.hidden = !graphBox.hidden;
+    graphToggle.setAttribute("aria-expanded", String(!graphBox.hidden));
+    graphToggle.classList.toggle("on", !graphBox.hidden);
+    if (!graphBox.hidden) { if (!graph) graph = renderRelationGraph(graphBox, rows); else graph?.refit(); }
+  });
 
   // The search form is hidden until the Search button is clicked.
   // While it is hidden, the button says how many constraints still apply.
