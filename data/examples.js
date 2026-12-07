@@ -1245,8 +1245,8 @@ window.CERESA_EXAMPLES = {
       "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
-      "name": "The member of the $D_{15}$ family with automorphism group $[60,8]$",
-      "description": "Special member of the one-parameter $D_{15}$ family whose automorphism group has order 60",
+      "name": "The member of the $D_{15}$ family with automorphism group $S_3 \\times D_5$",
+      "description": "Special member of the one-parameter $D_{15}$ family whose automorphism group $S_3 \\times D_5$ has order 60",
       "equation": "y^{15} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+i}{x-i}\\Bigr)^{5}",
       "genus": 8,
       "field": "$\\mathbb{Q}(i)$",
@@ -1280,7 +1280,8 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "group": "S_3 \\times D_5"
     },
     {
       "id": "y83-component",
@@ -1891,6 +1892,151 @@ window.CERESA_EXAMPLES = {
           "relation": "Member of",
           "how": "Its canonical net of quadrics is simultaneously diagonalisable over $\\mathbb{Q}(\\sqrt{5})$."
         }
+      ]
+    },
+    {
+      "added": "2026-12-07",
+      "type": "curve",
+      "dimension": 0,
+      "genus": 4,
+      "gap": null,
+      "signature": [],
+      "seed": true,
+      "parent": {
+        "id": "ls-d15-60",
+        "relation": "Quotient of"
+      },
+      "id": "ls-d15-60-q-d5",
+      "name": "A genus 4 quotient of the $S_3 \\times D_5$ curve of genus 8, with $D_5$ symmetry",
+      "description": "Quotient of the genus 8 curve with group $S_3 \\times D_5$ by the involution $x \\mapsto 1/x$; the member $t = 2$ of the $D_5$ family",
+      "equation": "y^5 = \\frac{x+1}{x-1}\\Bigl(\\frac{x+2}{x-2}\\Bigr)^{2}",
+      "field": "$\\mathbb{Q}$",
+      "status": "griffiths",
+      "criterion": "Laga–Shnidman (B)",
+      "nonhyp": {
+        "proved": true,
+        "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
+      },
+      "proof": "It is the member $t = 2$ of the <a href=\"example.html?id=ls-d5\">one-parameter family with $D_5$ symmetry</a> (see the relations below), for which criterion (B) applies and the case of the {{hodge-conjecture|Hodge conjecture}} it needs is known [LS24, Example 3.8]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, unconditionally.",
+      "proofs": [
+        {
+          "criterion": "Quotient of the genus 8 curve",
+          "status": "conditional",
+          "conjecture": "Hodge conjecture",
+          "credit": "",
+          "year": "",
+          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
+        }
+      ],
+      "methods": [
+        "Specialisation of a family",
+        "Pushforward along a quotient map"
+      ],
+      "credit": "J. Laga and A. Shnidman",
+      "year": "2024",
+      "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by $\\sigma: x \\mapsto 1/x$. The quotient by $C_5 = \\langle y \\mapsto \\zeta_{5}\\,y\\rangle$ is the line with coordinate $q = (y^5/u)^2/v^3$ (so $v = q^3$), and $\\sigma$ acts on it by $q \\mapsto -1/q$ (checked numerically). On the curve $Y^5 = u$ over the $q$-line, branched at $q^3 = \\pm i$, the quotient by $\\sigma$ has coordinate $s = q - 1/q$: the points with $q^3 = i$ not fixed by $\\sigma$ give $s = \\pm i$ (exponent $1$), and the fixed points $q = \\pm i$ give $s = \\pm 2i$ (exponent $2$). With $x = s/i$ this is the curve above.",
+      "verified": "Computed on this site: genus $4$, the residual action of $D_5$ has signature $(2,2,5,5)$ with the order-$5$ branch points in different conjugacy classes (the passport of the $D_5$ family), and the invariants of the residual $D_5$ are $A = 4$, $B = 0$.",
+      "notes": "Its automorphism group contains $D_5$; the full group has not been determined.",
+      "references": [
+        "LS24"
+      ],
+      "relations": [
+        {
+          "id": "ls-d5",
+          "relation": "Member of",
+          "how": "Computed on this site: the residual $D_5$-action has the signature $(2,2,5,5)$ and the passport of the family, and the branch points of the quotient by $C_5$ are $\\pm 1$ (exponent $1$) and $\\pm 2$ (exponent $2$), so it is the member $t = 2$ (equivalently $t = \\pm 2, \\pm\\frac12$)."
+        }
+      ]
+    },
+    {
+      "added": "2026-12-07",
+      "type": "curve",
+      "dimension": 0,
+      "genus": 4,
+      "gap": null,
+      "signature": [],
+      "seed": true,
+      "parent": {
+        "id": "ls-d15-60",
+        "relation": "Quotient of"
+      },
+      "id": "ls-d15-60-q-s3",
+      "name": "A genus 4 quotient of the $S_3 \\times D_5$ curve of genus 8, with $S_3$ symmetry",
+      "description": "Quotient of the genus 8 curve with group $S_3 \\times D_5$ by the involution $x \\mapsto -1/x$; a cyclic trigonal curve",
+      "equation": "y^3 = (x^2+x-1)(x+2)\\,(x^2-x-1)^2(x-2)^2",
+      "field": "$\\mathbb{Q}$",
+      "status": "conditional",
+      "conjecture": "Hodge conjecture",
+      "criterion": "Laga–Shnidman (B)",
+      "nonhyp": {
+        "proved": true,
+        "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
+      },
+      "proof": "It is a member of the <a href=\"example.html?id=ls-trigonal-g4\">three-parameter family of cyclic trigonal curves</a> (see the relations below), for which criterion (B) applies [LS24, Example 3.5]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "proofs": [
+        {
+          "criterion": "Quotient of the genus 8 curve",
+          "status": "conditional",
+          "conjecture": "Hodge conjecture",
+          "credit": "",
+          "year": "",
+          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
+        }
+      ],
+      "methods": [
+        "Specialisation of a family",
+        "Pushforward along a quotient map"
+      ],
+      "credit": "J. Laga and A. Shnidman",
+      "year": "2024",
+      "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by $h: x \\mapsto -1/x$. The quotient by $C_3 = \\langle y \\mapsto \\zeta_3\\,y\\rangle$ is the line with coordinate $p = (y^3/v)^2/u$ (so $u = p^5$), and $h$ acts on it by $p \\mapsto -1/p$ (checked numerically). On the curve $Y^3 = v$ over the $p$-line, branched at $p^5 = i$ (exponent $1$) and $p^5 = -i$ (exponent $2$), the quotient by $h$ has coordinate $s = (p - 1/p)/i$. The non-fixed branch points give $s = \\varphi^{-1}, -\\varphi$ (exponent $1$) and $s = \\varphi, -\\varphi^{-1}$ (exponent $2$), with $\\varphi = \\frac{1+\\sqrt5}{2}$; the fixed points $p = -i$ and $p = i$ give $s = -2$ (exponent $1$) and $s = 2$ (exponent $2$). With $x = s$ this is the curve above.",
+      "verified": "Computed on this site: genus $4$, the residual action of $S_3$ has signature $(2,2,3,3,3)$ with invariants $A = 4$, $B = 0$, and its subgroup $C_3$ has quotient $\\mathbb{P}^1$ with $6$ branch points, exponents $(1,1,1,2,2,2)$.",
+      "notes": "Its automorphism group contains $S_3$; the full group has not been determined.",
+      "references": [
+        "LS24"
+      ],
+      "relations": [
+        {
+          "id": "ls-trigonal-g4",
+          "relation": "Member of",
+          "how": "Computed on this site: it is cyclic trigonal, $y^3 = f(x)$ with three simple and three double roots, which is the passport of the family (move the three double roots to $0$, $1$ and $\\infty$)."
+        }
+      ]
+    },
+    {
+      "added": "2026-12-07",
+      "type": "curve",
+      "dimension": 0,
+      "genus": 4,
+      "gap": null,
+      "signature": [],
+      "seed": true,
+      "parent": {
+        "id": "ls-d15-60",
+        "relation": "Quotient of"
+      },
+      "id": "ls-d15-60-q-c2",
+      "name": "A genus 4 quotient of the $S_3 \\times D_5$ curve of genus 8, by a reflection of $D_{15}$",
+      "description": "Quotient of the genus 8 curve with group $S_3 \\times D_5$ by the involution $x \\mapsto -x$",
+      "field": "$\\mathbb{Q}(i)$",
+      "status": "conditional",
+      "conjecture": "Hodge conjecture",
+      "criterion": "Quotient of the genus 8 curve",
+      "nonhyp": {
+        "proved": true,
+        "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
+      },
+      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
+      "methods": [
+        "Pushforward along a quotient map"
+      ],
+      "credit": "",
+      "year": "",
+      "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by the reflection $\\tau: (x, y) \\mapsto (-x, 1/y)$ of $D_{15}$. An equation has not been computed.",
+      "verified": "Computed on this site: genus $4$; the residual group is $C_2$, with quotient of genus $2$, and its invariants are $A = 28$, $B = 2$, so criteria (A) and (B) do not apply to it directly.",
+      "notes": "Its automorphism group contains $C_2$; the full group has not been determined.",
+      "references": [
+        "LS24"
       ]
     }
   ],
