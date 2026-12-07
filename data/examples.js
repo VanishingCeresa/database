@@ -1247,8 +1247,9 @@ window.CERESA_EXAMPLES = {
       "dimension": 0,
       "name": "The member of the $D_{15}$ family with automorphism group $[60,8]$",
       "description": "Special member of the one-parameter $D_{15}$ family whose automorphism group has order 60",
+      "equation": "y^{15} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+i}{x-i}\\Bigr)^{5}",
       "genus": 8,
-      "field": "$\\overline{\\mathbb{Q}}$",
+      "field": "$\\mathbb{Q}(i)$",
       "gap": [
         60,
         8
@@ -1275,7 +1276,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
-      "notes": "Listed in the catalogue (version 3) as the point of the $D_{30}$ pencil $y^{15} = R_1^3R_5^t$ with group $\\mathrm{SG}(60,8)$ and signature $(0;2,6,10)$. The parameter value is not recorded here.",
+      "notes": "Listed in the catalogue (version 3) as the point of the $D_{30}$ pencil $y^{15} = R_1^3R_5^t$ with group $\\mathrm{SG}(60,8)$ and signature $(0;2,6,10)$. The parameter is $t = i$ (computed on this site). On the line $z = x^2$ the $D_{15}$-quotient is branched at $z = 0, \\infty$ (order $2$), $z = 1$ (order $5$) and $z = t^2$ (order $3$). An automorphism of order $60$ with signature $(2,6,10)$ needs an involution of this line swapping $0$ and $\\infty$ and fixing $1$ and $t^2$, so it is $z \\mapsto 1/z$ and $t^2 = -1$. For $t = i$ the involution $x \\mapsto 1/x$ lifts: it changes the exponents $(3,5)$ to $(3,-5) \\equiv 11\\cdot(3,5) \\pmod{15}$, which defines the same cover. The quotient by $z \\mapsto 1/z$, with $w = z + 1/z$, is branched at $w = \\infty$ (order $2$), $w = -2$ (order $6$) and $w = 2$ (order $10$).",
       "references": [
         "LS24"
       ],
