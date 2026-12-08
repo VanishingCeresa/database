@@ -2121,7 +2121,8 @@ window.CERESA_EXAMPLES = {
       },
       "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d9-72\">the genus 6 curve with automorphism group $[72,15]$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
-        "Pushforward along a quotient map"
+        "Pushforward along a quotient map",
+        "Specialisation of a family"
       ],
       "credit": "",
       "year": "",
@@ -2131,7 +2132,24 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "relations": [
+        {
+          "id": "ls-trivial-aut",
+          "relation": "Member of",
+          "how": "Laga–Shnidman construct this family as the quotients $C_t/\\tau$ of the <a href=\"example.html?id=ls-d9\">$D_9$ family</a> by the reflection $\\tau: (x,y) \\mapsto (-x, y^{-1})$, with $u = (t-1)/(t+1)$ [LS24, Theorem 3.11]. The genus 6 curve is a member of the $D_9$ family, and in its automorphism group $[72,15]$ the reflection $\\tau$ is conjugate to $\\sigma$ (the other involutions, those of $C_2 \\times C_2$, have quotients of genus $2$), so this curve is a member, with $u = 2\\sqrt{-2}$ (or its conjugate $u = -2\\sqrt{-2}$). Checked numerically on this site: a projective transformation taking the flexes of one quartic to those of the other maps the quartic above onto $X_u$ exactly for $u = \\pm 2\\sqrt{-2}$; this agrees with $t = -\\frac{7 + 4\\sqrt{-2}}{9}$ for the genus 6 curve."
+        }
+      ],
+      "proofs": [
+        {
+          "criterion": "Laga–Shnidman (B)",
+          "status": "conditional",
+          "conjecture": "Hodge conjecture",
+          "credit": "J. Laga and A. Shnidman",
+          "year": "2024",
+          "text": "It is the member $u = 2\\sqrt{-2}$ of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a> (see the relations below), whose Ceresa cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}} [LS24, Theorem 3.11]."
+        }
+      ]
     }
   ],
   "references": {
