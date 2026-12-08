@@ -1206,7 +1206,9 @@ window.CERESA_EXAMPLES = {
       "references": [
         "LS24"
       ],
-      "seed": true
+      "seed": true,
+      "notA": "Here $G = [72,15] = ((C_2 \\times C_2) \\rtimes C_9) \\rtimes C_2$ with signature $(2,4,9)$, and $V = H^0(C,\\Omega^1)$ is irreducible of dimension $6$ (its restriction to the subgroup $D_9$ is $\\rho_1 \\oplus \\rho_2 \\oplus \\rho_4$, as for the $D_9$ family). The $15$-dimensional representation $\\bigwedge^2 V$ contains $V$ exactly once, so $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 1$ and $A = 2$; and $B = 0$. Computed on this site (group from GAP, character table and the action on $V$ by the holomorphic Lefschetz formula), for each of the three refined passports.",
+      "verified": "Computed on this site: with the full automorphism group, $A = 2$ and $B = 0$."
     },
     {
       "id": "ls-d12-48",
@@ -1249,7 +1251,8 @@ window.CERESA_EXAMPLES = {
         "BDDS26"
       ],
       "seed": true,
-      "notA": "The Ceresa cycle of every smooth member of the $D_{12}$ family, so also of this curve, has infinite order in the Chow group [BDDS26, Theorem 3]; so criterion (A), which would make it torsion, cannot apply. The value of $A$ for the group $[48,15]$ has not been computed here."
+      "notA": "Here $G = [48,15] = (C_3 \\times D_4) \\rtimes C_2$ with signature $(2,6,8)$, and $V = H^0(C,\\Omega^1) = W \\oplus U$ with $W$ irreducible of dimension $2$ (with non-real character) and $U$ irreducible of dimension $4$. Then $\\bigwedge^2 V = \\bigwedge^2 W \\oplus \\bigwedge^2 U \\oplus (W \\otimes U)$, and $U$ occurs exactly once, in $W \\otimes U$; so $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 1$ and $A = 2$, while $B = 0$. Computed on this site (group from GAP), for each of the four refined passports. This agrees with [BDDS26, Theorem 3]: the Ceresa cycle of every smooth member of the $D_{12}$ family has infinite order in the Chow group, so criterion (A) could not apply.",
+      "verified": "Computed on this site: with the full automorphism group, $A = 2$ and $B = 0$."
     },
     {
       "id": "ls-d15-60",
