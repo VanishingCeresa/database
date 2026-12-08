@@ -1173,9 +1173,10 @@ window.CERESA_EXAMPLES = {
       "type": "curve",
       "dimension": 0,
       "name": "The member of the $D_9$ family with automorphism group $[72,15]$",
+      "equation": "y^2 = x^6 + x^3 + 1, \\quad z^2 = (x^3 - 1)(2x^3 + 1 + 2y)",
       "description": "Special member of the one-parameter $D_9$ family whose automorphism group has order 72",
       "genus": 6,
-      "field": "$\\overline{\\mathbb{Q}}$",
+      "field": "$\\mathbb{Q}$",
       "gap": [
         72,
         15
@@ -1202,13 +1203,14 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
-      "notes": "Listed in the catalogue (version 3) as the point of the $D_{18}$ pencil $y^9 = R_1R_3^t$ with group $\\mathrm{SG}(72,15)$ and signature $(0;2,4,9)$. The parameter value is not recorded here.",
+      "notes": "Listed in the catalogue (version 3) as the point of the $D_{18}$ pencil $y^9 = R_1R_3^t$ with group $\\mathrm{SG}(72,15)$ and signature $(0;2,4,9)$. In the $D_9$ family $y^{9} = \\frac{x+1}{x-1}\\bigl(\\frac{x+t}{x-t}\\bigr)^{3}$ it is the member $t = -\\frac{7 + 4\\sqrt{-2}}{9}$ (up to $t \\mapsto -t, 1/t, \\bar t$), computed on this site: the quotient by $C_9 = \\langle$a lift of $x \\mapsto \\zeta_9 x\\rangle$ maps to the line $X = x^9$ with degree $4$, as $c\\,w^3 (w-a)/(w-b)$ in a coordinate $w$ with the two points of order $3$ at $0, \\infty$; since it is a square up to a constant over $X = 1$, $b = -a/8$, so the cross-ratio of the points of order $9$ and $3$ is $-8 = \\bigl(\\frac{1-t}{1+t}\\bigr)^2$.",
       "references": [
         "LS24"
       ],
       "seed": true,
       "notA": "Here $G = [72,15] = ((C_2 \\times C_2) \\rtimes C_9) \\rtimes C_2$ with signature $(2,4,9)$, and $V = H^0(C,\\Omega^1)$ is irreducible of dimension $6$ (its restriction to the subgroup $D_9$ is $\\rho_1 \\oplus \\rho_2 \\oplus \\rho_4$, as for the $D_9$ family). The $15$-dimensional representation $\\bigwedge^2 V$ contains $V$ exactly once, so $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 1$ and $A = 2$; and $B = 0$. Computed on this site (group from GAP, character table and the action on $V$ by the holomorphic Lefschetz formula), for each of the three refined passports.",
-      "verified": "Computed on this site: with the full automorphism group, $A = 2$ and $B = 0$."
+      "verified": "Computed on this site: with the full automorphism group, $A = 2$ and $B = 0$.",
+      "model": "Derived on this site from the group $G = ((C_2 \\times C_2) \\rtimes C_9) \\rtimes C_2$ and its signature $(2,4,9)$. The normal subgroup $K = C_2 \\times C_2$ has $C/K = \\mathbb{P}^1$, on which $G/K = D_9$ acts by $x \\mapsto \\zeta_9 x$, $x \\mapsto 1/x$; the cover $C \\to C/K$ is branched only over the $9$ points $x^9 = 1$ (the images of the points with stabiliser $C_4$), and since $C_9$ permutes the three involutions of $K$ cyclically, the involution over $\\zeta_9^k$ depends only on $k \\bmod 3$. With $f_j = x^3 - \\omega^j$ ($\\omega = e^{2\\pi i/3}$) the curve is the $C_2 \\times C_2$-cover $y_1^2 = f_1 f_2$, $y_2^2 = f_0 f_2$ of the $x$-line, a union of three genus $2$ curves in the sense that $g = 2 + 2 + 2 = 6$. Since $f_1 f_2 = x^6 + x^3 + 1$ and $f_1 + f_2 = 2x^3 + 1$, the functions $y = \\sqrt{f_1 f_2}$ and $z = \\sqrt{f_0 f_1} + \\sqrt{f_0 f_2}$ give the model above over $\\mathbb{Q}$. As a check: $2x^3 + 1 + 2y$ has norm $(2x^3+1)^2 - 4(x^6+x^3+1) = -3$, so the double cover $z^2 = (x^3-1)(2x^3+1+2y)$ of the genus $2$ curve is branched exactly at the $6$ zeros of $x^3 - 1$, and has genus $6$."
     },
     {
       "id": "ls-d12-48",
