@@ -16,6 +16,7 @@
 //   gap         GAP id of the automorphism group, as [order, number], e.g. [48, 33]
 //   signature   orders of the branch points of C -> C/Aut(C), e.g. [2, 3, 12]
 //   orbitGenus  genus of C/Aut(C), when it is not 0 (the signature is then [orbitGenus; signature])
+//   notA        when the example satisfies criterion (B) but not (A): why criterion (A) does not apply
 //   group       symbol of the group in TeX, e.g. "C_9" (C_n = cyclic). Leave it out to show the GAP id instead
 //   status      where the Ceresa cycle is torsion: "chow", "griffiths" or "conditional"
 //   conjecture  only for "conditional": the conjecture it depends on
@@ -253,7 +254,8 @@ window.CERESA_EXAMPLES = {
         "a",
         "b",
         "c"
-      ]
+      ],
+      "notA": "The automorphism $\\sigma: y \\mapsto \\zeta_3 y$ acts on the basis $\\frac{dx}{y^2}, \\frac{x\\,dx}{y^2}, \\frac{dx}{y}$ of $H^0(C,\\Omega^1)$ by $\\zeta_3^{-2}, \\zeta_3^{-2}, \\zeta_3^{-1}$. Since $\\zeta_3^{-2}\\cdot\\zeta_3^{-2} = \\zeta_3^{-1}$, the class $\\frac{dx}{y^2} \\wedge \\frac{x\\,dx}{y^2} \\otimes \\overline{\\frac{dx}{y}}$ and its complex conjugate are invariant in $H^3(J)$: they have Hodge types $(2,1)$ and $(1,2)$, so $A = 2$, while there is no invariant of type $(3,0)$, so $B = 0$."
     },
     {
       "id": "bielliptic-picard",
@@ -302,7 +304,8 @@ window.CERESA_EXAMPLES = {
       "verified": "Recomputed on this site with ceresa_check.py: $G=C_6$, signature $(2,3,3,6)$: $A=2$ and $B=0$.",
       "parameters": [
         "t"
-      ]
+      ],
+      "notA": "A generator of $G = C_6$ acts on $H^0(C,\\Omega^1)$ with eigenvalues $\\zeta, \\zeta^4, \\zeta^5$ ($\\zeta = e^{2\\pi i/6}$, up to the choice of generator). Since $\\zeta \\cdot \\zeta^4 = \\zeta^5$, the wedge of the first two forms tensored with the conjugate of the third is an invariant class of type $(2,1)$, and with its conjugate this gives $A = 2$. The product of all three eigenvalues is $\\zeta^{10} \\ne 1$, so $B = 0$."
     },
     {
       "id": "bring",
@@ -836,7 +839,8 @@ window.CERESA_EXAMPLES = {
       "seed": true,
       "parameters": [
         "u"
-      ]
+      ],
+      "notA": "The automorphism group of the general member is trivial, so $H^3(J)^{\\mathrm{Aut}(C)} = H^3(J) = \\bigwedge^3 H^1(C)$, which has dimension $20$."
     },
     {
       "id": "lefschetz-15",
@@ -920,7 +924,8 @@ window.CERESA_EXAMPLES = {
         "a",
         "b",
         "c"
-      ]
+      ],
+      "notA": "The automorphism $y \\mapsto \\zeta_3 y$ acts on $H^0(C,\\Omega^1)$ with eigenvalue $\\zeta_3$ on a plane $V_1$ and $\\zeta_3^2$ on a plane $V_2$. Then $\\bigwedge^2 V_1$ has eigenvalue $\\zeta_3^2$ and $\\bigwedge^2 V_2$ has eigenvalue $\\zeta_3^4 = \\zeta_3$, so $\\bigwedge^2 V \\supset \\bigwedge^2 V_1 \\oplus \\bigwedge^2 V_2$ contains each eigenvalue of $V$ once: $\\dim \\mathrm{Hom}_{C_3}\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2 + 2 = 4$ and $A = 8$."
     },
     {
       "id": "ls-d5",
@@ -961,7 +966,8 @@ window.CERESA_EXAMPLES = {
       "seed": true,
       "parameters": [
         "t"
-      ]
+      ],
+      "notA": "Here $G = D_{5}$ and $V = H^0(C,\\Omega^1) = \\rho_1 \\oplus \\rho_2$. Then $\\rho_1 \\otimes \\rho_2 = \\rho_3 \\oplus \\rho_1 \\cong \\rho_2 \\oplus \\rho_1 = V$ lies in $\\bigwedge^2 V$. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2$ and $A = 4$."
     },
     {
       "id": "humbert",
@@ -1072,7 +1078,8 @@ window.CERESA_EXAMPLES = {
       "seed": true,
       "parameters": [
         "t"
-      ]
+      ],
+      "notA": "Here $G = D_{12}$ and $V = H^0(C,\\Omega^1) = \\rho_1 \\oplus \\rho_2 \\oplus \\rho_5$. Then $\\rho_1 \\otimes \\rho_2 = \\rho_3 \\oplus \\rho_1$ contains $\\rho_1$ and $\\rho_2 \\otimes \\rho_5 = \\rho_7 \\oplus \\rho_3$ contains $\\rho_7 \\cong \\rho_5$; $\\rho_2$ does not recur. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2$ and $A = 4$. In fact criterion (A) could not apply to any member: the Ceresa cycle of every smooth member has infinite order in the Chow group [BDDS26, Theorem 3]."
     },
     {
       "id": "ls-d9",
@@ -1114,7 +1121,8 @@ window.CERESA_EXAMPLES = {
       "seed": true,
       "parameters": [
         "t"
-      ]
+      ],
+      "notA": "Here $G = D_{9}$ and $V = H^0(C,\\Omega^1) = \\rho_1 \\oplus \\rho_2 \\oplus \\rho_4$. The exponents are closed under doubling modulo $9$: $\\rho_1 \\otimes \\rho_2 \\supset \\rho_1$, $\\rho_2 \\otimes \\rho_4 \\supset \\rho_2$, and $\\rho_1 \\otimes \\rho_4 \\supset \\rho_5 \\cong \\rho_4$. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 3$ and $A = 6$."
     },
     {
       "id": "ls-d15",
@@ -1156,7 +1164,8 @@ window.CERESA_EXAMPLES = {
       "seed": true,
       "parameters": [
         "t"
-      ]
+      ],
+      "notA": "Here $G = D_{15}$ and $V = H^0(C,\\Omega^1) = \\rho_1 \\oplus \\rho_2 \\oplus \\rho_4 \\oplus \\rho_7$. The exponents are $1, 2, 4, 8 \\equiv -7$, the powers of $2$ modulo $15$: $\\rho_1 \\otimes \\rho_2 \\supset \\rho_1$, $\\rho_2 \\otimes \\rho_4 \\supset \\rho_2$, $\\rho_4 \\otimes \\rho_7 \\supset \\rho_{11} \\cong \\rho_4$ and $\\rho_1 \\otimes \\rho_7 \\supset \\rho_8 \\cong \\rho_7$. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 4$ and $A = 8$."
     },
     {
       "id": "ls-d9-72",
@@ -1239,7 +1248,8 @@ window.CERESA_EXAMPLES = {
         "LS24",
         "BDDS26"
       ],
-      "seed": true
+      "seed": true,
+      "notA": "The Ceresa cycle of every smooth member of the $D_{12}$ family, so also of this curve, has infinite order in the Chow group [BDDS26, Theorem 3]; so criterion (A), which would make it torsion, cannot apply. The value of $A$ for the group $[48,15]$ has not been computed here."
     },
     {
       "id": "ls-d15-60",
@@ -1282,7 +1292,8 @@ window.CERESA_EXAMPLES = {
         "LS24"
       ],
       "seed": true,
-      "group": "S_3 \\times D_5"
+      "group": "S_3 \\times D_5",
+      "notA": "Here $G = S_3 \\times D_5$. With $\\rho$ the $2$-dimensional representation of $S_3$ and $\\rho_1, \\rho_2$ those of $D_5$, $V = H^0(C,\\Omega^1) = (\\rho \\boxtimes \\rho_1) \\oplus (\\rho \\boxtimes \\rho_2)$ (computed on this site). Their tensor product $(\\rho \\otimes \\rho) \\boxtimes (\\rho_1 \\otimes \\rho_2)$ contains $\\rho \\boxtimes (\\rho_1 \\oplus \\rho_2) = V$, since $\\rho \\otimes \\rho \\supset \\rho$ and $\\rho_1 \\otimes \\rho_2 \\cong \\rho_1 \\oplus \\rho_2$. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2$ and $A = 4$."
     },
     {
       "id": "y83-component",
@@ -1956,7 +1967,8 @@ window.CERESA_EXAMPLES = {
           "how": "Computed on this site: the residual $D_5$-action has the signature $(2,2,5,5)$ and the passport of the family, and the branch points of the quotient by $C_5$ are $\\pm 1$ (exponent $1$) and $\\pm 2$ (exponent $2$), so it is the member $t = 2$ (equivalently $t = \\pm 2, \\pm\\frac12$)."
         }
       ],
-      "group": "D_5"
+      "group": "D_5",
+      "notA": "Here $G = D_{5}$ and $V = H^0(C,\\Omega^1) = \\rho_1 \\oplus \\rho_2$. Then $\\rho_1 \\otimes \\rho_2 = \\rho_3 \\oplus \\rho_1 \\cong \\rho_2 \\oplus \\rho_1 = V$ lies in $\\bigwedge^2 V$. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2$ and $A = 4$. This holds for every member of the $D_5$ family."
     },
     {
       "added": "2026-12-07",
@@ -2021,7 +2033,8 @@ window.CERESA_EXAMPLES = {
           "how": "Computed on this site: it is cyclic trigonal, $y^3 = f(x)$ with three simple and three double roots, which is the passport of the family (move the three double roots to $0$, $1$ and $\\infty$)."
         }
       ],
-      "group": "S_3"
+      "group": "S_3",
+      "notA": "Here $G = S_3$ and $V = H^0(C,\\Omega^1) = \\rho \\oplus \\rho$, with $\\rho$ the $2$-dimensional representation (computed on this site). Then $\\bigwedge^2 V = \\bigwedge^2\\rho \\oplus \\bigwedge^2\\rho \\oplus (\\rho \\otimes \\rho)$ and $\\rho \\otimes \\rho = 1 \\oplus \\varepsilon \\oplus \\rho$, so $\\rho$ occurs once in $\\bigwedge^2 V$: $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2 \\cdot 1 = 2$ and $A = 4$."
     },
     {
       "added": "2026-12-07",

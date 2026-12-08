@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612072351">
-<link rel="stylesheet" href="assets/style.css?v=202612072351">
-<script src="assets/gate.js?v=202612072351"></script>
-<script defer src="assets/katex/katex.min.js?v=202612072351"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612072351"></script>
-<script defer src="data/examples.js?v=202612072351"></script>
-<script defer src="data/knowls.js?v=202612072351"></script>
-<script defer src="assets/site.js?v=202612072351"></script>
-<script defer src="assets/knowls.js?v=202612072351"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612080004">
+<link rel="stylesheet" href="assets/style.css?v=202612080004">
+<script src="assets/gate.js?v=202612080004"></script>
+<script defer src="assets/katex/katex.min.js?v=202612080004"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612080004"></script>
+<script defer src="data/examples.js?v=202612080004"></script>
+<script defer src="data/knowls.js?v=202612080004"></script>
+<script defer src="assets/site.js?v=202612080004"></script>
+<script defer src="assets/knowls.js?v=202612080004"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -39,6 +39,16 @@
   <h2 id="laga-shnidman">Laga–Shnidman</h2>
   <div class="thm"><p><span class="thm-head">Criterion A (Laga–Shnidman).</span> <em>If $H^3(J)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="rational-equivalence">rational equivalence</a>.</em> [LS24, Theorem A]</p></div>
   <div class="thm"><p><span class="thm-head">Criterion B (Laga–Shnidman).</span> <em>Assume the <a class="knowl" data-knowl="hodge-conjecture">Hodge conjecture</a>. If $H^0(J, \Omega^3_J)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="algebraic-equivalence">algebraic equivalence</a>.</em> [LS24, Theorem B]</p></div>
+  <p id="a-versus-b"><b>Criterion B without criterion A.</b> Write $V = H^0(C, \Omega^1)$ and $G = \mathrm{Aut}(C)$. Then $H^1(C) = V \oplus \overline{V}$ with
+    $\overline{V} \cong V^\vee$, and $H^3(J) = \bigwedge^3 H^1(C)$ splits by Hodge type as
+    $\bigwedge^3 V \oplus \bigl(\bigwedge^2 V \otimes \overline{V}\bigr) \oplus \bigl(V \otimes \bigwedge^2 \overline{V}\bigr) \oplus \bigwedge^3 \overline{V}$.
+    Criterion B asks that $B = \dim\bigl(\bigwedge^3 V\bigr)^G$ vanish, which removes the outer terms. What is left is
+    $A = \dim H^3(J)^G = 2 \dim \mathrm{Hom}_G\bigl(V, \bigwedge^2 V\bigr)$. So when criterion B holds, criterion A fails exactly when
+    some irreducible constituent of $V$ also occurs in $\bigwedge^2 V$: these give $G$-invariant classes of Hodge type $(2,1)$ and $(1,2)$ in $H^3(J)$.
+    For a cyclic group this means three eigenvalues $\lambda, \mu, \nu$ of a generator on $V$ (the first two on independent forms) with $\lambda\mu = \nu$.
+    For the dihedral group $D_n$, with $\rho_k$ the $2$-dimensional representation in which a rotation acts by $\zeta_n^{\pm k}$, it comes from
+    $\rho_a \otimes \rho_b = \rho_{a+b} \oplus \rho_{a-b}$ (and $\rho_k \cong \rho_{-k} \cong \rho_{n-k}$). Each example decided by criterion B
+    explains, where known, which constituents these are.</p>
   <p class="todo">Add details here.</p>
 
   <h2 id="qiu-zhang">Qiu–Zhang</h2>

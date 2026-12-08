@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612072351">
-<link rel="stylesheet" href="assets/style.css?v=202612072351">
-<script src="assets/gate.js?v=202612072351"></script>
-<script defer src="assets/katex/katex.min.js?v=202612072351"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612072351"></script>
-<script defer src="data/examples.js?v=202612072351"></script>
-<script defer src="data/knowls.js?v=202612072351"></script>
-<script defer src="assets/site.js?v=202612072351"></script>
-<script defer src="assets/knowls.js?v=202612072351"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612080004">
+<link rel="stylesheet" href="assets/style.css?v=202612080004">
+<script src="assets/gate.js?v=202612080004"></script>
+<script defer src="assets/katex/katex.min.js?v=202612080004"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612080004"></script>
+<script defer src="data/examples.js?v=202612080004"></script>
+<script defer src="data/knowls.js?v=202612080004"></script>
+<script defer src="assets/site.js?v=202612080004"></script>
+<script defer src="assets/knowls.js?v=202612080004"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -137,6 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           + `<p>${head(1, r)} ${linkKnowls(r.proof || "")}</p>`
           + extra.map((p, i) => `<p>${head(i + 2, p)}${p.status && p.status !== r.status ? ` Torsion in the ${statusHTML(p.status)}${p.conjecture ? ` assuming the ${escapeHTML(p.conjecture)}` : ""}.` : ""} ${linkKnowls(p.text)}</p>`).join("");
       })()}
+      ${r.notA ? `<p id="not-a"><b>Why criterion (A) does not apply.</b> ${linkKnowls(r.notA)} <a href="criteria.html#a-versus-b">(Explanation.)</a></p>` : ""}
       ${r.locus ? `<p id="locus"><b>Criterion in the ${escapeHTML(r.locus.group)}.</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
       ${r.computation ? `<p><b>Computation.</b> ${linkKnowls(r.computation)}</p>` : ""}
 
