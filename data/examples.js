@@ -346,6 +346,13 @@ window.CERESA_EXAMPLES = {
         "Q"
       ],
       "seed": true,
+      "relations": [
+        {
+          "id": "ls-d5",
+          "relation": "Member of",
+          "how": "It is the member $t = \\pm i$ (the values $t$ and $-t$ give isomorphic curves): $D_5 \\subset S_5$, and the quotient of Bring's curve by $C_5$ is branched over four points, as for the family. Checked on this site by counting points: over $\\mathbb{F}_p$ for $p = 41, 61, 101, 181, 241$ (the primes $p \\equiv 1 \\pmod{20}$ up to $241$, so that $i$ and $\\zeta_5$ lie in $\\mathbb{F}_p$), the model $y^5 = \\frac{x+1}{x-1}\\bigl(\\frac{x+i}{x-i}\\bigr)^2$ and the equations above have the same number of points ($54, 54, 174, 174, 174$), while most other values of $t$ give a different number. This is numerical evidence, not a proof of the isomorphism."
+        }
+      ],
       "verified": "Recomputed on this site with ceresa_check.py: $G=S_5$, signature $(2,4,5)$: $A=0$, and non-hyperelliptic.",
       "proofs": [
         {
