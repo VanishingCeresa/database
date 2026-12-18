@@ -443,20 +443,38 @@ window.CERESA_EXAMPLES = {
       "proof": "$H^1(C)$ decomposes explicitly under $S_3 \\times S_3$, and its triple tensor power has no invariants, with no computer calculation needed. The Qiu–Zhang criterion applies to every member.",
       "methods": [
         "Invariant trilinear forms on $H^1(C)$",
-        "Hurwitz spaces"
+        "Hurwitz spaces",
+        "Hypergeometric curves"
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "The equation is the model given in [Shn]. Equations are not computed in [QZ24, §4.2.1].",
+      "notes": "The equation is the model given in [Shn]. Equations are not computed in [QZ24, §4.2.1]. <b>Other models</b> (computed on this site). (1) The family is the subfamily $C_\\lambda : y^3 = x^2(x-1)^2\\bigl(x^3 - \\lambda x^2 + (\\lambda-3)x + 1\\bigr)$ of the <a href=\"example.html?id=ls-trigonal-g4\">three-parameter family</a>; see Quotients and families. (2) It is the family of hypergeometric curves $X_{3,\\mu} : (x^3-1)(y^3-1) = \\mu$ of Asakura–Otsubo, $\\mu \\ne 0, 1, \\infty$ [EN25]: with $Y = y(x^3-1)$ this is $Y^3 = (x^3-1)^2\\bigl(x^3-(1-\\mu)\\bigr)$. Rescaling $x$ by a cube root of $-t$ turns the equation above into $X_{3,\\mu}$ with $\\mu = 1 + 1/t^2$. The Möbius map $m(x) = \\frac{\\zeta^2 x + \\zeta}{x + \\zeta}$, $\\zeta = e^{2\\pi i/3}$, sends $0, 1, \\infty$ to $1, \\zeta, \\zeta^2$, conjugates $\\bar\\sigma(x) = \\frac{1}{1-x}$ to $x \\mapsto \\zeta x$, and sends the roots of $f$ to the cube roots of $\\frac{\\lambda - 3\\zeta - 3}{\\lambda + 3\\zeta}$; since a cyclic triple cover of $\\mathbb{P}^1$ is determined by its branch points and exponents, $C_\\lambda \\simeq X_{3,\\mu}$ with $\\mu = \\frac{3\\sqrt{-3}}{\\lambda + 3\\zeta}$. The discriminant of $f$ is $(\\lambda^2 - 3\\lambda + 9)^2$, and its zeros $\\lambda = -3\\zeta, -3\\zeta^2$ correspond to $\\mu = \\infty, 1$, so the smooth members match exactly. Point counts over $\\mathbb{F}_p$ for the primes $p \\equiv 1 \\pmod 3$ below $75$ agree with these isomorphisms up to cubic twists.",
       "references": [
         "QZ24",
-        "Shn"
+        "Shn",
+        "EN25"
       ],
       "seed": true,
       "equation": "y^3 = (x^3+t)^2\\,(t x^3 - 1)",
       "verified": "Recomputed on this site with ceresa_check.py: $G=S_3\\times S_3$, signature $(2,2,2,3)$: $A=0$, and non-hyperelliptic.",
       "parameters": [
         "t"
+      ],
+      "relations": [
+        {
+          "id": "ls-trigonal-g4",
+          "relation": "Member of",
+          "how": "It is the subfamily $C_\\lambda : y^3 = x^2(x-1)^2\\bigl(x^3 - \\lambda x^2 + (\\lambda-3)x + 1\\bigr)$, cut out by asking that the order-$3$ Möbius map $\\bar\\sigma(x) = \\frac{1}{1-x}$, which cycles the branch points $0 \\to 1 \\to \\infty \\to 0$ of exponent $2$, permute the three roots of $f$. If $r$ is a root, the roots are $r, \\frac{1}{1-r}, \\frac{r-1}{r}$, with product $-1$ and second symmetric function equal to their sum minus $3$; this gives $f$ above with $\\lambda$ the sum of the roots. Then $f\\bigl(\\frac{1}{1-x}\\bigr) = -f(x)/(1-x)^3$, and $\\bar\\sigma$ lifts to the automorphism $(x,y) \\mapsto \\bigl(\\frac{1}{1-x}, \\frac{-y}{(1-x)^3}\\bigr)$. The isomorphism with the equation above is in the notes (computed on this site)."
+        }
+      ],
+      "proofs": [
+        {
+          "criterion": "Eskandari–Nemoto",
+          "status": "chow",
+          "credit": "P. Eskandari and Y. Nemoto",
+          "year": "2025",
+          "text": "Every member is a hypergeometric curve $X_{3,\\mu} : (x^3-1)(y^3-1) = \\mu$ (see the notes). Eskandari and Nemoto prove that for every $\\mu \\ne 0, 1, \\infty$ and every base divisor supported on the cusps, the modified diagonal cycle of $X_{3,\\mu}$, hence its Ceresa cycle, is torsion in the Chow group [EN25, Theorem 1.2], using the criteria of Qiu–Zhang and of Laga–Shnidman. They present it as a family other than that of Qiu–Zhang; the isomorphism in the notes shows that the two families coincide."
+        }
       ]
     },
     {
@@ -2210,6 +2228,10 @@ window.CERESA_EXAMPLES = {
     "QZ24": {
       "text": "C. Qiu and W. Zhang, Vanishing results in Chow groups for the modified diagonal cycles, Tunisian J. Math. 6 (2024).",
       "url": "https://arxiv.org/abs/2209.09736"
+    },
+    "EN25": {
+      "text": "P. Eskandari and Y. Nemoto, The modified diagonal cycles of hypergeometric curves.",
+      "url": "https://arxiv.org/abs/2508.06008"
     },
     "Shn": {
       "text": "A. Shnidman, VaNTAGe seminar slides.",
