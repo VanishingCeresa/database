@@ -48,7 +48,7 @@
 // {{id|text}} makes "text" open the definition "id" from data/knowls.js.
 
 window.CERESA_EXAMPLES = {
-  "updated": "2026-11-13",
+  "updated": "2026-12-18",
   "examples": [
     {
       "id": "beauville-picard",
@@ -340,7 +340,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "This is the largest automorphism group in genus 4. It is also a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.5].",
+      "notes": "This is the largest automorphism group in genus 4. It is also a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.4].",
       "references": [
         "QZ24",
         "Q"
@@ -360,7 +360,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu",
           "year": "2023–2025",
-          "text": "Bring's curve is a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.5], and Qiu shows by the vanishing of local trilinear forms that the Ceresa cycle of $Y(2,5)$ vanishes [Q, Theorem 4.5.3]."
+          "text": "Bring's curve is a geometric component of the modular curve $Y(2,5)$ [Q, Ex. 4.5.4], and Qiu shows by the vanishing of local trilinear forms that the Ceresa cycle of $Y(2,5)$ vanishes [Q, Theorem 4.5.2]."
         }
       ]
     },
@@ -542,7 +542,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing Ceresa cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1].",
+      "notes": "Qiu shows that among the curves $X_0(N)$ the only non-hyperelliptic ones with vanishing Ceresa cycle are $X_0(54)$ and $X_0(72)$ [Q, Theorem 4.2.1]. A geometric component $X$ of the modular curve $Y(8,3) = Y(\\Gamma_0(8) \\cap \\Gamma(3))$ has genus $5$ and $\\mathrm{Aut}(X) \\cong \\mathrm{GL}_2(\\mathbb{Z}/4)$, acting with signature $(0;2,4,6)$ [Q, Ex. 4.5.5]. This curve is $X_0(72)$ over $\\mathbb{C}$: a curve with an action of this group with this signature is unique, since the $96$ generating vectors of type $(2,4,6)$ in $\\mathrm{GL}_2(\\mathbb{Z}/4)$ form a single orbit under $\\mathrm{Aut}(\\mathrm{GL}_2(\\mathbb{Z}/4))$, which has order $96$ (checked on this site). Earlier versions of [Q] gave genus $4$ and automorphism group $S_4$ for this component; version 3 corrects this.",
       "references": [
         "QZ24",
         "Q",
@@ -556,7 +556,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu",
           "year": "2023–2025",
-          "text": "The curve is $X_0(72)$ [Q, Ex. 4.2.4], and Qiu shows by the vanishing of local trilinear forms that the Ceresa cycle of $X_0(72)$ vanishes [Q, Theorem 4.2.1, Ex. 4.1.9]."
+          "text": "The curve is $X_0(72)$ [Q, Ex. 4.2.4], and Qiu shows by the vanishing of local trilinear forms that the Ceresa cycle of $X_0(72)$ vanishes [Q, Theorem 4.2.1, Ex. 4.1.9 (5)]. Qiu also shows that $Y(8,3)$, whose geometric components are isomorphic to this curve (see the notes), is auto-critical [Q, Theorem 4.5.2]."
         },
         {
           "criterion": "Laterveer",
@@ -566,7 +566,7 @@ window.CERESA_EXAMPLES = {
           "text": "$\\mathrm{Aut}(C) \\simeq \\mathrm{GL}_2(\\mathbb{Z}/4)$ contains $C_2^4$, the kernel of reduction modulo $2$. A curve of genus $5$ with an action of $C_2^4$ has signature $(0;2,2,2,2,2)$ for it, by Riemann–Hurwitz, so it is a <a href=\"example.html?id=humbert\">Humbert curve</a>, and Humbert curves have torsion Ceresa cycle [Lat23]."
         }
       ],
-      "intro": "The classical modular curve $X_0(72)$, of genus $5$ [Q, Ex. 4.2.4]. It is also one of Wiman's two curves of genus $5$ with a large automorphism group, here $\\mathrm{GL}_2(\\mathbb{Z}/4)$ of order $96$, studied in [QZ24, §4.1.5]. Over $\\mathbb{C}$ it is also the modular curve $X_H(48) = X(\\Gamma_H)$, with $\\Gamma_H = \\{\\gamma \\in \\Gamma_0(48) : d \\equiv \\pm 1 \\bmod 12\\}$ and $H = \\{1, 11, 13, 23, 25, 35, 37, 47\\} \\subset (\\mathbb{Z}/48)^\\times$, the kernel of the quadratic character $(\\frac{12}{\\cdot})$; see the equation section.",
+      "intro": "The classical modular curve $X_0(72)$, of genus $5$ [Q, Ex. 4.2.4]. It is also one of Wiman's two curves of genus $5$ with a large automorphism group, here $\\mathrm{GL}_2(\\mathbb{Z}/4)$ of order $96$, studied in [QZ24, §4.1.5]. Over $\\mathbb{C}$ it is also a geometric component of the modular curve $Y(8,3)$ [Q, Ex. 4.5.5] (see the notes), and the modular curve $X_H(48) = X(\\Gamma_H)$, with $\\Gamma_H = \\{\\gamma \\in \\Gamma_0(48) : d \\equiv \\pm 1 \\bmod 12\\}$ and $H = \\{1, 11, 13, 23, 25, 35, 37, 47\\} \\subset (\\mathbb{Z}/48)^\\times$, the kernel of the quadratic character $(\\frac{12}{\\cdot})$; see the equation section.",
       "equation": "x_0x_3 = x_1^2 - x_2^2, \\quad x_1^2 + x_2^2 = x_4^2, \\quad x_3^2 + 2x_4^2 = 3x_0^2 \\quad \\subset \\mathbb{P}^4",
       "model": "Canonical model computed on this site with PARI/GP. With the newforms $f_{72}$, $f_{36}$, $f_{24}$ of levels $72$, $36$, $24$ (LMFDB 72.2.a.a, 36.2.a.a, 24.2.a.a), the coordinates are the basis $x_0 = f_{72}(q)$, $x_1 = f_{36}(q)$, $x_2 = 2f_{36}(q^2)$, $x_3 = f_{24}(q) - 3f_{24}(q^3)$, $x_4 = f_{24}(q) + 3f_{24}(q^3)$ of $S_2(\\Gamma_0(72))$, and the three quadrics are the relations among them, checked to precision $q^{400}$, beyond the Sturm bound. A complete intersection of three quadrics in $\\mathbb{P}^4$ has degree $8 = 2g-2$, so this is the whole canonical curve. Over $\\mathbb{Q}(\\sqrt{-3})$, with $u, v = x_3 \\pm \\sqrt{-3}\\,x_0$, the equations become diagonal: $u^2 - v^2 = 4\\sqrt{-3}\\,(x_1^2 - x_2^2)$, $x_1^2 + x_2^2 = x_4^2$, $u^2 + v^2 + 4x_4^2 = 0$, so $X_0(72)$ is a Humbert curve. The modular curve $X_H(48)$: computed on this site in the same way from the basis of $S_2(\\Gamma_H)$ with integer $q$-expansions $x_0 = q - q^3 - 2q^5 + q^9 + 4q^{11} + \\cdots$, $x_1 = x_0(q^2)$, $x_2 = q + q^3 - 2q^5 + q^9 - 4q^{11} + \\cdots$, $x_3 = 2q - 6q^9 - 4q^{13} + \\cdots$, $x_4 = -6q^3 + 12q^7 + \\cdots$ (precision $q^{900}$), its canonical model is $x_2^2 = x_0^2 + 4x_1^2$, $x_3x_4 = -12x_1^2$, $x_4^2 - 3x_3^2 = -12x_0^2 - 24x_1^2$. It is also a Humbert curve, and its five branch points are Möbius-equivalent to those of $X_0(72)$ (the $j$-invariants of the five elliptic quotients are $0, 0, 2048/3, 2048/3, 2048/3$ for both), so the two curves are isomorphic over $\\mathbb{C}$. Whether they are isomorphic over $\\mathbb{Q}$ is not checked here.",
       "relations": [
@@ -1310,47 +1310,6 @@ window.CERESA_EXAMPLES = {
       "notA": "Here $G = S_3 \\times D_5$. With $\\rho$ the $2$-dimensional representation of $S_3$ and $\\rho_1, \\rho_2$ those of $D_5$, $V = H^0(C,\\Omega^1) = (\\rho \\boxtimes \\rho_1) \\oplus (\\rho \\boxtimes \\rho_2)$ (computed on this site). Their tensor product $(\\rho \\otimes \\rho) \\boxtimes (\\rho_1 \\otimes \\rho_2)$ contains $\\rho \\boxtimes (\\rho_1 \\oplus \\rho_2) = V$, since $\\rho \\otimes \\rho \\supset \\rho$ and $\\rho_1 \\otimes \\rho_2 \\cong \\rho_1 \\oplus \\rho_2$. So $\\dim \\mathrm{Hom}_G\\bigl(V, \\textstyle\\bigwedge^2 V\\bigr) = 2$ and $A = 4$."
     },
     {
-      "id": "y83-component",
-      "added": "2026-12-06",
-      "type": "curve",
-      "dimension": 0,
-      "name": "A component of the {{shimura-curve|Shimura curve}} $Y(8,3)$",
-      "description": "A geometric component of the Shimura curve $Y(8,3)$, isomorphic to $Y(8,3)/\\langle w_2\\rangle$",
-      "genus": 4,
-      "field": "$\\overline{\\mathbb{Q}}$",
-      "gap": [
-        24,
-        12
-      ],
-      "signature": [
-        2,
-        2,
-        2,
-        4
-      ],
-      "group": "S_4",
-      "status": "chow",
-      "criterion": "Qiu (Shimura curves)",
-      "nonhyp": {
-        "proved": true,
-        "how": "Shown in [Q, Ex. 4.5.6]: no curve of genus 4 whose automorphism group contains $S_4$ is hyperelliptic."
-      },
-      "proof": "Qiu proves that the Ceresa cycle vanishes in the Chow group, by showing that the relevant invariant trilinear forms on automorphic representations vanish [Q, Ex. 4.5.6].",
-      "methods": [
-        "Shimura curves",
-        "Automorphic representations"
-      ],
-      "credit": "C. Qiu",
-      "year": "2023–2025",
-      "verified": "Signature computed on this site: by Riemann–Hurwitz, $(0;2,2,2,4)$ is the only signature for an action of $S_4$ in genus 4 with one-dimensional moduli, which is the family of [Q, Ex. 4.5.6].",
-      "notes": "$\\mathrm{Aut}(C) \\cong S_4$ and $J(C)$ is isogenous to $E_1^3 \\times E_2$, with $E_1$ without CM and $E_2$ with CM by $\\mathbb{Q}(\\sqrt{-3})$ [Q, Ex. 4.5.6]. It is not one of the curves of [QZ24, §4].",
-      "references": [
-        "Q",
-        "QZ24"
-      ],
-      "seed": true
-    },
-    {
       "id": "shimura-210",
       "added": "2026-12-06",
       "type": "curve",
@@ -1383,9 +1342,9 @@ window.CERESA_EXAMPLES = {
       },
       "nonhyp": {
         "proved": true,
-        "how": "Following [Q, Ex. 4.3.3]. Let $W \\simeq C_2^4$ be the group of Atkin–Lehner involutions, one for each divisor of $210 = 2\\cdot3\\cdot5\\cdot7$, so $W \\subseteq \\mathrm{Aut}(C)$. By [Rot02, Prop. 1], $\\mathrm{Aut}(C) \\simeq C_2^s$ is an elementary abelian $2$-group, so $s \\ge 4$. If $s > 4$, then $|\\mathrm{Aut}(C)| \\ge 32 > 16 = 4(g-1)$, so $C$ has a large automorphism group; but none of the genus $5$ curves with a large automorphism group has $\\mathrm{Aut} \\simeq C_2^s$ with $s > 4$ (see the classification cited in [Q]). Hence $\\mathrm{Aut}(C) = W \\simeq C_2^4$. By the LMFDB, the only curves of genus $5$ with this automorphism group are the Humbert curves, so $C$ is a Humbert curve. Its canonical model is then a smooth complete intersection of three diagonal quadrics in $\\mathbb{P}^4$, so $C$ is canonically embedded and therefore non-hyperelliptic.<br><br>A direct argument: if $C$ were hyperelliptic, with hyperelliptic involution $\\iota$, then $W/(W \\cap \\langle\\iota\\rangle)$, an elementary abelian group of order at least $8$, would embed in $\\mathrm{Aut}(C)/\\langle\\iota\\rangle \\subset \\mathrm{PGL}_2(\\mathbb{C})$. But the finite subgroups of $\\mathrm{PGL}_2(\\mathbb{C})$ (cyclic, dihedral, $A_4$, $S_4$, $A_5$) contain no $C_2^3$."
+        "how": "Following [Q, Ex. 4.3.2]. Let $W \\simeq C_2^4$ be the group of Atkin–Lehner involutions, one for each divisor of $210 = 2\\cdot3\\cdot5\\cdot7$, so $W \\subseteq \\mathrm{Aut}(C)$. By [Rot02, Prop. 1], $\\mathrm{Aut}(C) \\simeq C_2^s$ is an elementary abelian $2$-group, so $s \\ge 4$. If $s > 4$, then $|\\mathrm{Aut}(C)| \\ge 32 > 16 = 4(g-1)$, so $C$ has a large automorphism group; but none of the genus $5$ curves with a large automorphism group has $\\mathrm{Aut} \\simeq C_2^s$ with $s > 4$ (see the classification cited in [Q]). Hence $\\mathrm{Aut}(C) = W \\simeq C_2^4$. By the LMFDB, the only curves of genus $5$ with this automorphism group are the Humbert curves, so $C$ is a Humbert curve. Its canonical model is then a smooth complete intersection of three diagonal quadrics in $\\mathbb{P}^4$, so $C$ is canonically embedded and therefore non-hyperelliptic.<br><br>A direct argument: if $C$ were hyperelliptic, with hyperelliptic involution $\\iota$, then $W/(W \\cap \\langle\\iota\\rangle)$, an elementary abelian group of order at least $8$, would embed in $\\mathrm{Aut}(C)/\\langle\\iota\\rangle \\subset \\mathrm{PGL}_2(\\mathbb{C})$. But the finite subgroups of $\\mathrm{PGL}_2(\\mathbb{C})$ (cyclic, dihedral, $A_4$, $S_4$, $A_5$) contain no $C_2^3$."
       },
-      "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.3].",
+      "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.2].",
       "methods": [
         "Automorphism groups",
         "Tautological ring"
@@ -1437,9 +1396,9 @@ window.CERESA_EXAMPLES = {
       },
       "nonhyp": {
         "proved": true,
-        "how": "Following [Q, Ex. 4.3.3]. Let $W \\simeq C_2^4$ be the group of Atkin–Lehner involutions, one for each divisor of $330 = 2\\cdot3\\cdot5\\cdot11$, so $W \\subseteq \\mathrm{Aut}(C)$. By [Rot02, Prop. 1], $\\mathrm{Aut}(C) \\simeq C_2^s$ is an elementary abelian $2$-group, so $s \\ge 4$. If $s > 4$, then $|\\mathrm{Aut}(C)| \\ge 32 > 16 = 4(g-1)$, so $C$ has a large automorphism group; but none of the genus $5$ curves with a large automorphism group has $\\mathrm{Aut} \\simeq C_2^s$ with $s > 4$ (see the classification cited in [Q]). Hence $\\mathrm{Aut}(C) = W \\simeq C_2^4$. By the LMFDB, the only curves of genus $5$ with this automorphism group are the Humbert curves, so $C$ is a Humbert curve. Its canonical model is then a smooth complete intersection of three diagonal quadrics in $\\mathbb{P}^4$, so $C$ is canonically embedded and therefore non-hyperelliptic.<br><br>A direct argument: if $C$ were hyperelliptic, with hyperelliptic involution $\\iota$, then $W/(W \\cap \\langle\\iota\\rangle)$, an elementary abelian group of order at least $8$, would embed in $\\mathrm{Aut}(C)/\\langle\\iota\\rangle \\subset \\mathrm{PGL}_2(\\mathbb{C})$. But the finite subgroups of $\\mathrm{PGL}_2(\\mathbb{C})$ (cyclic, dihedral, $A_4$, $S_4$, $A_5$) contain no $C_2^3$."
+        "how": "Following [Q, Ex. 4.3.2]. Let $W \\simeq C_2^4$ be the group of Atkin–Lehner involutions, one for each divisor of $330 = 2\\cdot3\\cdot5\\cdot11$, so $W \\subseteq \\mathrm{Aut}(C)$. By [Rot02, Prop. 1], $\\mathrm{Aut}(C) \\simeq C_2^s$ is an elementary abelian $2$-group, so $s \\ge 4$. If $s > 4$, then $|\\mathrm{Aut}(C)| \\ge 32 > 16 = 4(g-1)$, so $C$ has a large automorphism group; but none of the genus $5$ curves with a large automorphism group has $\\mathrm{Aut} \\simeq C_2^s$ with $s > 4$ (see the classification cited in [Q]). Hence $\\mathrm{Aut}(C) = W \\simeq C_2^4$. By the LMFDB, the only curves of genus $5$ with this automorphism group are the Humbert curves, so $C$ is a Humbert curve. Its canonical model is then a smooth complete intersection of three diagonal quadrics in $\\mathbb{P}^4$, so $C$ is canonically embedded and therefore non-hyperelliptic.<br><br>A direct argument: if $C$ were hyperelliptic, with hyperelliptic involution $\\iota$, then $W/(W \\cap \\langle\\iota\\rangle)$, an elementary abelian group of order at least $8$, would embed in $\\mathrm{Aut}(C)/\\langle\\iota\\rangle \\subset \\mathrm{PGL}_2(\\mathbb{C})$. But the finite subgroups of $\\mathrm{PGL}_2(\\mathbb{C})$ (cyclic, dihedral, $A_4$, $S_4$, $A_5$) contain no $C_2^3$."
       },
-      "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.3].",
+      "proof": "Qiu shows $\\mathrm{Aut}(C) = C_2^4$, so $C$ is a Humbert curve; Humbert curves have torsion Ceresa cycle by [Lat23] [Q, Ex. 4.3.2].",
       "methods": [
         "Automorphism groups",
         "Tautological ring"
@@ -1481,7 +1440,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "$X_0(54)$ is not in <a href=\"non-hyperelliptic.html#ogg\">Ogg's list</a> of hyperelliptic curves $X_0(N)$ [Ogg74, Theorem 2]."
       },
-      "proof": "Qiu shows that the Ceresa cycle vanishes in the Chow group by checking that no triple of automorphic representations occurring in $H^1$ admits an invariant trilinear form; for $N=54$ this is [Q, Example 4.1.9]. By [Q, Theorem 4.2.1], $X_0(54)$ and $X_0(72)$ are the only non-hyperelliptic curves $X_0(N)$ with this property.",
+      "proof": "Qiu shows that the Ceresa cycle vanishes in the Chow group by checking that no triple of automorphic representations occurring in $H^1$ admits an invariant trilinear form; for $N=54$ this is [Q, Example 4.1.9 (4)]. By [Q, Theorem 4.2.1], $X_0(54)$ and $X_0(72)$ are the only non-hyperelliptic curves $X_0(N)$ with this property.",
       "methods": [
         "Modular curves",
         "Trilinear forms on automorphic representations"
@@ -1528,7 +1487,7 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu and W. Zhang",
       "year": "2023",
       "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, the newform orbit <a href=\"https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/217/2/a/b/\">217.2.a.b</a> (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_7 = w_{31} = +1$.",
-      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 3.1.4 (1) and Lemma 3.1.6 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
       "references": [
         "QZ23",
         "GJO",
@@ -1568,7 +1527,7 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu and W. Zhang",
       "year": "2023",
       "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, the newform orbit <a href=\"https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/295/2/a/b/\">295.2.a.b</a> (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_5 = w_{59} = +1$.",
-      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 3.1.4 (1) and Lemma 3.1.6 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
       "references": [
         "QZ23",
         "GJO",
@@ -1608,7 +1567,7 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu and W. Zhang",
       "year": "2023",
       "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, with $\\mathrm{tr}\\,a_2 = -1$, $\\mathrm{tr}\\,a_3 = -2$, $\\mathrm{tr}\\,a_5 = -2$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_7 = w_{47} = +1$.",
-      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 3.1.4 (1) and Lemma 3.1.6 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at every prime dividing $N$. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
       "references": [
         "QZ23",
         "GJO",
@@ -1648,7 +1607,7 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu and W. Zhang",
       "year": "2023",
       "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, with $\\mathrm{tr}\\,a_2 = -4$, $\\mathrm{tr}\\,a_3 = -2$, $\\mathrm{tr}\\,a_7 = 0$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_{25} = w_{19} = +1$.",
-      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at the prime exactly dividing $N$, which is the only prime [QZ23] checks for this curve. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 3.1.4 (1) and Lemma 3.1.6 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at the prime exactly dividing $N$, which is the only prime [QZ23] checks for this curve. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
       "references": [
         "QZ23",
         "GJO",
@@ -1688,7 +1647,7 @@ window.CERESA_EXAMPLES = {
       "credit": "C. Qiu and W. Zhang",
       "year": "2023",
       "computation": "$\\mathrm{Jac}(C)$ is isogenous over $\\mathbb{Q}$ to the abelian variety attached to one Galois orbit of dimension 3, with $\\mathrm{tr}\\,a_{11} = -3$, $\\mathrm{tr}\\,a_{17} = -3$, $\\mathrm{tr}\\,a_{19} = -6$ (identified by counting points). Atkin–Lehner eigenvalues, computed with PARI/GP: $w_{25} = w_{47} = +1$.",
-      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 4.2.5 and Prop. A.2.3 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at the prime exactly dividing $N$, which is the only prime [QZ23] checks for this curve. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
+      "notes": "The automorphism group is trivial by [QZ23, Theorem 4.3.1 (2)], since $\\mathrm{End}(\\mathrm{Jac}(C))_{\\mathbb{Q}}$ is a totally real cubic field [QZ23, Lemma 4.3.2]. <b>Warning: the published argument does not apply as stated.</b> The proof of [QZ23, Theorem 4.3.1] needs, for every triple of newforms $f_1, f_2, f_3$ occurring in $\\mathrm{Jac}(C)$, a prime $p \\mid N$ where the product of their Atkin–Lehner signs is $-1$. Here every newform has Atkin–Lehner sign $+1$ at every prime $p \\,\\|\\, N$, so its local component there is $\\mathrm{St} \\otimes (-1)$, and by [Q, Lemma 3.1.4 (1) and Lemma 3.1.6 (2)] the triple $f \\otimes f \\otimes f$ has a non-zero $\\mathrm{GL}_2$-invariant trilinear form at each of these primes. So the sign test fails at the prime exactly dividing $N$, which is the only prime [QZ23] checks for this curve. This is an issue with the proof, not a proof that the cycle has infinite order. The same problem for $C^A_{217}$ was reported in the catalogue (version 3).",
       "references": [
         "QZ23",
         "GJO",
@@ -2227,7 +2186,7 @@ window.CERESA_EXAMPLES = {
       "url": "https://arxiv.org/abs/2406.03891"
     },
     "Q": {
-      "text": "C. Qiu, Finiteness properties for Shimura curves and modified diagonal cycles.",
+      "text": "C. Qiu, Finiteness properties for Shimura curves and modified diagonal cycles. arXiv:2310.20600, version 3 (December 2026); numbering as in this version.",
       "url": "https://arxiv.org/abs/2310.20600"
     },
     "Ogg74": {
