@@ -395,9 +395,19 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "[QZ24, §4.1.3]",
+      "notes": "[QZ24, §4.1.3]. It is also a geometric component of the {{shimura-curve|Shimura curve}} $Y_0^{54}(1)$ of [Q, §3.1], for the quaternion algebra over $\\mathbb{Q}$ ramified at $2$ and $3$ (see the second proof). Its Jacobian is isogenous over $\\overline{\\mathbb{Q}}$ to $E^4$, with $E$ the elliptic curve 54.a (without CM): for the model above, $\\#C(\\mathbb{F}_p) = p + 1 - 4a_p(54.2.\\mathrm{a.a})$ for all $21$ primes $p \\equiv 1 \\pmod 3$ below $200$ (checked on this site).",
       "references": [
-        "QZ24"
+        "QZ24",
+        "Q"
+      ],
+      "proofs": [
+        {
+          "criterion": "Qiu (Shimura curves)",
+          "status": "chow",
+          "credit": "C. Qiu",
+          "year": "2023–2026",
+          "text": "Let $B$ be the quaternion algebra over $\\mathbb{Q}$ ramified at $2$ and $3$, and $Y_0^{54}(1)$ the Shimura curve with level $\\mathcal{O}_{B_2}^\\times$ at $2$ and $1 + \\mathfrak{m}_{B_3}^2$ at $3$. Qiu shows that $Y_0^{54}(1)$ is auto-critical [Q, Theorem 4.4.1 (1.a), $A = 3^3 \\cdot 2$, $N = 1$], so the Ceresa cycle of each of its geometric components vanishes [Q, Lemma 3.3.1]. Each component is isomorphic to this curve (computed on this site). By [Q, (3.3)], $Y_0^{54}(1)_{\\mathbb{C}}$ has two components. The representations occurring are the transfers of the newforms 54.2.a.a and 54.2.a.b, each supercuspidal of conductor $3$ at $3$ with a $4$-dimensional transfer to $B_3^\\times$, so by [Q, (3.7)] the genus is $2 \\cdot 4 = 8$ and each component has genus $4$. This agrees with Riemann–Hurwitz for the cover of $Y_0^{6}(1) \\simeq \\mathbb{P}^1$, which has group of order $36$ and branch points of orders $2, 2, 3, 3$. The stabiliser of a component acts through $B_3^\\times/\\mathbb{Q}_3^\\times(1 + \\mathfrak{m}_{B_3}^2) \\simeq \\mathbb{F}_9 \\rtimes D_4 \\simeq S_3 \\wr C_2 = [72,40]$, which has no elements of order $12$ and only normal elements of order $3$, so Riemann–Hurwitz forces signature $(2,4,6)$. The $144$ generating vectors of type $(2,4,6)$ of this group form a single orbit under its automorphism group, of order $144$, so there is only one curve with such an action, and it is this one. The point counts in the notes confirm this."
+        }
       ],
       "seed": true,
       "parent": {
