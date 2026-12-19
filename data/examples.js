@@ -48,7 +48,7 @@
 // {{id|text}} makes "text" open the definition "id" from data/knowls.js.
 
 window.CERESA_EXAMPLES = {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "examples": [
     {
       "id": "beauville-picard",
@@ -1905,6 +1905,370 @@ window.CERESA_EXAMPLES = {
           "text": "It is the member $u = 2\\sqrt{-2}$ of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a> (see the relations below), whose Ceresa cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}} [LS24, Theorem 3.11]."
         }
       ]
+    },
+    {
+      "id": "g6-sporadic-g19",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "A sporadic genus 6 quotient of the genus 19 curve",
+      "equation": "y^3 = \\frac{(x-\\omega)(x^3+\\omega^2)}{(x-\\omega^2)(x^3+\\omega)}",
+      "genus": 6,
+      "field": "$\\mathbb{Q}(\\omega)$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.6.c). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.6.c. The automorphism group, signature and the criterion that decides it were not given there and are left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "ciani-chow",
+      "added": "2026-12-19",
+      "type": "family",
+      "dimension": 1,
+      "name": "Chow-torsion Ciani pencil",
+      "equation": "F_k(X,Y,Z) = 2X^4 + 2(k-1)X^2Y^2 + 2(k+1)X^2Z^2 - (k+1)Y^4 + 4Y^2Z^2 + (k-1)Z^4 = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}(k)$",
+      "gap": null,
+      "signature": [],
+      "status": "chow",
+      "criterion": "See notes",
+      "parameters": [
+        "k"
+      ],
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label C.3.c). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label C.3.c. Parameter restriction: $(k^2-1)(k^2+3) \\ne 0$. The automorphism group, signature and criterion are left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "ciani-etale-g5",
+      "added": "2026-12-19",
+      "type": "family",
+      "dimension": 1,
+      "name": "Étale lifts of the Ciani pencil",
+      "equation": "z_i^2 = q_i(u,v) \\quad (i = 1,2,3) \\quad \\subset \\mathbb{P}^4",
+      "genus": 5,
+      "field": "$\\overline{\\mathbb{Q}}$",
+      "gap": null,
+      "signature": [],
+      "status": "chow",
+      "criterion": "See notes",
+      "parent": {
+        "id": "ciani-chow",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label C.5.d). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label C.5.d. The binary quadratics $[q_1 : q_2 : q_3]$ parametrize the conic obtained from the Ciani pencil by replacing $(X^2, Y^2, Z^2)$ by $(A, B, C)$. The curve is an étale double cover of a member of the Ciani pencil (hence the parent). Automorphism group and criterion left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "fm-etale-g5",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "Étale lift of the Fricke–Macbeath quotient",
+      "equation": "z_1^2 = (u-\\zeta v)(u-\\zeta^3 v), \\quad z_2^2 = (u-\\zeta^2 v)(u-\\zeta^6 v), \\quad z_3^2 = (u-\\zeta^4 v)(u-\\zeta^5 v) \\quad \\subset \\mathbb{P}^4",
+      "genus": 5,
+      "field": "$\\mathbb{Q}(\\zeta_7)$",
+      "gap": null,
+      "signature": [],
+      "status": "chow",
+      "criterion": "See notes",
+      "parent": {
+        "id": "fm-quotient",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label C.5.e). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label C.5.e, with $\\zeta = e^{2\\pi i/7}$. It is an étale double cover of the Fricke–Macbeath quotient of genus 3. Automorphism group and criterion left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "x5a-klein",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "$X_{5a}$: the Klein-four target",
+      "equation": "v^4 - 4\\eta v^2 + 2\\eta^2 = \\frac{X^3 - 2(1+i)X^2 + (i-5)X + 2i - 2}{X(X+1)}, \\quad X = \\frac{2(1-\\sqrt2)\\,q^2}{q^2-1}",
+      "genus": 5,
+      "field": "$\\mathbb{Q}(\\zeta_{16})$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.5.a). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.5.a. Here $\\eta = \\zeta_{16}^7$, $i = \\zeta_{16}^4$, and $X$ is an auxiliary rational function of $q$. Automorphism group and criterion left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "x5b-cyclic",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "$X_{5b}$: the cyclic-four target",
+      "equation": "v^4 = \\frac{(q^2-d^2)(q-r)^2}{q^2(q^2-1)}",
+      "genus": 5,
+      "field": "$\\mathbb{Q}(\\sqrt{2+\\sqrt2})$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.5.b). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.5.b, with $d = 1+\\sqrt2$, $r = \\frac{\\sqrt{2+\\sqrt2}}{2}$. Automorphism group and criterion left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "ls-d15-reflection-g4",
+      "added": "2026-12-19",
+      "type": "family",
+      "dimension": 1,
+      "name": "Reflection quotients of the $D_{15}$ family (genus 4)",
+      "equation": "Y_t/\\langle\\tau\\rangle, \\quad Y_t : y^{15} = R_1(x)^3 R_t(x)^5, \\quad \\tau(x,y) = (-x, y^{-1})",
+      "genus": 4,
+      "field": "$\\overline{\\mathbb{Q}}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parameters": [
+        "t"
+      ],
+      "parent": {
+        "id": "ls-d15",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.4.c). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.4.c. Here $R_t(x) = \\frac{x+t}{x-t}$, $t \\ne 0, \\pm 1$. Quotient construction; no expanded target equation is recorded. Some specific members are already in the catalogue as quotients of the genus 8 curve with group $S_3 \\times D_5$.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "ls-d12-reflection-g3",
+      "added": "2026-12-19",
+      "type": "family",
+      "dimension": 1,
+      "name": "Reflection quotients of the $D_{12}$ family (genus 3)",
+      "equation": "Y_t/\\langle\\tau\\rangle, \\quad Y_t : y^{12} = R_1(x)^3 R_t(x)^4, \\quad \\tau(x,y) = (-x, y^{-1})",
+      "genus": 3,
+      "field": "$\\overline{\\mathbb{Q}}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parameters": [
+        "t"
+      ],
+      "parent": {
+        "id": "ls-d12",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.3.c). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.3.c. Here $R_t(x) = \\frac{x+t}{x-t}$, $t \\ne 0, \\pm 1$. Quotient construction; the recorded general quartic formula was only matched at finitely many parameters.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "dihedral-quotient-g3",
+      "added": "2026-12-19",
+      "type": "family",
+      "dimension": 2,
+      "name": "Two-dimensional dihedral-quotient family",
+      "equation": "s^9 - 9q s^7 + 27q^2 s^5 - 30q^3 s^3 + 9q^4 s - 2a(x) = 0",
+      "genus": 3,
+      "field": "$\\overline{\\mathbb{Q}}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parameters": [
+        "q"
+      ],
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.3.d). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.3.d (old G5). Implicit model from an elliptic construction: on $E : y^2 = f(x)$ choose a nonzero $T \\in E[3]$ and a point $Q$, put $P = 2T + 3Q$, $B = 2Q$ and choose $F$ with $\\mathrm{div}(F) = 3(P) - 3(-P) - 9(B) + 9(O)$. After rescaling $F = a(x) + b(x)y$ with $F(x,y)F(x,-y) = q(x)^9$. The equation is the quotient of $w^9 = F$ by $(x,y,w) \\mapsto (x,-y,q(x)/w)$, with $s = w + q(x)/w$. This is not a universal formula for $a, b, q$; a universal canonical quartic is not supplied. The family has dimension 2.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "sg162-19-quotient",
+      "added": "2026-12-19",
+      "type": "family",
+      "dimension": 1,
+      "name": "The $\\mathrm{SG}(162,19)$ quotient pencil",
+      "equation": "0 = X^4 + (2aY - 2Z)X^3 - 3(a^2Y^2 + aYZ + Z^2)X^2 + [-a(a^2+3)Y^3 + 3a^2Y^2Z - 3aYZ^2 + (3a^2+1)Z^3]X + a^2(a^2+3)Y^4 + 2a(3-2a^2)Y^3Z - 12a^2Y^2Z^2 + 2a(3a^2-2)YZ^3 + (3a^2+1)Z^4",
+      "genus": 3,
+      "field": "$\\overline{\\mathbb{Q}}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parameters": [
+        "a"
+      ],
+      "nonhyp": {
+        "proved": false,
+        "how": "Not yet checked on this site."
+      },
+      "proof": "Recorded in the model index of curve models (label G.3.e). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.3.e (old G22). Generic canonical model; retain smooth specializations.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "s3-quartic-u13",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The $S_3$ quartic U13",
+      "equation": "x^3z + 2y^3z + 3x^2y^2 + 3xyz^2 - z^4 = 0",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "nonhyp": {
+        "proved": true,
+        "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
+      },
+      "proof": "Recorded in the model index of curve models (label G.3.f). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.3.f. The automorphism group, signature and the criterion that decides it were not given there and are left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "u14",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "U14: a point of the $\\mathrm{SG}(162,19)$ quotient pencil",
+      "equation": "0 = 3x^4 + 3x^3y - 6x^3z - xy^3 - 6xyz^2 - 4xz^3 - y^4 - 2y^3z - 4yz^3 + 4z^4",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parent": {
+        "id": "sg162-19-quotient",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
+      },
+      "proof": "Recorded in the model index of curve models (label G.3.g). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.3.g. The automorphism group, signature and the criterion that decides it were not given there and are left blank until checked.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "els-surviving-g3",
+      "added": "2026-12-19",
+      "type": "curve",
+      "dimension": 0,
+      "name": "ELS-surviving point of the $D_{12}$ reflection quotients",
+      "equation": "0 = 16x^3y + 108x^2y^2 + 288xy^3 + 216y^4 - 9x^2z^2 - 48xyz^2 - 54y^2z^2 + 3z^4",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": null,
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parent": {
+        "id": "ls-d12-reflection-g3",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
+      },
+      "proof": "Recorded in the model index of curve models (label G.3.h). The proof of torsion is not reproduced here.",
+      "methods": [],
+      "credit": "",
+      "year": "",
+      "notes": "Added from the catalogue of recorded curve models, label G.3.h. Its membership in the pencil of reflection quotients of the genus 6 $D_{12}$ family is exact; identification with the genus 326 quotient remains numerical.",
+      "references": [],
+      "seed": true
     }
   ],
   "references": {
