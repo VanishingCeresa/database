@@ -2284,6 +2284,7 @@ window.CERESA_EXAMPLES = {
         1
       ],
       "signature": [],
+      "group": "C_1",
       "status": "griffiths",
       "criterion": "See notes",
       "parent": {
