@@ -2283,7 +2283,7 @@ window.CERESA_EXAMPLES = {
         1,
         1
       ],
-      "signature": [],
+      "signature": null,
       "group": "C_1",
       "status": "griffiths",
       "criterion": "See notes",
