@@ -48,7 +48,7 @@
 // {{id|text}} makes "text" open the definition "id" from data/knowls.js.
 
 window.CERESA_EXAMPLES = {
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "examples": [
     {
       "id": "beauville-picard",
@@ -2267,6 +2267,40 @@ window.CERESA_EXAMPLES = {
       "credit": "",
       "year": "",
       "notes": "Added from the catalogue of recorded curve models, label G.3.h. Its membership in the pencil of reflection quotients of the genus 6 $D_{12}$ family is exact; identification with the genus 326 quotient remains numerical.",
+      "references": [],
+      "seed": true
+    },
+    {
+      "id": "g6c-quotient-g3",
+      "added": "2026-12-24",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The genus 3 quotient of the sporadic genus 6 curve G.6.c",
+      "equation": "(u^2-v^2)\\bigl(uv+3t(4u+v)\\bigr) = 3t^2\\bigl(3uv+t(4u+v)\\bigr)",
+      "genus": 3,
+      "field": "$\\mathbb{Q}$",
+      "gap": [
+        1,
+        1
+      ],
+      "signature": [],
+      "status": "griffiths",
+      "criterion": "See notes",
+      "parent": {
+        "id": "g6-sporadic-g19",
+        "relation": "Quotient of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic. Checked on this site: the Jacobian ideal of the quartic below contains a power of each of $u, v, t$, so it is smooth."
+      },
+      "proof": "The curve is the quotient of the genus 6 curve $y^3 = \\frac{(x-\\omega)(x^3+\\omega^2)}{(x-\\omega^2)(x^3+\\omega)}$ (G.6.c) by the involution $\\sigma : (x,y) \\mapsto (1/x, 1/y)$, so the vanishing of the Ceresa cycle in the Griffiths group recorded for that curve is the one that applies; it is not re-derived here. The automorphism group is trivial (as submitted; not recomputed on this site), so none of the criteria that use $\\mathrm{Aut}(C)$ applies directly.",
+      "methods": [
+        "Quotient of the genus 6 curve G.6.c by $\\sigma$"
+      ],
+      "model": "Submitted model. Over $\\mathbb{Q}(\\omega)$ the differentials $\\eta_j = \\omega_j + \\sigma^*\\omega_j$ with $\\omega_j = \\frac{x^j\\,y\\,dx}{(x-\\omega)(x^3+\\omega^2)}$, $j = 0,1,2$, span $H^0(W,\\Omega^1)$. In the coordinates $(X:Y:Z) = (\\eta_0:\\eta_1:\\eta_2)$ the canonical quartic is $X^4 - \\omega^2X^3Y + X^3Z - 3X^2Y^2 - (2+\\omega)XY^3 - XZ^3 + (1-\\omega)Y^3Z + 3Y^2Z^2 + \\omega YZ^3 - Z^4 = 0$. Complex conjugation $\\omega \\mapsto \\omega^2$ sends this quartic $Q$ to $-Q(Z,Y,X)$, and with $u = X + Z$, $v = 2Y$, $t = (X-Z)/\\sqrt{-3}$ it becomes $\\sqrt{-3}$ times the rational equation $u^3v - uv^3 + 12tu^3 + 3tu^2v - 12tuv^2 - 3tv^3 - 9t^2uv - 12t^3u - 3t^3v = 0$.",
+      "verified": "Recomputed on this site: the factored equation above expands to this quartic; the quartic is smooth over $\\overline{\\mathbb{Q}}$ (Gröbner basis of the Jacobian ideal). Not in the catalogue already: its numbers of points over $\\mathbb{F}_p$ for the primes $5 \\le p \\le 97$ differ from those of every other genus 3 plane quartic over $\\mathbb{Q}$ listed here (the S_3 quartic U13, U14, the ELS-surviving curve, the Fricke–Macbeath quotient and the genus 3 quotient of the $[72,15]$ curve), and no member with parameter $a$ or $u$ a rational number of height at most 40 of the $\\mathrm{SG}(162,19)$ pencil or of the family with trivial automorphism group has the same point counts for $p \\le 23$ (this does not exclude members with other parameters).",
+      "notes": "Added on 2026-12-24 from a submission with the label G.6.c quotient. The submitter states that $\\mathrm{Aut}(W)$ is trivial and that $W$ is a smooth genus 3 curve over $\\mathbb{Q}$; the trivial automorphism group was not recomputed here. The equations in $(X,Y,Z)$ were not recomputed here. The Ceresa status is inherited from the parent entry, which is itself unchecked.",
       "references": [],
       "seed": true
     }
