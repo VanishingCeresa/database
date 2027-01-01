@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011914"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011914">
-<link rel="stylesheet" href="assets/style.css?v=202701011914">
-<script src="assets/gate.js?v=202701011914"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011914"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011914"></script>
-<script defer src="data/examples.js?v=202701011914"></script>
-<script defer src="data/knowls.js?v=202701011914"></script>
-<script defer src="assets/site.js?v=202701011914"></script>
-<script defer src="assets/knowls.js?v=202701011914"></script>
+<script src="assets/theme.js?v=202701011916"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011916">
+<link rel="stylesheet" href="assets/style.css?v=202701011916">
+<script src="assets/gate.js?v=202701011916"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011916"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011916"></script>
+<script defer src="data/examples.js?v=202701011916"></script>
+<script defer src="data/knowls.js?v=202701011916"></script>
+<script defer src="assets/site.js?v=202701011916"></script>
+<script defer src="assets/knowls.js?v=202701011916"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -66,17 +66,14 @@
     $\alpha_*[\iota_e(C)] = \deg(\pi)\,[\iota_{\pi_* e}(D)]$. As $\alpha$ is a homomorphism, it commutes with $[-1]$, hence
     $$\alpha_*\,\kappa(C, e) = \deg(\pi)\, \kappa(D, \pi_* e).$$
     If $\kappa(C, e) = 0$, the right-hand side vanishes, and since $\deg \pi \neq 0$ and the coefficients are rational, $\kappa(D, \pi_* e) = 0$. $\square$</p></div>
-  <p>[LR25] state the contrapositive: if the Ceresa cycle of $D$ is nonzero for every base point, then that of $C$ is nonzero for every base point; they apply it to the coverings $X_0(N) \to X_0(p)$ for primes $p \mid N$.
-    For the canonical base point, if $\kappa(C) = 0$, then $\kappa(D, \pi_*\xi_C) = 0$, so by Theorem 1, $\Delta(D, \pi_*\xi_C) = 0$ and $(2g_D - 2)\,\pi_*\xi_C = K_D$; that is, $\pi_*\xi_C = \xi_D$ in $\mathrm{CH}^1(D)_{\mathbb{Q}}$ and $\kappa(D) = 0$.
-    In the catalogue, examples obtained this way are labelled with kind $1$ (see <a href="conventions.html">conventions</a>), for instance the genus $3$ quotient of the Fricke–Macbeath curve and the quotients of the genus $9$ curve.</p>
 
   <h2 id="top-down">Top-down criterion</h2>
-  <p>To show that $\kappa(D) = 0$ using a cover $f \colon C \to D$, it is not necessary that $\kappa(C) = 0$: only the part of $H^3(J_C)$ that reaches $D$ matters.
-    Below, $f_*$ is the map $H^3(J_C) = \bigwedge^3 H^1(C) \to \bigwedge^3 H^1(D) = H^3(J_D)$ induced by $f_* \colon H^1(C) \to H^1(D)$.</p>
-  <div class="thm"><p><span class="thm-head">Top-down criterion.</span> <em>Let $f \colon C \to D$ be a cover. If $f_*\bigl(H^3(J_C)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D) = 0$.</em></p></div>
-  <p>For $D = C$ this is criterion A. As for criterion B, there is a version for the Griffiths group:</p>
+  <p>One can refine the criteria of Laga–Shnidman by considering covers. For a cover $f \colon C \to D$, let $f_*$ be the map $H^3(J_C) = \bigwedge^3 H^1(C) \to \bigwedge^3 H^1(D) = H^3(J_D)$ induced by $f_* \colon H^1(C) \to H^1(D)$.
+    It sends $H^0(J_C, \Omega^3)$ to $H^0(J_D, \Omega^3)$.</p>
   <div class="thm" id="top-down-griffiths"><p><span class="thm-head">Top-down criterion, Griffiths version.</span> <em>Assume the Hodge conjecture. Let $f \colon C \to D$ be a cover.
     If $f_*\bigl(H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo algebraic equivalence.</em></p></div>
+  <div class="thm" id="top-down-chow"><p><span class="thm-head">Top-down criterion, Chow version.</span> <em>Let $f \colon C \to D$ be a cover. If $f_*\bigl(H^3(J_C)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo rational equivalence.</em></p></div>
+  <p>For $D = C$ these are criteria B and A.</p>
   <p>The curves $C$ used in this way, with the curves $D$ that they cover, are listed in <a href="useful-curves.html">useful curves</a>.</p>
 
   <p>Before applying any of these criteria, <a href="non-hyperelliptic.html">check that the curve is not hyperelliptic</a>. To check the hypotheses in practice, see the <a href="implementation.html">implementation</a>.</p>
