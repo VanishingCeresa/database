@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Implementation | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011918"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011918">
-<link rel="stylesheet" href="assets/style.css?v=202701011918">
-<script src="assets/gate.js?v=202701011918"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011918"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011918"></script>
-<script defer src="data/examples.js?v=202701011918"></script>
-<script defer src="data/knowls.js?v=202701011918"></script>
-<script defer src="assets/site.js?v=202701011918"></script>
-<script defer src="assets/knowls.js?v=202701011918"></script>
+<script src="assets/theme.js?v=202701011922"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011922">
+<link rel="stylesheet" href="assets/style.css?v=202701011922">
+<script src="assets/gate.js?v=202701011922"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011922"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011922"></script>
+<script defer src="data/examples.js?v=202701011922"></script>
+<script defer src="data/knowls.js?v=202701011922"></script>
+<script defer src="assets/site.js?v=202701011922"></script>
+<script defer src="assets/knowls.js?v=202701011922"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -35,7 +35,7 @@
   <h2 id="chevalley-weil">Step 1: the character of $V$</h2>
   <p>For a character $\chi$ of $G$ and $1 \le j \le e_\star$, let $N_{\star, j}(\chi) = \langle \nu_\star^{\,j}, \chi \rangle_{G_\star}$.
     The Chevalley–Weil formula states that</p>
-  <div class="thm"><p><span class="thm-head">Theorem (Chevalley–Weil).</span> $$\chi_V = \mathbf{1} - \chi_{\mathbb{C}[G]} + \sum_{\chi \in \mathrm{Irr}(G)} \Bigl[\, \sum_{\star \in \{0,1,\infty\}} \sum_{j=1}^{e_\star - 1}
+  <div class="thm"><p><span class="thm-head">Theorem</span> <span class="thm-note">(Chevalley–Weil)</span>. $$\chi_V = \mathbf{1} - \chi_{\mathbb{C}[G]} + \sum_{\chi \in \mathrm{Irr}(G)} \Bigl[\, \sum_{\star \in \{0,1,\infty\}} \sum_{j=1}^{e_\star - 1}
     \Bigl(1 - \frac{j}{e_\star}\Bigr) N_{\star, j}(\chi) \Bigr] \cdot \chi .$$</p></div>
   <p>This Magma code computes it. Fill in the group and the generators $a_0$, $a_1$ at the bottom; it prints $\chi_V$ as a sum of rows
     <code>CT[i]</code> of the character table. <a href="code/CharacterOfV.m" download>Download CharacterOfV.m</a></p>
