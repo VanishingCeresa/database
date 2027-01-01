@@ -182,7 +182,6 @@ ol.questions > li { margin-bottom: .8rem; }
 
 /* ---------- Definitions: gray boxes that open inside the page ---------- */
 a.knowl { color: inherit; border-bottom: 1.5px dotted var(--gray); cursor: pointer; }
-.no-underline a.knowl { border-bottom: 0; text-decoration: none; }   /* headings: still opens the definition */
 a.knowl:hover, a.knowl[data-open] { background: var(--gray-soft); border-radius: 6px 6px 0 0; text-decoration: none; }
 .knowl-box { margin: .6rem 0 1.1rem; background: var(--gray-soft); border: 1px solid var(--rule); border-radius: var(--r-lg); font: 400 .96rem/1.55 var(--body); color: var(--ink); max-width: 100ch; text-align: left; }
 .knowl-box .knowl-box { background: var(--panel); border-radius: var(--r-md); }
