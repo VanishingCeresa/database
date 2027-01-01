@@ -4,39 +4,11 @@
 window.CERESA_KNOWLS = {
   "ceresa-cycle": {
     "title": "Ceresa cycle",
-    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J_C$ and an arbitrary degree-one divisor $e$, we have an {{abel-jacobi|Abel–Jacobi map}} $\\iota_e \\colon C \\to J_C$, $x \\mapsto [x] - e$. The Ceresa cycle is defined by $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J_C).$$ It is {{homologically-trivial|homologically trivial}}, and does not depend on the choice of $e$ modulo {{algebraic-equivalence|algebraic equivalence}}."
-  },
-  "abel-jacobi": {
-    "title": "Abel–Jacobi map",
-    "content": "Given a degree-one divisor $e$ on $C$, the map $\\iota_e\\colon C \\to J_C$, $x \\mapsto [x - e]$. For $g \\ge 1$ it is an embedding. More generally, an <em>Abel–Jacobi map</em> sends homologically trivial cycles to points of an {{intermediate-jacobian|intermediate Jacobian}}."
-  },
-  "chow-group": {
-    "title": "Chow group",
-    "content": "$\\mathrm{CH}_k(X)$ is the group of $k$-dimensional algebraic cycles on $X$ modulo {{rational-equivalence|rational equivalence}}. On this site Chow groups are taken with $\\mathbb{Q}$-coefficients, so a class vanishes exactly when the integral class is {{torsion|torsion}}."
-  },
-  "rational-equivalence": {
-    "title": "Rational equivalence",
-    "content": "Two cycles are rationally equivalent if their difference is a sum of divisors of rational functions on subvarieties. This is the finest of the standard adequate equivalence relations: rational $\\Rightarrow$ {{algebraic-equivalence|algebraic}} $\\Rightarrow$ homological."
-  },
-  "algebraic-equivalence": {
-    "title": "Algebraic equivalence",
-    "content": "Two cycles are algebraically equivalent if they are fibres of a single cycle over a connected parameter variety (or curve). It is coarser than {{rational-equivalence|rational equivalence}} and finer than homological equivalence. Cycles that are homologically trivial modulo algebraic equivalence form the {{griffiths-group|Griffiths group}}."
+    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J_C$ and an arbitrary degree-one divisor $e$, we have an Abel–Jacobi map $\\iota_e \\colon C \\to J_C$, $x \\mapsto [x] - e$. The Ceresa cycle is defined by $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J_C).$$ It is homologically trivial, and does not depend on the choice of $e$ modulo algebraic equivalence."
   },
   "griffiths-group": {
     "title": "Griffiths group",
-    "content": "$\\mathrm{Gr}_k(X)$ is the group of {{homologically-trivial|homologically trivial}} $k$-cycles modulo {{algebraic-equivalence|algebraic equivalence}}. Griffiths showed it can be non-zero (even infinitely generated, by Clemens). The image $\\bar\\kappa(C)$ of the {{ceresa-cycle|Ceresa cycle}} lives in $\\mathrm{Gr}_1(J_C)\\otimes\\mathbb{Q}$."
-  },
-  "homologically-trivial": {
-    "title": "Homologically trivial cycle",
-    "content": "A cycle whose class in cohomology (Betti, or ℓ-adic) is zero. The {{ceresa-cycle|Ceresa cycle}} is homologically trivial because $-1$ acts trivially on $H^{2g-2}(J_C)$."
-  },
-  "torsion": {
-    "title": "Torsion / vanishing",
-    "content": "A cycle class is torsion if some non-zero integer multiple of it is zero. After tensoring with $\\mathbb{Q}$, torsion classes become zero, so on this site \"vanishes\" and \"is torsion\" mean the same."
-  },
-  "modified-diagonal": {
-    "title": "Gross–Schoen (modified diagonal) cycle",
-    "content": "For a curve $C$ and degree-one class $e$, the modified diagonal $\\Delta_e \\in \\mathrm{CH}^2(C^3)$ is the small diagonal minus the three partial diagonals $\\{(x,x,e)\\}$ etc., plus the three $\\{(x,e,e)\\}$-type curves. With $e = K_C/(2g-2)$, $\\Delta_e = 0$ in $\\mathrm{CH}^2(C^3)\\otimes\\mathbb{Q}$ if and only if the {{ceresa-cycle|Ceresa cycle}} vanishes (S. Zhang)."
+    "content": "$\\mathrm{Gr}_k(X)$ is the group of homologically trivial $k$-cycles modulo algebraic equivalence. Griffiths showed it can be non-zero (even infinitely generated, by Clemens). The image $\\bar\\kappa(C)$ of the {{ceresa-cycle|Ceresa cycle}} lives in $\\mathrm{Gr}_1(J_C)\\otimes\\mathbb{Q}$."
   },
   "canonical-divisor": {
     "title": "Canonical divisor",
@@ -64,11 +36,7 @@ window.CERESA_KNOWLS = {
   },
   "intermediate-jacobian": {
     "title": "Intermediate Jacobian",
-    "content": "Griffiths' complex torus $J^k(X) = H^{2k-1}(X,\\mathbb{C}) / (F^k + H^{2k-1}(X,\\mathbb{Z}))$. The {{abel-jacobi|Abel–Jacobi map}} sends homologically trivial codimension-$k$ cycles to $J^k(X)$."
-  },
-  "hodge-conjecture": {
-    "title": "Hodge conjecture",
-    "content": "For a smooth projective complex variety, every rational cohomology class of Hodge type $(p,p)$ is a $\\mathbb{Q}$-linear combination of classes of algebraic subvarieties. Laga–Shnidman's criterion (B) uses it; Schoen proved the case needed for {{picard-curve|Picard curves}}."
+    "content": "Griffiths' complex torus $J^k(X) = H^{2k-1}(X,\\mathbb{C}) / (F^k + H^{2k-1}(X,\\mathbb{Z}))$. The Abel–Jacobi map sends homologically trivial codimension-$k$ cycles to $J^k(X)$."
   },
   "very-general": {
     "title": "Very general",

@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011909"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011909">
-<link rel="stylesheet" href="assets/style.css?v=202701011909">
-<script src="assets/gate.js?v=202701011909"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011909"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011909"></script>
-<script defer src="data/examples.js?v=202701011909"></script>
-<script defer src="data/useful-curves.js?v=202701011909"></script>
-<script defer src="data/knowls.js?v=202701011909"></script>
-<script defer src="assets/site.js?v=202701011909"></script>
-<script defer src="assets/useful-curves.js?v=202701011909"></script>
-<script defer src="assets/knowls.js?v=202701011909"></script>
+<script src="assets/theme.js?v=202701011912"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011912">
+<link rel="stylesheet" href="assets/style.css?v=202701011912">
+<script src="assets/gate.js?v=202701011912"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011912"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011912"></script>
+<script defer src="data/examples.js?v=202701011912"></script>
+<script defer src="data/useful-curves.js?v=202701011912"></script>
+<script defer src="data/knowls.js?v=202701011912"></script>
+<script defer src="assets/site.js?v=202701011912"></script>
+<script defer src="assets/useful-curves.js?v=202701011912"></script>
+<script defer src="assets/knowls.js?v=202701011912"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ${r.computation ? `<p><b>Computation.</b> ${linkKnowls(r.computation)}</p>` : ""}
 
       ${isFamily && r.status !== "chow" ? `<h2 id="locus">Chow vanishing locus</h2>
-      <p>The members whose Ceresa cycle is torsion in the ${knowlHead("chow-group", "Chow group")}, not only in the ${knowlHead("griffiths-group", "Griffiths group")}.</p>
+      <p>The members whose Ceresa cycle is torsion in the Chow group, not only in the ${knowlHead("griffiths-group", "Griffiths group")}.</p>
       ${r.locus ? `<p><b>${chowMembers.length || !/not torsion/.test(r.locus.statement) ? "Criterion." : "Result."}</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
       ${r.chowLocus ? `<p>${linkKnowls(r.chowLocus)}</p>` : ""}
       ${!r.locus && !r.chowLocus ? '<p class="muted">Nothing recorded yet.</p>' : ""}

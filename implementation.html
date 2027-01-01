@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Implementation | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011909"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011909">
-<link rel="stylesheet" href="assets/style.css?v=202701011909">
-<script src="assets/gate.js?v=202701011909"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011909"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011909"></script>
-<script defer src="data/examples.js?v=202701011909"></script>
-<script defer src="data/knowls.js?v=202701011909"></script>
-<script defer src="assets/site.js?v=202701011909"></script>
-<script defer src="assets/knowls.js?v=202701011909"></script>
+<script src="assets/theme.js?v=202701011912"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011912">
+<link rel="stylesheet" href="assets/style.css?v=202701011912">
+<script src="assets/gate.js?v=202701011912"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011912"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011912"></script>
+<script defer src="data/examples.js?v=202701011912"></script>
+<script defer src="data/knowls.js?v=202701011912"></script>
+<script defer src="assets/site.js?v=202701011912"></script>
+<script defer src="assets/knowls.js?v=202701011912"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -104,7 +104,7 @@ DisplayV(m);                            // chi(V) as a sum of CT[i]
   <p>Let $W = H^1(C) = V \oplus V^\vee$. The goal is to find non-hyperelliptic examples where $\bigl(\bigwedge^3 W\bigr)^G = 0$. We use the formula
     $$\chi_{\wedge^3 W}(g) = \frac{1}{6}\Bigl(\chi_W(g)^3 - 3\,\chi_W(g^2)\,\chi_W(g) + 2\,\chi_W(g^3)\Bigr).$$</p>
   <p>To check, put the indices found in step 1 into <code>parts</code>. The code prints the multiplicity of the trivial representation in
-    $\bigwedge^3 W$; if it is $0$, the Ceresa cycle is torsion in the <a class="knowl" data-knowl="chow-group">Chow group</a>. <a href="code/Wedge3.m" download>Download Wedge3.m</a></p>
+    $\bigwedge^3 W$; if it is $0$, the Ceresa cycle is torsion in the Chow group. <a href="code/Wedge3.m" download>Download Wedge3.m</a></p>
 <pre class="listing">// Multiplicity of the trivial representation in Wedge^3(W), where
 // W = H^1(C) = V + dual(V) and V = H^0(C, Omega^1).
 // If it is 0, Laga-Shnidman&#x27;s criterion (A) applies.

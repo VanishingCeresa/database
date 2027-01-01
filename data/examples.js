@@ -91,7 +91,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "Beauville showed that the image under the complex {{abel-jacobi|Abel–Jacobi map}} is torsion, and Beauville–Schoen proved that the cycle is torsion modulo {{algebraic-equivalence|algebraic equivalence}}. Torsion in the {{chow-group|Chow group}} follows from Laga–Shnidman's criterion (A), since $H^3(J_C)^{\\mathrm{Aut}(C)} = 0$.",
+      "proof": "Beauville showed that the image under the complex Abel–Jacobi map is torsion, and Beauville–Schoen proved that the cycle is torsion modulo algebraic equivalence. Torsion in the Chow group follows from Laga–Shnidman's criterion (A), since $H^3(J_C)^{\\mathrm{Aut}(C)} = 0$.",
       "methods": [
         "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$",
         "Abel–Jacobi map"
@@ -302,7 +302,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "Criterion (B) applies because $H^0(J_C,\\Omega^3)^{\\mathrm{Aut}(C)} = 0$, and the case of the {{hodge-conjecture|Hodge conjecture}} it needs was proved by Schoen, so the result is unconditional. For a general Picard curve the cycle is not torsion in the {{chow-group|Chow group}}.",
+      "proof": "Criterion (B) applies because $H^0(J_C,\\Omega^3)^{\\mathrm{Aut}(C)} = 0$, and the case of the Hodge conjecture it needs was proved by Schoen, so the result is unconditional. For a general Picard curve the cycle is not torsion in the Chow group.",
       "methods": [
         "Invariant holomorphic 3-forms on $J_C$",
         "A known case of the Hodge conjecture"
@@ -357,7 +357,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "These are Picard curves, so the cycle is torsion in the {{griffiths-group|Griffiths group}}. In the {{chow-group|Chow group}}, the motive that controls the cycle is the $\\mathfrak{h}^1$ of an elliptic curve, which turns the question into one about a point.",
+      "proof": "These are Picard curves, so the cycle is torsion in the {{griffiths-group|Griffiths group}}. In the Chow group, the motive that controls the cycle is the $\\mathfrak{h}^1$ of an elliptic curve, which turns the question into one about a point.",
       "methods": [
         "Bielliptic cover",
         "Chow motives",
@@ -977,7 +977,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "For $u \\ne 0, \\pm 1$ the quartic is smooth (checked on this site), and a smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "Let $\\widetilde{C}_t$ be the member of the <a href=\"example.html?id=ls-d9\">$D_9$ family</a> with parameter $t$, and $\\tau(x,y) = (-x, y^{-1})$. The family satisfies criterion (B), so the Ceresa cycle of $\\widetilde{C}_t$ is torsion modulo {{algebraic-equivalence|algebraic equivalence}}, assuming the {{hodge-conjecture|Hodge conjecture}}. The curve above is the quotient $\\widetilde{C}_t/\\tau$ for $u = (t-1)/(t+1)$, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>) [LS24, Theorem 3.11]. The general member itself has no automorphisms.",
+      "proof": "Let $\\widetilde{C}_t$ be the member of the <a href=\"example.html?id=ls-d9\">$D_9$ family</a> with parameter $t$, and $\\tau(x,y) = (-x, y^{-1})$. The family satisfies criterion (B), so the Ceresa cycle of $\\widetilde{C}_t$ is torsion modulo algebraic equivalence, assuming the Hodge conjecture. The curve above is the quotient $\\widetilde{C}_t/\\tau$ for $u = (t-1)/(t+1)$, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>) [LS24, Theorem 3.11]. The general member itself has no automorphisms.",
       "chowLocus": "No member is known to be in the locus, and no criterion is known. The closure of the family in $\\mathcal{M}_3$ contains one curve that is: for $u \\to 0$ and for $u \\to \\infty$ the members tend to <a href=\"example.html?id=beauville-picard\">Beauville's Picard curve</a>, whose Ceresa cycle is torsion in the Chow group. Indeed, write the equation as $y^4 = xy^3 + ux^3z + 3y^2z^2 - 2uxz^3 - uyz^3 - z^4$. For $u \\to 0$, replacing $(x,y)$ by $(u^{-1/3}x, u^{1/9}y)$ gives in the limit $xy^3 = z^4 - x^3z$; for $u \\to \\infty$, replacing $(x,z)$ by $(u^{-2/9}x, u^{-1/3}z)$ gives $y^4 + yz^3 = x^3z$ (computed on this site).",
       "methods": [
         "Criterion (B) applied through a cover",
@@ -1026,7 +1026,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is the cyclic Fermat quotient $C^{15}_{1,5}$, which is not hyperelliptic by [LiSh22, Prop. 2.1]. Checked on this site: an automorphism acts on $H^0(C,\\Omega^1)$ with eigenvalues that do not form a geometric progression, which cannot happen on a hyperelliptic curve."
       },
-      "proof": "$H^3(J_C)^{\\mathrm{Aut}(C)} = 0$, so criterion (A) applies [LS24, Example 3.2]. Earlier, Lilienfeldt–Shnidman had shown that the image under the {{abel-jacobi|Abel–Jacobi map}} is torsion.",
+      "proof": "$H^3(J_C)^{\\mathrm{Aut}(C)} = 0$, so criterion (A) applies [LS24, Example 3.2]. Earlier, Lilienfeldt–Shnidman had shown that the image under the Abel–Jacobi map is torsion.",
       "methods": [
         "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$",
         "Cyclic Fermat quotients"
@@ -1072,7 +1072,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Checked on this site: an automorphism acts on $H^0(C,\\Omega^1)$ with eigenvalues that do not form a geometric progression, which cannot happen on a hyperelliptic curve."
       },
-      "proof": "$H^0(J_C,\\Omega^3)^{\\mathrm{Aut}(C)}=0$ for the general member, so criterion (B) applies. The case of the {{hodge-conjecture|Hodge conjecture}} needed is for $J_C\\times A$, of dimension 8 [LS24, Example 3.5].",
+      "proof": "$H^0(J_C,\\Omega^3)^{\\mathrm{Aut}(C)}=0$ for the general member, so criterion (B) applies. The case of the Hodge conjecture needed is for $J_C\\times A$, of dimension 8 [LS24, Example 3.5].",
       "chowLocus": "The Ceresa cycle is torsion in the Chow group on the curve $(a,b,c) = (-\\lambda, \\lambda-3, 1)$ of the parameter space: these members form the <a href=\"example.html?id=family-g4\">one-parameter family with $S_3 \\times S_3$ symmetry</a>, to which the Qiu–Zhang criterion applies [QZ24, §4.2.1]. No criterion is known for the other members; [LS24, §3] ask for one.",
       "methods": [
         "Invariant holomorphic 3-forms on $J_C$"
@@ -1121,7 +1121,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "[LS24] check by specialising that the general member is not hyperelliptic."
       },
-      "proof": "Criterion (B) applies, and the case of the {{hodge-conjecture|Hodge conjecture}} it needs, for products of abelian surfaces, is known. So the result is unconditional [LS24, Example 3.8].",
+      "proof": "Criterion (B) applies, and the case of the Hodge conjecture it needs, for products of abelian surfaces, is known. So the result is unconditional [LS24, Example 3.8].",
       "chowLocus": "The members $t = \\pm i$ are isomorphic to <a href=\"example.html?id=bring\">Bring's curve</a>, whose Ceresa cycle is torsion in the Chow group. No criterion is known for the other members; [LS24, §3] ask for one.",
       "methods": [
         "Invariant holomorphic 3-forms on $J_C$"
@@ -1237,7 +1237,7 @@ window.CERESA_EXAMPLES = {
         "source": "[BDDS26, Theorem 3]"
       },
       "chowLocus": "So the locus is empty.",
-      "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.9], so the cycle is torsion in the {{griffiths-group|Griffiths group}} assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.9], so the cycle is torsion in the {{griffiths-group|Griffiths group}} assuming the Hodge conjecture.",
       "methods": [
         "Invariant holomorphic 3-forms on $J_C$",
         "Relative canonical shadow"
@@ -1381,7 +1381,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The automorphism group contains the dihedral group of the $D_9$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
       },
-      "proof": "It is a member of the $D_9$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "proof": "It is a member of the $D_9$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
       "methods": [
         "Specialisation of a family"
       ],
@@ -1434,7 +1434,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The automorphism group contains the dihedral group of the $D_{12}$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
       },
-      "proof": "It is a member of the $D_{12}$ family, which satisfies criterion (B) [LS24, Example 3.9]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "proof": "It is a member of the $D_{12}$ family, which satisfies criterion (B) [LS24, Example 3.9]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
       "methods": [
         "Specialisation of a family"
       ],
@@ -1482,7 +1482,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The automorphism group contains the dihedral group of the $D_{15}$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
       },
-      "proof": "It is a member of the $D_{15}$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "proof": "It is a member of the $D_{15}$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
       "methods": [
         "Specialisation of a family"
       ],
@@ -1896,7 +1896,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
       },
-      "proof": "It is the member $t = 2$ of the <a href=\"example.html?id=ls-d5\">one-parameter family with $D_5$ symmetry</a> (see the relations below), for which criterion (B) applies and the case of the {{hodge-conjecture|Hodge conjecture}} it needs is known [LS24, Example 3.8]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, unconditionally.",
+      "proof": "It is the member $t = 2$ of the <a href=\"example.html?id=ls-d5\">one-parameter family with $D_5$ symmetry</a> (see the relations below), for which criterion (B) applies and the case of the Hodge conjecture it needs is known [LS24, Example 3.8]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, unconditionally.",
       "proofs": [
         {
           "criterion": "Quotient of the genus 8 curve",
@@ -1904,7 +1904,7 @@ window.CERESA_EXAMPLES = {
           "conjecture": "Hodge conjecture",
           "credit": "",
           "year": "",
-          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
+          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
         }
       ],
       "methods": [
@@ -1965,7 +1965,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
       },
-      "proof": "It is a member of the <a href=\"example.html?id=ls-trigonal-g4\">three-parameter family of cyclic trigonal curves</a> (see the relations below), for which criterion (B) applies [LS24, Example 3.5]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}.",
+      "proof": "It is a member of the <a href=\"example.html?id=ls-trigonal-g4\">three-parameter family of cyclic trigonal curves</a> (see the relations below), for which criterion (B) applies [LS24, Example 3.5]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
       "proofs": [
         {
           "criterion": "Quotient of the genus 8 curve",
@@ -1973,7 +1973,7 @@ window.CERESA_EXAMPLES = {
           "conjecture": "Hodge conjecture",
           "credit": "",
           "year": "",
-          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
+          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
         }
       ],
       "methods": [
@@ -2030,7 +2030,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
       },
-      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
+      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
         "Pushforward along a quotient map"
       ],
@@ -2082,7 +2082,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical image is the smooth plane quartic above, and lies on no conic (the $6$ products of the $3$ invariant differentials are linearly independent). Computed numerically on this site."
       },
-      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d9-72\">the genus 6 curve with automorphism group $[72,15]$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}}, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
+      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d9-72\">the genus 6 curve with automorphism group $[72,15]$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
         "Pushforward along a quotient map",
         "Specialisation of a family"
@@ -2114,7 +2114,7 @@ window.CERESA_EXAMPLES = {
           "conjecture": "Hodge conjecture",
           "credit": "J. Laga and A. Shnidman",
           "year": "2024",
-          "text": "It is the member $u = 2\\sqrt{-2}$ of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a> (see the relations below), whose Ceresa cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the {{hodge-conjecture|Hodge conjecture}} [LS24, Theorem 3.11]."
+          "text": "It is the member $u = 2\\sqrt{-2}$ of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a> (see the relations below), whose Ceresa cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture [LS24, Theorem 3.11]."
         }
       ]
     },
@@ -2151,7 +2151,7 @@ window.CERESA_EXAMPLES = {
         "proved": false,
         "how": "Not yet checked on this site."
       },
-      "proof": "Let $\\widetilde{C} \\to C$ be the cyclic triple cover defined by the additional equation $u^3 = x^3-1$: <a href=\"useful-curve.html?id=g19-triple-cover\">T.19.0.a</a>, a curve of genus $19$ with $162$ automorphisms. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J_C$ is isogenous to $A^2$, where $A$ is an abelian threefold with real multiplication by the cubic field $\\mathbb{Q}(\\zeta_9)^+$ and no complex multiplication, the case needed is for a power of $A$, and the Hodge classes on the powers of $A$ are generated by divisor classes [Rib83]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $12$.",
+      "proof": "Let $\\widetilde{C} \\to C$ be the cyclic triple cover defined by the additional equation $u^3 = x^3-1$: <a href=\"useful-curve.html?id=g19-triple-cover\">T.19.0.a</a>, a curve of genus $19$ with $162$ automorphisms. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $A^2$, where $A$ is an abelian threefold with real multiplication by the cubic field $\\mathbb{Q}(\\zeta_9)^+$ and no complex multiplication, the case needed is for a power of $A$, and the Hodge classes on the powers of $A$ are generated by divisor classes [Rib83]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $12$.",
       "methods": [
         "Automorphisms of a cover of genus 19",
         "A known case of the Hodge conjecture"
@@ -2334,7 +2334,7 @@ window.CERESA_EXAMPLES = {
         "proved": false,
         "how": "Not yet checked on this site."
       },
-      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5b-cyclic\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
+      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5b-cyclic\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
       "methods": [
         "Automorphisms of a cover of genus 21",
         "A known case of the Hodge conjecture"
@@ -2381,7 +2381,7 @@ window.CERESA_EXAMPLES = {
         "proved": false,
         "how": "Not yet checked on this site."
       },
-      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5a-klein\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
+      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5a-klein\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
       "methods": [
         "Automorphisms of a cover of genus 21",
         "A known case of the Hodge conjecture"
