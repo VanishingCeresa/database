@@ -297,6 +297,7 @@ code { font-size: .82em; }
 .thm-note { font-style: normal; }
 .thm em { font-style: italic; }
 .thm .katex-display, .proof .katex-display { margin: .7em 0; overflow-x: auto; overflow-y: hidden; }
+.thm.key { background: var(--lavender-soft); border: 1.5px solid var(--lavender); }   /* a convention to remember */
 .thm.remark { background: none; border: 0; padding: 0; }
 .thm.remark .thm-head { font-style: italic; font-weight: 400; color: inherit; margin-right: .2em; }
 .checked { border-left: 3px solid var(--green-edge); padding-left: .9rem; }
