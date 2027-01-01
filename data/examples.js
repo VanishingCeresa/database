@@ -119,6 +119,11 @@ window.CERESA_EXAMPLES = {
           "id": "picard-family",
           "relation": "Member of",
           "how": "It is the member $a = c = 0$, $b = 1$."
+        },
+        {
+          "id": "picard-torsion-family",
+          "relation": "Member of",
+          "how": "It is the member $t = \\pm\\sqrt{-3}$: the equation becomes $y^3 = x^4 \\mp 96\\sqrt{-3}\\,x$, isomorphic to $y^3 = x^4 + x$ after scaling."
         }
       ]
     },
@@ -312,7 +317,7 @@ window.CERESA_EXAMPLES = {
         "statement": "For $C_f\\colon y^3 = f(x) = x^4+ax^2+bx+c$, the Ceresa cycle is torsion in the Chow group if and only if the point $$P_f = \\bigl(a^2+12c,\\ 72ac-2a^3-27b^2\\bigr)$$ is a torsion point of the elliptic curve $E_f\\colon y^2 = 4x^3 - 27\\,\\mathrm{disc}(f)$.",
         "source": "[LS24, Theorem C]"
       },
-      "chowLocus": "The locus is a countably infinite disjoint union of rational curves in $\\mathcal{M}_3$, one for each non-zero torsion point of $y^2 = 4x^3 - 27$ up to the action of $\\mu_{12}$ [LS24, Theorem D]. The points of order $3$ with $x = 0$ give the <a href=\"example.html?id=picard-torsion-family\">family $y^3 = x^4 - 12x^2 + tx - 12$</a>.",
+      "chowLocus": "The locus is a countably infinite disjoint union of rational curves in $\\mathcal{M}_3$, one for each non-zero torsion point of $y^2 = 4x^3 - 27$ up to the action of $\\mu_{12}$ [LS24, Theorem D]. The points of order $3$ with $x = 0$ give the <a href=\"example.html?id=picard-torsion-family\">family $y^3 = x^4 - 6(t^2+3)x^2 + 8t(t^2-9)x - 3(t^2+3)^2$</a>, which contains <a href=\"example.html?id=beauville-picard\">Beauville's curve</a>.",
       "verified": "Recomputed on this site with ceresa_check.py: $G=C_3$, signature $[0;3,3,3,3,3]$: $A=2$ and $B=0$, so (B) applies and (A) does not.",
       "parameters": [
         "a",
@@ -844,9 +849,11 @@ window.CERESA_EXAMPLES = {
       "type": "family",
       "dimension": 1,
       "name": "A family of Picard curves over $\\mathbb{Q}$ with torsion Ceresa cycle",
-      "equation": "y^3 = x^4 - 12x^2 + t\\,x - 12",
+      "equation": "y^3 = x^4 - 6(t^2+3)\\,x^2 + 8t(t^2-9)\\,x - 3(t^2+3)^2",
+      "model": "The parameter satisfies $t \\ne \\pm 1$. The members are exactly the Picard curves $y^3 = x^4+ax^2+bx+c$ with $a^2+12c = 0$: this locus is determined by the ratio $a^3/b^2$, which is $-\\frac{27(t^2+3)^3}{8t^2(t^2-9)^2}$ here and takes every value, and the value $-\\frac{27}{8}$ of the singular curves only for $t = \\pm 1, \\infty$. A general member occurs for six values of $t$. A simpler equation is $y^3 = x^4 - 12x^2 + sx - 12$, $s^2 \\ne 512$, which gives all the members except <a href=\"example.html?id=beauville-picard\">$y^3 = x^4 + x$</a>, its limit for $s \\to \\infty$; the two are related by $s^2 = \\frac{512\\,t^2(t^2-9)^2}{(t^2+3)^3}$ (computed on this site).",
+      "limits": [],
       "jacobian": {
-        "text": "For the general member $J$ is simple. Checked on this site: for $t = 1$ the characteristic polynomial of Frobenius at $7$ is irreducible, and no ratio of two of its roots is a root of unity other than $1$, so already the reduction modulo $7$ is geometrically simple."
+        "text": "For the general member $J$ is simple. Checked on this site: for the member $y^3 = x^4 - 12x^2 + x - 12$ the characteristic polynomial of Frobenius at $7$ is irreducible, and no ratio of two of its roots is a root of unity other than $1$, so already the reduction modulo $7$ is geometrically simple."
       },
       "genus": 3,
       "gap": [
@@ -874,7 +881,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
-      "verified": "Checked on this site: here $a=c=-12$ and $b=t$, so $P_f = (0,\\ 13824-27t^2)$. A point with $x=0$ on $y^2=4x^3+k$ is a 3-torsion point.",
+      "verified": "Checked on this site: here $a = -6(t^2+3)$, $b = 8t(t^2-9)$ and $c = -3(t^2+3)^2$, so $a^2+12c = 0$ and $P_f = \\bigl(0,\\ 46656(t^2-1)^2\\bigr)$; the discriminant is $-80621568\\,(t^2-1)^4$. A point with $x=0$ on $y^2=4x^3+k$ is a 3-torsion point.",
       "parent": {
         "id": "picard-family",
         "relation": "Members of"
