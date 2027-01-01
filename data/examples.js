@@ -211,7 +211,7 @@ window.CERESA_EXAMPLES = {
           "status": "griffiths",
           "credit": "D. Lilienfeldt and A. Shnidman",
           "year": "2022",
-          "text": "Earlier, as the cyclic Fermat quotient $D^{12}$, the cycle was shown to be torsion in the {{griffiths-group|Griffiths group}} [LiSh22]."
+          "text": "Earlier, as the cyclic Fermat quotient $D^{12}$, the cycle was shown to be torsion in the Griffiths group [LiSh22]."
         }
       ]
     },
@@ -357,7 +357,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "These are Picard curves, so the cycle is torsion in the {{griffiths-group|Griffiths group}}. In the Chow group, the motive that controls the cycle is the $\\mathfrak{h}^1$ of an elliptic curve, which turns the question into one about a point.",
+      "proof": "These are Picard curves, so the cycle is torsion in the Griffiths group. In the Chow group, the motive that controls the cycle is the $\\mathfrak{h}^1$ of an elliptic curve, which turns the question into one about a point.",
       "methods": [
         "Bielliptic cover",
         "Chow motives",
@@ -482,7 +482,7 @@ window.CERESA_EXAMPLES = {
       ],
       "credit": "C. Qiu and W. Zhang",
       "year": "2022",
-      "notes": "[QZ24, §4.1.3]. It is also a geometric component of the {{shimura-curve|Shimura curve}} $Y_0^{54}(1)$ of [Q, §3.1], for the quaternion algebra over $\\mathbb{Q}$ ramified at $2$ and $3$ (see the second proof). Its Jacobian is isogenous over $\\overline{\\mathbb{Q}}$ to $E^4$, with $E$ the elliptic curve 54.a (without CM): for the model above, $\\#C(\\mathbb{F}_p) = p + 1 - 4a_p(54.2.\\mathrm{a.a})$ for all $21$ primes $p \\equiv 1 \\pmod 3$ below $200$ (checked on this site).",
+      "notes": "[QZ24, §4.1.3]. It is also a geometric component of the Shimura curve $Y_0^{54}(1)$ of [Q, §3.1], for the quaternion algebra over $\\mathbb{Q}$ ramified at $2$ and $3$ (see the second proof). Its Jacobian is isogenous over $\\overline{\\mathbb{Q}}$ to $E^4$, with $E$ the elliptic curve 54.a (without CM): for the model above, $\\#C(\\mathbb{F}_p) = p + 1 - 4a_p(54.2.\\mathrm{a.a})$ for all $21$ primes $p \\equiv 1 \\pmod 3$ below $200$ (checked on this site).",
       "references": [
         "QZ24",
         "Q"
@@ -1237,7 +1237,7 @@ window.CERESA_EXAMPLES = {
         "source": "[BDDS26, Theorem 3]"
       },
       "chowLocus": "So the locus is empty.",
-      "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.9], so the cycle is torsion in the {{griffiths-group|Griffiths group}} assuming the Hodge conjecture.",
+      "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.9], so the cycle is torsion in the Griffiths group assuming the Hodge conjecture.",
       "methods": [
         "Invariant holomorphic 3-forms on $J_C$",
         "Relative canonical shadow"
@@ -1381,7 +1381,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The automorphism group contains the dihedral group of the $D_9$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
       },
-      "proof": "It is a member of the $D_9$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
+      "proof": "It is a member of the $D_9$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the Griffiths group, assuming the Hodge conjecture.",
       "methods": [
         "Specialisation of a family"
       ],
@@ -1434,7 +1434,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The automorphism group contains the dihedral group of the $D_{12}$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
       },
-      "proof": "It is a member of the $D_{12}$ family, which satisfies criterion (B) [LS24, Example 3.9]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
+      "proof": "It is a member of the $D_{12}$ family, which satisfies criterion (B) [LS24, Example 3.9]. So the cycle is torsion in the Griffiths group, assuming the Hodge conjecture.",
       "methods": [
         "Specialisation of a family"
       ],
@@ -1482,7 +1482,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "The automorphism group contains the dihedral group of the $D_{15}$ family, and the argument for that family (an automorphism whose eigenvalues on $H^0(C,\\Omega^1)$ do not form a geometric progression) applies to every smooth member."
       },
-      "proof": "It is a member of the $D_{15}$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
+      "proof": "It is a member of the $D_{15}$ family, which satisfies criterion (B) [LS24, Example 3.10]. So the cycle is torsion in the Griffiths group, assuming the Hodge conjecture.",
       "methods": [
         "Specialisation of a family"
       ],
@@ -1501,7 +1501,7 @@ window.CERESA_EXAMPLES = {
       "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
-      "name": "The {{shimura-curve|Shimura curve}} $X_0^{210}(1)$",
+      "name": "The Shimura curve $X_0^{210}(1)$",
       "description": "Shimura curve of discriminant $210 = 2\\cdot3\\cdot5\\cdot7$ and level 1",
       "genus": 5,
       "gap": [
@@ -1554,7 +1554,7 @@ window.CERESA_EXAMPLES = {
       "added": "2026-12-06",
       "type": "curve",
       "dimension": 0,
-      "name": "The {{shimura-curve|Shimura curve}} $X_0^{330}(1)$",
+      "name": "The Shimura curve $X_0^{330}(1)$",
       "description": "Shimura curve of discriminant $330 = 2\\cdot3\\cdot5\\cdot11$ and level 1",
       "genus": 5,
       "gap": [
@@ -1896,7 +1896,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
       },
-      "proof": "It is the member $t = 2$ of the <a href=\"example.html?id=ls-d5\">one-parameter family with $D_5$ symmetry</a> (see the relations below), for which criterion (B) applies and the case of the Hodge conjecture it needs is known [LS24, Example 3.8]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, unconditionally.",
+      "proof": "It is the member $t = 2$ of the <a href=\"example.html?id=ls-d5\">one-parameter family with $D_5$ symmetry</a> (see the relations below), for which criterion (B) applies and the case of the Hodge conjecture it needs is known [LS24, Example 3.8]. So the cycle is torsion in the Griffiths group, unconditionally.",
       "proofs": [
         {
           "criterion": "Quotient of the genus 8 curve",
@@ -1904,7 +1904,7 @@ window.CERESA_EXAMPLES = {
           "conjecture": "Hodge conjecture",
           "credit": "",
           "year": "",
-          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
+          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the Griffiths group, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
         }
       ],
       "methods": [
@@ -1965,7 +1965,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
       },
-      "proof": "It is a member of the <a href=\"example.html?id=ls-trigonal-g4\">three-parameter family of cyclic trigonal curves</a> (see the relations below), for which criterion (B) applies [LS24, Example 3.5]. So the cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture.",
+      "proof": "It is a member of the <a href=\"example.html?id=ls-trigonal-g4\">three-parameter family of cyclic trigonal curves</a> (see the relations below), for which criterion (B) applies [LS24, Example 3.5]. So the cycle is torsion in the Griffiths group, assuming the Hodge conjecture.",
       "proofs": [
         {
           "criterion": "Quotient of the genus 8 curve",
@@ -1973,7 +1973,7 @@ window.CERESA_EXAMPLES = {
           "conjecture": "Hodge conjecture",
           "credit": "",
           "year": "",
-          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
+          "text": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the Griffiths group, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>)."
         }
       ],
       "methods": [
@@ -2030,7 +2030,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical model in $\\mathbb{P}^3$ lies on exactly one quadric; a hyperelliptic curve of genus $4$ would lie on three. Computed numerically on this site from the invariant differentials of the genus 8 curve (the $10$ products of $4$ invariant forms have rank $9$; the next singular value is below $10^{-15}$)."
       },
-      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
+      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d15-60\">the genus 8 curve with automorphism group $S_3 \\times D_5$</a> is torsion in the Griffiths group, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
         "Pushforward along a quotient map"
       ],
@@ -2082,7 +2082,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Its canonical image is the smooth plane quartic above, and lies on no conic (the $6$ products of the $3$ invariant differentials are linearly independent). Computed numerically on this site."
       },
-      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d9-72\">the genus 6 curve with automorphism group $[72,15]$</a> is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
+      "proof": "The Ceresa cycle of <a href=\"example.html?id=ls-d9-72\">the genus 6 curve with automorphism group $[72,15]$</a> is torsion in the Griffiths group, assuming the Hodge conjecture, and vanishing passes to the quotient by pushforward (see <a href=\"criteria.html#quotients\">Quotients</a>).",
       "methods": [
         "Pushforward along a quotient map",
         "Specialisation of a family"
@@ -2114,7 +2114,7 @@ window.CERESA_EXAMPLES = {
           "conjecture": "Hodge conjecture",
           "credit": "J. Laga and A. Shnidman",
           "year": "2024",
-          "text": "It is the member $u = 2\\sqrt{-2}$ of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a> (see the relations below), whose Ceresa cycle is torsion in the {{griffiths-group|Griffiths group}}, assuming the Hodge conjecture [LS24, Theorem 3.11]."
+          "text": "It is the member $u = 2\\sqrt{-2}$ of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a> (see the relations below), whose Ceresa cycle is torsion in the Griffiths group, assuming the Hodge conjecture [LS24, Theorem 3.11]."
         }
       ]
     },
