@@ -59,7 +59,7 @@ Open `data/examples.js` and copy an existing entry. The top of that file explain
   "group": "C_9",              // symbol in TeX; leave out to show the GAP id
   "status": "chow",            // "chow", "griffiths" or "conditional" (then add "conjecture")
   "criterion": "Qiu–Zhang",
-  "jacobian": { "decomposition": "J \\sim E_0 \\times E_1^2", "text": "What the factors are." },   // when known
+  "jacobian": { "decomposition": "J_C \\sim E_0 \\times E_1^2", "text": "What the factors are." },   // when known
   "nonhyp": { "proved": true, "how": "Smooth plane quartic." },
   "proof": "How it is proved.",
   "methods": ["Method one", "Method two"],

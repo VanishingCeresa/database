@@ -37,8 +37,8 @@
 //               but not one that obviously follows from another (e.g. Qiu–Zhang implies Laga–Shnidman (A)).
 //               Two entries for the same curve should be merged into one entry, with relations and proofs.
 //   nonhyp      { proved: true, how: "why the curve is not hyperelliptic" }
-//   jacobian    when known: { decomposition, text }. decomposition is TeX without the $ signs, e.g. "J \\sim E^7", up to isogeny
-//               over the algebraic closure (leave it out if J is simple or only its endomorphisms are known); text explains the
+//   jacobian    when known: { decomposition, text }. decomposition is TeX without the $ signs, e.g. "J_C \\sim E^7", up to isogeny
+//               over the algebraic closure (leave it out if J_C is simple or only its endomorphisms are known); text explains the
 //               factors. For a family, that of the general member
 //   locus       for a family: { group, statement, source } saying exactly which members are torsion (or that none are)
 //   chowLocus   for a family known only in the Griffiths group ("griffiths" or "conditional"): what is known about the members
@@ -55,7 +55,7 @@
 // existing labels do not change.
 // To override it for one example, add  "label": "..."  to that example.
 //
-// Notation, the same on every page: C is the curve of the page and J its Jacobian; \widetilde{C} is a curve that covers C; t is the
+// Notation, the same on every page: C is the curve of the page and J_C its Jacobian; \widetilde{C} is a curve that covers C; t is the
 // parameter of a one-parameter family (u when t is already used for a family covering it); \zeta_n = e^{2\pi i/n}; signatures are
 // written [0;2,3,12]; a group without a symbol is written by its GAP id [n,k]; \cong is isomorphism and \sim isogeny.
 //
@@ -72,7 +72,7 @@ window.CERESA_EXAMPLES = {
       "name": "Beauville's {{picard-curve|Picard curve}}",
       "equation": "y^3 = x^4 + x",
       "jacobian": {
-        "text": "$J$ is simple, with complex multiplication by $\\mathbb{Q}(\\zeta_9)$. The automorphism $(x,y) \\mapsto (\\zeta_9^3x, \\zeta_9y)$ acts on $\\frac{dx}{y^2}, \\frac{dx}{y}, \\frac{x\\,dx}{y^2}$ by $\\zeta_9, \\zeta_9^2, \\zeta_9^4$, and the CM type $\\{1,2,4\\}$ is not induced from a proper subfield."
+        "text": "$J_C$ is simple, with complex multiplication by $\\mathbb{Q}(\\zeta_9)$. The automorphism $(x,y) \\mapsto (\\zeta_9^3x, \\zeta_9y)$ acts on $\\frac{dx}{y^2}, \\frac{dx}{y}, \\frac{x\\,dx}{y^2}$ by $\\zeta_9, \\zeta_9^2, \\zeta_9^4$, and the CM type $\\{1,2,4\\}$ is not induced from a proper subfield."
       },
       "genus": 3,
       "gap": [
@@ -91,9 +91,9 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "Beauville showed that the image under the complex {{abel-jacobi|Abel–Jacobi map}} is torsion, and Beauville–Schoen proved that the cycle is torsion modulo {{algebraic-equivalence|algebraic equivalence}}. Torsion in the {{chow-group|Chow group}} follows from Laga–Shnidman's criterion (A), since $H^3(J)^{\\mathrm{Aut}(C)} = 0$.",
+      "proof": "Beauville showed that the image under the complex {{abel-jacobi|Abel–Jacobi map}} is torsion, and Beauville–Schoen proved that the cycle is torsion modulo {{algebraic-equivalence|algebraic equivalence}}. Torsion in the {{chow-group|Chow group}} follows from Laga–Shnidman's criterion (A), since $H^3(J_C)^{\\mathrm{Aut}(C)} = 0$.",
       "methods": [
-        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J)$",
+        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$",
         "Abel–Jacobi map"
       ],
       "credit": "A. Beauville; A. Beauville and C. Schoen; J. Laga and A. Shnidman",
@@ -136,7 +136,7 @@ window.CERESA_EXAMPLES = {
       "name": "The curve $y^4 = x^3 - 1$",
       "equation": "y^4 = x^3 - 1",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E_1^2",
+        "decomposition": "J_C \\sim E_0 \\times E_1^2",
         "text": "Here $E_0 : u^2 = x^3 - 1$ (with $u = y^2$) has $j = 0$ and $E_1$ has $j = 1728$. The automorphism $(x,y) \\mapsto (\\zeta_{12}^4x, \\zeta_{12}^3y)$ acts on the two other differentials $\\frac{dx}{y^3}, \\frac{x\\,dx}{y^3}$ by $\\zeta_{12}^7, \\zeta_{12}^{11}$, a CM type induced from $\\mathbb{Q}(i)$."
       },
       "genus": 3,
@@ -224,7 +224,7 @@ window.CERESA_EXAMPLES = {
       "equation": "3x^4 - 2x^3y - 4x^3z + x^2y^2 - 4x^2yz + 2x^2z^2 - xy^3 - 4xyz^2 - 4xz^3 + 2y^2z^2 - 2yz^3 + 4z^4 = 0",
       "model": "Computed on this site, starting from Brock's model $1 + 7xy + 21x^2y^2 + 35x^3y^3 + 28x^4y^4 + 2x^7 + 2y^7 = 0$ of the <a href=\"example.html?id=fricke-macbeath\">Fricke–Macbeath curve</a>. All involutions of $\\mathrm{PSL}_2(\\mathbb{F}_8)$ are conjugate, so the quotient may be taken by the swap $(x,y) \\mapsto (y,x)$. In $s = x + y$, $p = xy$ the quotient is the plane curve of degree $7$ $$1 + 7p + 21p^2 + 35p^3 + 28p^4 + 2(s^7 - 7s^5p + 14s^3p^2 - 7sp^3) = 0.$$ The holomorphic forms on the Fricke–Macbeath curve are $Q\\,dx/F_y$ with $Q$ an adjoint polynomial of degree $\\le 5$ (vanishing at the $14$ nodes); since the swap maps $dx/F_y$ to $-dx/F_y$, the invariant forms are those with $Q(y,x) = -Q(x,y)$, a space of dimension $3$ with basis $(x - y)A$, $(x - y)B$, $(x - y)C$, where $A = 1 + 3p + 4p^2$, $B = s + ps + 2(s^4 - 3s^2p + p^2)$, $C = s^2 - p - s^3 + 2sp + 2p(s^2 - p)$. So $(A : B : C)$ is the canonical map of the quotient, and the quartic above, in the coordinates $x, y, z$ of $\\mathbb{P}^2$, is the relation satisfied by $x = A$, $y = B$, $z = C$; checked with SymPy that it vanishes identically on the degree $7$ model. No conic passes through the image, so the quotient is not hyperelliptic and the quartic is its canonical model.",
       "jacobian": {
-        "decomposition": "J \\sim E^3",
+        "decomposition": "J_C \\sim E^3",
         "text": "Here $E : y^2 = x^3 - x^2 - 2x + 1$, with $j = 1792$, conductor $196$ and no complex multiplication. The three elliptic quotients of $C$ by its involutions have this $j$-invariant [ELS24]."
       },
       "genus": 3,
@@ -281,7 +281,7 @@ window.CERESA_EXAMPLES = {
       "name": "{{picard-curve|Picard curves}}",
       "equation": "y^3 = x^4 + a x^2 + b x + c",
       "jacobian": {
-        "text": "For the general member $J$ is simple, with $\\mathrm{End}^0(J) = \\mathbb{Q}(\\zeta_3)$. Already Beauville's curve $y^3 = x^4 + x$ has a simple Jacobian. Special members can have a decomposable Jacobian, such as the <a href=\"example.html?id=bielliptic-picard\">bielliptic Picard curves</a>."
+        "text": "For the general member $J_C$ is simple, with $\\mathrm{End}^0(J_C) = \\mathbb{Q}(\\zeta_3)$. Already Beauville's curve $y^3 = x^4 + x$ has a simple Jacobian. Special members can have a decomposable Jacobian, such as the <a href=\"example.html?id=bielliptic-picard\">bielliptic Picard curves</a>."
       },
       "genus": 3,
       "gap": [
@@ -302,9 +302,9 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
       },
-      "proof": "Criterion (B) applies because $H^0(J,\\Omega^3)^{\\mathrm{Aut}(C)} = 0$, and the case of the {{hodge-conjecture|Hodge conjecture}} it needs was proved by Schoen, so the result is unconditional. For a general Picard curve the cycle is not torsion in the {{chow-group|Chow group}}.",
+      "proof": "Criterion (B) applies because $H^0(J_C,\\Omega^3)^{\\mathrm{Aut}(C)} = 0$, and the case of the {{hodge-conjecture|Hodge conjecture}} it needs was proved by Schoen, so the result is unconditional. For a general Picard curve the cycle is not torsion in the {{chow-group|Chow group}}.",
       "methods": [
-        "Invariant holomorphic 3-forms on $J$",
+        "Invariant holomorphic 3-forms on $J_C$",
         "A known case of the Hodge conjecture"
       ],
       "credit": "J. Laga and A. Shnidman",
@@ -326,7 +326,7 @@ window.CERESA_EXAMPLES = {
         "b",
         "c"
       ],
-      "notA": "The automorphism $\\sigma: y \\mapsto \\zeta_3 y$ acts on the basis $\\frac{dx}{y^2}, \\frac{x\\,dx}{y^2}, \\frac{dx}{y}$ of $H^0(C,\\Omega^1)$ by $\\zeta_3^{-2}, \\zeta_3^{-2}, \\zeta_3^{-1}$. Since $\\zeta_3^{-2}\\cdot\\zeta_3^{-2} = \\zeta_3^{-1}$, the class $\\frac{dx}{y^2} \\wedge \\frac{x\\,dx}{y^2} \\otimes \\overline{\\frac{dx}{y}}$ and its complex conjugate are invariant in $H^3(J)$: they have Hodge types $(2,1)$ and $(1,2)$, so $A = 2$, while there is no invariant of type $[0;3,0]$, so $B = 0$."
+      "notA": "The automorphism $\\sigma: y \\mapsto \\zeta_3 y$ acts on the basis $\\frac{dx}{y^2}, \\frac{x\\,dx}{y^2}, \\frac{dx}{y}$ of $H^0(C,\\Omega^1)$ by $\\zeta_3^{-2}, \\zeta_3^{-2}, \\zeta_3^{-1}$. Since $\\zeta_3^{-2}\\cdot\\zeta_3^{-2} = \\zeta_3^{-1}$, the class $\\frac{dx}{y^2} \\wedge \\frac{x\\,dx}{y^2} \\otimes \\overline{\\frac{dx}{y}}$ and its complex conjugate are invariant in $H^3(J_C)$: they have Hodge types $(2,1)$ and $(1,2)$, so $A = 2$, while there is no invariant of type $[0;3,0]$, so $B = 0$."
     },
     {
       "id": "bielliptic-picard",
@@ -336,7 +336,7 @@ window.CERESA_EXAMPLES = {
       "name": "{{bielliptic|Bielliptic}} Picard curves",
       "equation": "y^3 = x^4 + 2t\\,x^2 + 1",
       "jacobian": {
-        "decomposition": "J \\sim E \\times A",
+        "decomposition": "J_C \\sim E \\times A",
         "text": "Here $E$ is the quotient of $C$ by $x \\mapsto -x$, with equation $y^3 = u^2 + 2tu + 1$ and $j(E) = 0$, and $A$ is the Prym variety of $C \\to E$, an abelian surface whose geometric endomorphism algebra contains the quaternion algebra of discriminant $6$; for the general member $A$ is simple [LS23, §3]."
       },
       "genus": 3,
@@ -397,7 +397,7 @@ window.CERESA_EXAMPLES = {
       "name": "Bring's curve",
       "equation": "\\textstyle\\sum_{i=0}^{4} x_i = \\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} x_i^3 = 0 \\quad \\subset \\mathbb{P}^4",
       "jacobian": {
-        "decomposition": "J \\sim E^4",
+        "decomposition": "J_C \\sim E^4",
         "text": "Here $j(E) = -\\frac{25}{2}$, and $E$ has no complex multiplication. $H^0(C,\\Omega^1)$ is an irreducible representation of $S_5$ defined over $\\mathbb{Q}$, which gives a fourth power; $j(E)$ was checked on this site by comparing the numbers of points modulo several primes."
       },
       "genus": 4,
@@ -455,7 +455,7 @@ window.CERESA_EXAMPLES = {
       "name": "A cyclic trigonal curve of genus 4",
       "equation": "y^3 = (x^3 - 1)^2 (x^3 + 1)",
       "jacobian": {
-        "decomposition": "J \\sim E^4",
+        "decomposition": "J_C \\sim E^4",
         "text": "Here $E$ is the elliptic curve 54.a, with $j = \\frac{9261}{8}$ and no complex multiplication. It is the case $t = -1$ of the decomposition for the <a href=\"example.html?id=family-g4\">one-parameter family with $S_3 \\times S_3$ symmetry</a>, where the two elliptic curves coincide."
       },
       "genus": 4,
@@ -544,7 +544,7 @@ window.CERESA_EXAMPLES = {
       "seed": true,
       "equation": "y^3 = (x^3+t)^2\\,(t x^3 - 1)",
       "jacobian": {
-        "decomposition": "J \\sim E_1^2 \\times E_2^2",
+        "decomposition": "J_C \\sim E_1^2 \\times E_2^2",
         "text": "Here $j(E_1) = \\frac{27(8t^2-1)^3}{t^2(t^2+1)^3}$ and $j(E_2) = \\frac{27t^2(8-t^2)^3}{(t^2+1)^3}$, that is, $E_2$ is $E_1$ with $1/t$ in place of $t$. In the model $(X^3-1)(Y^3-1) = \\mu$ of the notes, the quotients by $(X,Y) \\mapsto (\\zeta_3X, \\zeta_3^{\\mp1}Y)$ are two curves of genus $2$ whose Jacobians are isogenous to $E_1^2$ and $E_2^2$. Computed on this site, and checked against the numbers of points modulo several primes."
       },
       "verified": "Recomputed on this site with ceresa_check.py: $G=S_3\\times S_3$, signature $[0;2,2,2,3]$: $A=0$, and non-hyperelliptic.",
@@ -615,8 +615,8 @@ window.CERESA_EXAMPLES = {
       "equation": "x_0^2 + x_1^2 + x_2^2 + x_3^2 + x_4^2 = 0, \\quad x_0^2 + \\zeta_5\\,x_1^2 + \\zeta_5^2x_2^2 + \\zeta_5^3x_3^2 + \\zeta_5^4x_4^2 = 0, \\quad \\zeta_5^4x_0^2 + \\zeta_5^3x_1^2 + \\zeta_5^2x_2^2 + \\zeta_5\\,x_3^2 + x_4^2 = 0 \\quad \\subset \\mathbb{P}^4",
       "model": "Here $\\zeta_5 = e^{2\\pi i/5}$. Wiman's model, as given in [Swi16, §4.3, Genus 5, Locus 2], where the automorphism group is generated by $(x_0, \\dots, x_4) \\mapsto (-x_3, x_2, x_1, -x_0, -x_4)$ and $(x_0, \\dots, x_4) \\mapsto (-x_0, x_4, -x_3, x_2, -x_1)$; the sign changes of the coordinates form the normal subgroup $C_2^4$. The quadrics are $\\sum_k \\zeta_5^{mk} x_k^2$ for $m = 0, 1, -1$, so $C$ is the <a href=\"example.html?id=humbert\">Humbert curve</a> $x_k^2 = \\zeta_5^{2k}U + \\zeta_5^{-2k}V$, and $C \\to C/C_2^4 \\cong \\mathbb{P}^1$ is branched over $U/V = -\\zeta_5^k$, the vertices of a regular pentagon, whose symmetry group $D_5$ lifts to $C$. Since the fifth roots of unity form a divisor defined over $\\mathbb{Q}$, the curve is defined over $\\mathbb{Q}$. A model over $\\mathbb{Q}$: write $X = X_0 + X_1t + X_2t^2 + X_3t^3 + X_4t^4$ in $\\mathbb{Q}[t]/(t^5 - 1)$ and ask that $X^2$ have no terms in $t^2, t^3, t^4$, that is, $X_1^2 + 2X_0X_2 + 2X_3X_4 = X_4^2 + 2X_0X_3 + 2X_1X_2 = X_2^2 + 2X_0X_4 + 2X_1X_3 = 0$. Checked on this site with SymPy: this model is smooth, and $x_k = \\zeta_5^k \\sum_j X_j \\zeta_5^{jk}$ carries the ideal of Wiman's model onto it; the two maps above preserve Wiman's ideal.",
       "jacobian": {
-        "decomposition": "J \\sim E^5",
-        "text": "Here $j(E) = 2048$. As for every <a href=\"example.html?id=humbert\">Humbert curve</a>, $J$ is isogenous to the product of the five elliptic curves branched over four of the five branch points; these are the vertices of a regular pentagon, so the five curves are isomorphic."
+        "decomposition": "J_C \\sim E^5",
+        "text": "Here $j(E) = 2048$. As for every <a href=\"example.html?id=humbert\">Humbert curve</a>, $J_C$ is isogenous to the product of the five elliptic curves branched over four of the five branch points; these are the vertices of a regular pentagon, so the five curves are isomorphic."
       },
       "relations": [
         {
@@ -683,8 +683,8 @@ window.CERESA_EXAMPLES = {
       "equation": "x_0x_3 = x_1^2 - x_2^2, \\quad x_1^2 + x_2^2 = x_4^2, \\quad x_3^2 + 2x_4^2 = 3x_0^2 \\quad \\subset \\mathbb{P}^4",
       "model": "Canonical model computed on this site with PARI/GP. With the newforms $f_{72}$, $f_{36}$, $f_{24}$ of levels $72$, $36$, $24$ (LMFDB 72.2.a.a, 36.2.a.a, 24.2.a.a), the coordinates are the basis $x_0 = f_{72}(q)$, $x_1 = f_{36}(q)$, $x_2 = 2f_{36}(q^2)$, $x_3 = f_{24}(q) - 3f_{24}(q^3)$, $x_4 = f_{24}(q) + 3f_{24}(q^3)$ of $S_2(\\Gamma_0(72))$, and the three quadrics are the relations among them, checked to precision $q^{400}$, beyond the Sturm bound. A complete intersection of three quadrics in $\\mathbb{P}^4$ has degree $8 = 2g-2$, so this is the whole canonical curve. Over $\\mathbb{Q}(\\sqrt{-3})$, with $u, v = x_3 \\pm \\sqrt{-3}\\,x_0$, the equations become diagonal: $u^2 - v^2 = 4\\sqrt{-3}\\,(x_1^2 - x_2^2)$, $x_1^2 + x_2^2 = x_4^2$, $u^2 + v^2 + 4x_4^2 = 0$, so $X_0(72)$ is a Humbert curve. The modular curve $X_H(48)$: computed on this site in the same way from the basis of $S_2(\\Gamma_H)$ with integer $q$-expansions $x_0 = q - q^3 - 2q^5 + q^9 + 4q^{11} + \\cdots$, $x_1 = x_0(q^2)$, $x_2 = q + q^3 - 2q^5 + q^9 - 4q^{11} + \\cdots$, $x_3 = 2q - 6q^9 - 4q^{13} + \\cdots$, $x_4 = -6q^3 + 12q^7 + \\cdots$ (precision $q^{900}$), its canonical model is $x_2^2 = x_0^2 + 4x_1^2$, $x_3x_4 = -12x_1^2$, $x_4^2 - 3x_3^2 = -12x_0^2 - 24x_1^2$. It is also a Humbert curve, and its five branch points are Möbius-equivalent to those of $X_0(72)$ (the $j$-invariants of the five elliptic quotients are $0, 0, 2048/3, 2048/3, 2048/3$ for both), so the two curves are isomorphic over $\\mathbb{C}$. Whether they are isomorphic over $\\mathbb{Q}$ is not checked here.",
       "jacobian": {
-        "decomposition": "J \\sim E^3 \\times E_0^2",
-        "text": "Over $\\mathbb{Q}$, $J$ is isogenous to $E_{24}^2 \\times E_{36}^2 \\times E_{72}$, with $E_N$ the elliptic curve $N$.a. Over $\\overline{\\mathbb{Q}}$ the curve $E_{72}$ is isogenous to $E = E_{24}$, since the two are quadratic twists up to isogeny, and $E_0 = E_{36}$ has $j = 0$."
+        "decomposition": "J_C \\sim E^3 \\times E_0^2",
+        "text": "Over $\\mathbb{Q}$, $J_C$ is isogenous to $E_{24}^2 \\times E_{36}^2 \\times E_{72}$, with $E_N$ the elliptic curve $N$.a. Over $\\overline{\\mathbb{Q}}$ the curve $E_{72}$ is isogenous to $E = E_{24}$, since the two are quadratic twists up to isogeny, and $E_0 = E_{36}$ has $j = 0$."
       },
       "relations": [
         {
@@ -747,7 +747,7 @@ window.CERESA_EXAMPLES = {
       ],
       "model": "Computed on this site. A curve of genus $5$ with an action of $C_2^2 \\wr C_2$ is a <a href=\"example.html?id=humbert\">Humbert curve</a> for the base group $C_2^4$, so it is $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, and $C \\to C/C_2^4 \\cong \\mathbb{P}^1$ is branched over the $5$ zeros of the $\\ell_k$. The remaining involution acts on $\\mathbb{P}^1$ preserving these $5$ points, so it fixes one of them and swaps the other two pairs; moving its fixed points to $0$ and $\\infty$, the branch points are $0, \\pm 1, \\pm t$, and $\\ell_0 = U$, $\\ell_{1,2} = U \\mp V$, $\\ell_{3,4} = U \\mp sV$ give the equations above. Conversely, for every $t$ with $t^2 \\neq 0, 1$ the involution $x_1 \\leftrightarrow x_2$, $x_3 \\leftrightarrow x_4$ together with the sign changes of the coordinates generates $(C_2^5/\\langle -1 \\rangle) \\rtimes C_2 \\cong C_2^2 \\wr C_2$: as a module over the swap, $C_2^5/\\langle -1 \\rangle$ is the sum of two regular representations. The parameters $t$, $-t$, $1/t$, $-1/t$ give isomorphic curves. Members with more symmetric branch points have a larger automorphism group. The family is closed in $\\mathcal{M}_5$: a smooth limit keeps the action of $C_2^2 \\wr C_2$, so by the first part of this argument it is again a member.",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E_1^2 \\times E_2^2",
+        "decomposition": "J_C \\sim E_0 \\times E_1^2 \\times E_2^2",
         "text": "Here $E_0, E_1, E_2$ are the double covers of $\\mathbb{P}^1$ branched at $\\{\\pm1, \\pm t\\}$, $\\{0, 1, \\pm t\\}$ and $\\{0, \\pm1, t\\}$, with $$j(E_0) = \\frac{16(t^4+14t^2+1)^3}{t^2(t^2-1)^4}, \\qquad j(E_1) = \\frac{64(t^2+3)^3}{(t^2-1)^2}, \\qquad j(E_2) = \\frac{64(3t^2+1)^3}{t^2(t^2-1)^2}.$$ It is the decomposition of a <a href=\"example.html?id=humbert\">Humbert curve</a>, for the branch points $0, \\pm1, \\pm t$."
       },
       "relations": [
@@ -768,7 +768,7 @@ window.CERESA_EXAMPLES = {
       "equation": "1 + 7xy + 21x^2y^2 + 35x^3y^3 + 28x^4y^4 + 2x^7 + 2y^7 = 0",
       "model": "Model attributed to Brock in [TV18, p. 119].",
       "jacobian": {
-        "decomposition": "J \\sim E^7",
+        "decomposition": "J_C \\sim E^7",
         "text": "$E : y^2 = x^3 - x^2 - 2x + 1$, with no complex multiplication."
       },
       "genus": 7,
@@ -814,7 +814,7 @@ window.CERESA_EXAMPLES = {
       "name": "A cyclic fourfold cover of genus 9",
       "equation": "y^4 = \\bigl(x^4 + 2\\sqrt{-3}\\,x^2 + 1\\bigr)\\,\\bigl(x(x^4-1)\\bigr)^2",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E_1^2 \\times E^6",
+        "decomposition": "J_C \\sim E_0 \\times E_1^2 \\times E^6",
         "text": "Here $j(E_0) = 0$, $j(E_1) = 1728$ and $j(E) = -2848 + 544\\sqrt{-3}$; $E$ has no complex multiplication and is $2$-isogenous to its conjugate. $E_0$ is the quotient $y^2 = x^4 + 2\\sqrt{-3}\\,x^2 + 1$. The complement is decomposed by the group $C_2^2$ of automorphisms lifting $x \\mapsto -x$ and $x \\mapsto 1/x$: the invariant part is $E_1^2$, which comes from the <a href=\"example.html?id=picard-48\">quotient $y^4 = x^3 - 1$</a>, and the parts of the three non-trivial characters are permuted by an automorphism of order $3$, each isogenous to $E^2$. Computed on this site."
       },
       "genus": 9,
@@ -833,7 +833,7 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "$|\\mathrm{Aut}(C)| = 192 > \\max\\{8(g+1),\\, 120\\} = 120$, so $C$ is not hyperelliptic by [QZ24, Lemma 3.1.1]."
       },
-      "proof": "The character of $G = \\mathrm{Aut}(C)$ on $V = H^0(C,\\Omega^1)$ is found by the Chevalley–Weil formula, and for $W = V \\oplus V^\\vee$ the trivial representation does not occur in $\\bigwedge^3 W$. So $H^3(J)^{G} = 0$ and Laga–Shnidman's criterion (A) applies. The curve was found by running the criterion over a database of curves with non-trivial automorphism group, of genus up to 48.",
+      "proof": "The character of $G = \\mathrm{Aut}(C)$ on $V = H^0(C,\\Omega^1)$ is found by the Chevalley–Weil formula, and for $W = V \\oplus V^\\vee$ the trivial representation does not occur in $\\bigwedge^3 W$. So $H^3(J_C)^{G} = 0$ and Laga–Shnidman's criterion (A) applies. The curve was found by running the criterion over a database of curves with non-trivial automorphism group, of genus up to 48.",
       "methods": [
         "Chevalley–Weil formula",
         "Invariants of $\\mathrm{Aut}(C)$ on $\\bigwedge^3 H^1(C)$",
@@ -859,7 +859,7 @@ window.CERESA_EXAMPLES = {
       "model": "The parameter satisfies $t \\ne \\pm 1$. The members are exactly the Picard curves $y^3 = x^4+ax^2+bx+c$ with $a^2+12c = 0$: this locus is determined by the ratio $a^3/b^2$, which is $-\\frac{27(t^2+3)^3}{8t^2(t^2-9)^2}$ here and takes every value, and the value $-\\frac{27}{8}$ of the singular curves only for $t = \\pm 1, \\infty$. A general member occurs for six values of $t$. A simpler equation is $y^3 = x^4 - 12x^2 + sx - 12$, $s^2 \\ne 512$, which gives all the members except <a href=\"example.html?id=beauville-picard\">$y^3 = x^4 + x$</a>, its limit for $s \\to \\infty$; the two are related by $s^2 = \\frac{512\\,t^2(t^2-9)^2}{(t^2+3)^3}$ (computed on this site).",
       "limits": [],
       "jacobian": {
-        "text": "For the general member $J$ is simple. Checked on this site: for the member $y^3 = x^4 - 12x^2 + x - 12$ the characteristic polynomial of Frobenius at $7$ is irreducible, and no ratio of two of its roots is a root of unity other than $1$, so already the reduction modulo $7$ is geometrically simple."
+        "text": "For the general member $J_C$ is simple. Checked on this site: for the member $y^3 = x^4 - 12x^2 + x - 12$ the characteristic polynomial of Frobenius at $7$ is irreducible, and no ratio of two of its roots is a root of unity other than $1$, so already the reduction modulo $7$ is geometrically simple."
       },
       "genus": 3,
       "gap": [
@@ -908,7 +908,7 @@ window.CERESA_EXAMPLES = {
       "name": "The bielliptic Picard curve with $t=3$",
       "equation": "y^3 = x^4 + 6x^2 + 1",
       "jacobian": {
-        "decomposition": "J \\sim E \\times A",
+        "decomposition": "J_C \\sim E \\times A",
         "text": "Here $E : y^3 = u^2 + 6u + 1$ has $j = 0$, and $A$ is an abelian surface whose geometric endomorphism algebra contains the quaternion algebra of discriminant $6$, as for every <a href=\"example.html?id=bielliptic-picard\">bielliptic Picard curve</a> [LS23, §3]."
       },
       "genus": 3,
@@ -987,7 +987,7 @@ window.CERESA_EXAMPLES = {
       "year": "2024",
       "model": "It is the canonical model of $\\widetilde{C}_t/\\tau$, where $\\widetilde{C}_t : y^9 = \\frac{x+1}{x-1}\\bigl(\\frac{x+t}{x-t}\\bigr)^3$ is the member of the <a href=\"example.html?id=ls-d9\">$D_9$ family</a> with parameter $t$, $\\tau(x,y) = (-x, y^{-1})$ and $u = \\frac{t-1}{t+1}$. Put $w = y(x-1)(x-t)$ and $Q = (x^2-1)(x^2-t^2)$, so that $w^9 = (x+1)(x-1)^8(x+t)^3(x-t)^6$ and $\\tau^*w = Q/w$. The forms $\\omega_j = A_j(x)\\frac{dx}{w^j}$ with $A_1 = 1$, $A_2 = (x-1)(x-t)$, $A_4 = (x-1)^3(x+t)(x-t)^2$ are holomorphic on $\\widetilde{C}_t$, and $$\\eta_j = \\omega_j + \\tau^*\\omega_j = \\Bigl(\\frac{A_j(x)}{w^j} - \\frac{A_j(-x)\\,w^j}{Q^j}\\Bigr)dx, \\qquad j = 1, 2, 4,$$ are a basis of $H^0(\\widetilde{C}_t/\\tau, \\Omega^1)$: they are $\\tau$-invariant, they are independent because they lie in different sums of eigenspaces of $\\mu_9$, and the quotient has genus $3$. In the coordinates $(X:Y:Z) = (\\eta_1:\\eta_2:\\eta_4)$ they satisfy $$Y^4 - XY^3 - uX^3Z - 3Y^2Z^2 + 2uXZ^3 + uYZ^3 + Z^4 = 0,$$ which is the equation above for $Z = 1$. This quartic is smooth, hence irreducible, so the canonical image is not a conic; it is the whole quartic, and $\\widetilde{C}_t/\\tau$ is isomorphic to it.",
       "jacobian": {
-        "text": "For the general member $J$ is simple, with real multiplication: $\\mathrm{End}^0(J) = \\mathbb{Q}(\\zeta_9 + \\zeta_9^{-1})$ [LS24, Remark 3.12]."
+        "text": "For the general member $J_C$ is simple, with real multiplication: $\\mathrm{End}^0(J_C) = \\mathbb{Q}(\\zeta_9 + \\zeta_9^{-1})$ [LS24, Remark 3.12]."
       },
       "verified": "The quartic relation between $\\eta_1, \\eta_2, \\eta_4$ was checked by exact computation with SymPy: after reduction by the equation for $w^9$, the coefficients of $1, w, \\dots, w^8$ are all zero as rational functions of $x$ and $t$. The quartic is singular only for $u = 0, \\pm 1$ (Gröbner bases in the three affine charts).",
       "notes": "The parameters $t \\ne 0, \\pm 1$ of the $D_9$ family correspond to $u \\ne 0, \\pm 1$: the excluded values $t = 0, 1, \\infty$ go to $u = -1, 0, 1$, and $t = -1$ goes to $u = \\infty$. Replacing $t$ by $1/t$ replaces $u$ by $-u$, and $(X:Y:Z) \\mapsto (-X:-Y:Z)$ is an isomorphism between the two quartics. The endomorphism algebra of the Jacobian of the general member is $\\mathbb{Q}(\\zeta_9 + \\zeta_9^{-1})$ [LS24, Remark 3.12]. A genus 4 analogue is mentioned in [LS24].",
@@ -998,7 +998,7 @@ window.CERESA_EXAMPLES = {
       "parameters": [
         "u"
       ],
-      "notA": "The automorphism group of the general member is trivial, so $H^3(J)^{\\mathrm{Aut}(C)} = H^3(J) = \\bigwedge^3 H^1(C)$, which has dimension $20$."
+      "notA": "The automorphism group of the general member is trivial, so $H^3(J_C)^{\\mathrm{Aut}(C)} = H^3(J_C) = \\bigwedge^3 H^1(C)$, which has dimension $20$."
     },
     {
       "id": "lefschetz-15",
@@ -1007,7 +1007,7 @@ window.CERESA_EXAMPLES = {
       "name": "The curve $y^3 = x^5 + 1$",
       "equation": "y^3 = x^5 + 1",
       "jacobian": {
-        "text": "$J$ is simple, with complex multiplication by $\\mathbb{Q}(\\zeta_{15})$. The automorphism $(x,y) \\mapsto (\\zeta_{15}^{-3}x, \\zeta_{15}^{-5}y)$ acts on $\\frac{x^2dx}{y^2}, \\frac{dx}{y}, \\frac{x\\,dx}{y^2}, \\frac{dx}{y^2}$ by $\\zeta_{15}, \\zeta_{15}^2, \\zeta_{15}^4, \\zeta_{15}^7$, and the CM type $\\{1,2,4,7\\}$ is not induced from a proper subfield."
+        "text": "$J_C$ is simple, with complex multiplication by $\\mathbb{Q}(\\zeta_{15})$. The automorphism $(x,y) \\mapsto (\\zeta_{15}^{-3}x, \\zeta_{15}^{-5}y)$ acts on $\\frac{x^2dx}{y^2}, \\frac{dx}{y}, \\frac{x\\,dx}{y^2}, \\frac{dx}{y^2}$ by $\\zeta_{15}, \\zeta_{15}^2, \\zeta_{15}^4, \\zeta_{15}^7$, and the CM type $\\{1,2,4,7\\}$ is not induced from a proper subfield."
       },
       "genus": 4,
       "gap": [
@@ -1026,9 +1026,9 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "It is the cyclic Fermat quotient $C^{15}_{1,5}$, which is not hyperelliptic by [LiSh22, Prop. 2.1]. Checked on this site: an automorphism acts on $H^0(C,\\Omega^1)$ with eigenvalues that do not form a geometric progression, which cannot happen on a hyperelliptic curve."
       },
-      "proof": "$H^3(J)^{\\mathrm{Aut}(C)} = 0$, so criterion (A) applies [LS24, Example 3.2]. Earlier, Lilienfeldt–Shnidman had shown that the image under the {{abel-jacobi|Abel–Jacobi map}} is torsion.",
+      "proof": "$H^3(J_C)^{\\mathrm{Aut}(C)} = 0$, so criterion (A) applies [LS24, Example 3.2]. Earlier, Lilienfeldt–Shnidman had shown that the image under the {{abel-jacobi|Abel–Jacobi map}} is torsion.",
       "methods": [
-        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J)$",
+        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$",
         "Cyclic Fermat quotients"
       ],
       "credit": "D. Lilienfeldt and A. Shnidman; J. Laga and A. Shnidman",
@@ -1049,7 +1049,7 @@ window.CERESA_EXAMPLES = {
       "name": "A three-parameter family of cyclic trigonal curves",
       "equation": "y^3 = x^2(x-1)^2\\,(x^3+ax^2+bx+c)",
       "jacobian": {
-        "text": "For the general member $J$ is simple, and $\\mathbb{Q}(\\zeta_3)$ acts on it with signature $(2,2)$. Checked on this site: for some members modulo $7$ and $13$ the characteristic polynomial of Frobenius is irreducible and no ratio of two of its roots is a root of unity other than $1$, so the reduction is geometrically simple."
+        "text": "For the general member $J_C$ is simple, and $\\mathbb{Q}(\\zeta_3)$ acts on it with signature $(2,2)$. Checked on this site: for some members modulo $7$ and $13$ the characteristic polynomial of Frobenius is irreducible and no ratio of two of its roots is a root of unity other than $1$, so the reduction is geometrically simple."
       },
       "genus": 4,
       "gap": [
@@ -1072,10 +1072,10 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Checked on this site: an automorphism acts on $H^0(C,\\Omega^1)$ with eigenvalues that do not form a geometric progression, which cannot happen on a hyperelliptic curve."
       },
-      "proof": "$H^0(J,\\Omega^3)^{\\mathrm{Aut}(C)}=0$ for the general member, so criterion (B) applies. The case of the {{hodge-conjecture|Hodge conjecture}} needed is for $J\\times A$, of dimension 8 [LS24, Example 3.5].",
+      "proof": "$H^0(J_C,\\Omega^3)^{\\mathrm{Aut}(C)}=0$ for the general member, so criterion (B) applies. The case of the {{hodge-conjecture|Hodge conjecture}} needed is for $J_C\\times A$, of dimension 8 [LS24, Example 3.5].",
       "chowLocus": "The Ceresa cycle is torsion in the Chow group on the curve $(a,b,c) = (-\\lambda, \\lambda-3, 1)$ of the parameter space: these members form the <a href=\"example.html?id=family-g4\">one-parameter family with $S_3 \\times S_3$ symmetry</a>, to which the Qiu–Zhang criterion applies [QZ24, §4.2.1]. No criterion is known for the other members; [LS24, §3] ask for one.",
       "methods": [
-        "Invariant holomorphic 3-forms on $J$"
+        "Invariant holomorphic 3-forms on $J_C$"
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
@@ -1100,7 +1100,7 @@ window.CERESA_EXAMPLES = {
       "name": "A one-parameter family with $D_5$ symmetry",
       "equation": "y^5 = \\frac{x+1}{x-1}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{2}",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A = \\mathrm{Jac}(C/\\tau)$, with $\\tau(x,y) = (-x,y^{-1})$, is an abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt5)$ [LS24, Example 3.8]. For the general member $A$ is simple (checked on this site modulo $61$)."
       },
       "genus": 4,
@@ -1124,7 +1124,7 @@ window.CERESA_EXAMPLES = {
       "proof": "Criterion (B) applies, and the case of the {{hodge-conjecture|Hodge conjecture}} it needs, for products of abelian surfaces, is known. So the result is unconditional [LS24, Example 3.8].",
       "chowLocus": "The members $t = \\pm i$ are isomorphic to <a href=\"example.html?id=bring\">Bring's curve</a>, whose Ceresa cycle is torsion in the Chow group. No criterion is known for the other members; [LS24, §3] ask for one.",
       "methods": [
-        "Invariant holomorphic 3-forms on $J$"
+        "Invariant holomorphic 3-forms on $J_C$"
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
@@ -1147,7 +1147,7 @@ window.CERESA_EXAMPLES = {
       "name": "Humbert curves",
       "equation": "\\textstyle\\sum_{i=0}^{4} x_i^2 = \\sum_{i=0}^{4} a_i x_i^2 = \\sum_{i=0}^{4} a_i^2 x_i^2 = 0 \\quad \\subset \\mathbb{P}^4",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E_1 \\times E_2 \\times E_3 \\times E_4",
+        "decomposition": "J_C \\sim E_0 \\times E_1 \\times E_2 \\times E_3 \\times E_4",
         "text": "Here $E_k : y^2 = \\prod_{i \\ne k}(x - a_i)$ is the double cover of $\\mathbb{P}^1$ branched at the four $a_i$ with $i \\ne k$. The group $C_2^4$ acts on $H^0(C,\\Omega^1)$ through five different characters $\\chi_k$ (see the second proof below), and $E_k$ is the quotient of $C$ by the kernel of $\\chi_k$."
       },
       "genus": 5,
@@ -1190,7 +1190,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu and W. Zhang",
           "year": "2022",
-          "text": "Write $C$ as $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, with $W \\cong C_2^4$ acting by sign changes of the coordinates (modulo the overall sign); the characters of $W$ are the even subsets $S \\subseteq \\{0, \\dots, 4\\}$, $\\varepsilon \\mapsto \\prod_{k \\in S} \\varepsilon_k$. With $t = U/V$, the differentials $\\omega_k = x_k\\,dt/(x_0x_1x_2x_3x_4)$ are holomorphic and form a basis of $H^0(C, \\Omega^1)$, and $\\varepsilon$ multiplies $\\omega_k$ by $\\varepsilon_k \\prod_j \\varepsilon_j$: its character is $\\chi_k = \\{0, \\dots, 4\\} \\smallsetminus \\{k\\}$. So $H^1(C) = \\bigoplus_k V_k$, where $W$ acts on the $2$-dimensional $V_k = H^1(E_k)$ by the real character $\\chi_k$. On $V_a \\otimes V_b \\otimes V_c$, $W$ acts by $\\chi_a\\chi_b\\chi_c$: this is $\\chi_c \\neq 1$ if $a = b$ (and similarly for the other repetitions), and the $2$-element set $\\{0, \\dots, 4\\} \\smallsetminus \\{a, b, c\\}$, also nontrivial, if $a, b, c$ are distinct. Hence $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{C_2^4} = 0$, so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ for every Humbert curve, and the Qiu–Zhang criterion gives the vanishing of the Ceresa cycle in the Chow group. Since $H^3(J) = \\bigwedge^3 H^1(C) \\subseteq H^1(C)^{\\otimes 3}$, criterion (A) of [LS24] applies as well. Agrees with ceresa_check.py ($G = C_2^4$, signature $[0;2,2,2,2,2]$: no invariants on $\\bigwedge^3 H^1(C)$)."
+          "text": "Write $C$ as $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, with $W \\cong C_2^4$ acting by sign changes of the coordinates (modulo the overall sign); the characters of $W$ are the even subsets $S \\subseteq \\{0, \\dots, 4\\}$, $\\varepsilon \\mapsto \\prod_{k \\in S} \\varepsilon_k$. With $t = U/V$, the differentials $\\omega_k = x_k\\,dt/(x_0x_1x_2x_3x_4)$ are holomorphic and form a basis of $H^0(C, \\Omega^1)$, and $\\varepsilon$ multiplies $\\omega_k$ by $\\varepsilon_k \\prod_j \\varepsilon_j$: its character is $\\chi_k = \\{0, \\dots, 4\\} \\smallsetminus \\{k\\}$. So $H^1(C) = \\bigoplus_k V_k$, where $W$ acts on the $2$-dimensional $V_k = H^1(E_k)$ by the real character $\\chi_k$. On $V_a \\otimes V_b \\otimes V_c$, $W$ acts by $\\chi_a\\chi_b\\chi_c$: this is $\\chi_c \\neq 1$ if $a = b$ (and similarly for the other repetitions), and the $2$-element set $\\{0, \\dots, 4\\} \\smallsetminus \\{a, b, c\\}$, also nontrivial, if $a, b, c$ are distinct. Hence $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{C_2^4} = 0$, so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ for every Humbert curve, and the Qiu–Zhang criterion gives the vanishing of the Ceresa cycle in the Chow group. Since $H^3(J_C) = \\bigwedge^3 H^1(C) \\subseteq H^1(C)^{\\otimes 3}$, criterion (A) of [LS24] applies as well. Agrees with ceresa_check.py ($G = C_2^4$, signature $[0;2,2,2,2,2]$: no invariants on $\\bigwedge^3 H^1(C)$)."
         }
       ],
       "parameters": [
@@ -1209,8 +1209,8 @@ window.CERESA_EXAMPLES = {
       "name": "A one-parameter family with $D_{12}$ symmetry",
       "equation": "y^{12} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{4}",
       "jacobian": {
-        "decomposition": "J \\sim E^2 \\times A^2",
-        "text": "Here $\\mathrm{Jac}(C/\\tau) \\sim E \\times A$, with $\\tau(x,y) = (-x,y^{-1})$. $E$ is an elliptic curve with $j(E) = \\frac{27(t^2-1)(9-t^2)^3}{t^6}$, and $A$ is an abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt3)$, simple for the general member. $E^2$ and $A^2$ are the parts of $J$ on which $(x,y) \\mapsto (x,\\zeta_{12}y)$ acts with order $6$ and $12$. Computed on this site."
+        "decomposition": "J_C \\sim E^2 \\times A^2",
+        "text": "Here $\\mathrm{Jac}(C/\\tau) \\sim E \\times A$, with $\\tau(x,y) = (-x,y^{-1})$. $E$ is an elliptic curve with $j(E) = \\frac{27(t^2-1)(9-t^2)^3}{t^6}$, and $A$ is an abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt3)$, simple for the general member. $E^2$ and $A^2$ are the parts of $J_C$ on which $(x,y) \\mapsto (x,\\zeta_{12}y)$ acts with order $6$ and $12$. Computed on this site."
       },
       "genus": 6,
       "gap": [
@@ -1239,7 +1239,7 @@ window.CERESA_EXAMPLES = {
       "chowLocus": "So the locus is empty.",
       "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.9], so the cycle is torsion in the {{griffiths-group|Griffiths group}} assuming the {{hodge-conjecture|Hodge conjecture}}.",
       "methods": [
-        "Invariant holomorphic 3-forms on $J$",
+        "Invariant holomorphic 3-forms on $J_C$",
         "Relative canonical shadow"
       ],
       "credit": "J. Laga and A. Shnidman; T. Bhatnagar, S. Devadas, T. D'Nelly-Warady and P. Srinivasan",
@@ -1264,7 +1264,7 @@ window.CERESA_EXAMPLES = {
       "name": "A one-parameter family with $D_9$ symmetry",
       "equation": "y^{9} = \\frac{x+1}{x-1}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{3}",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A = \\mathrm{Jac}(C/\\tau)$, with $\\tau(x,y) = (-x,y^{-1})$, is the Jacobian of a member of the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a>. It is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$, simple for the general member [LS24, Remark 3.12]."
       },
       "genus": 6,
@@ -1289,7 +1289,7 @@ window.CERESA_EXAMPLES = {
       "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.10].",
       "chowLocus": "No member is known to be in the locus, and no criterion is known; [LS24, §3] ask for one. If the cycle of $C_t$ is torsion in the Chow group, then so is that of its quotient of genus $3$ in the <a href=\"example.html?id=ls-trivial-aut\">family of plane quartics with trivial automorphism group</a>.",
       "methods": [
-        "Invariant holomorphic 3-forms on $J$"
+        "Invariant holomorphic 3-forms on $J_C$"
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
@@ -1312,7 +1312,7 @@ window.CERESA_EXAMPLES = {
       "name": "A one-parameter family with $D_{15}$ symmetry",
       "equation": "y^{15} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+t}{x-t}\\Bigr)^{5}",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A = \\mathrm{Jac}(C/\\tau)$, with $\\tau(x,y) = (-x,y^{-1})$, is the Jacobian of a <a href=\"example.html?id=ls-d15-reflection-g4\">genus 4 quotient</a>. It is an abelian fourfold with real multiplication by $\\mathbb{Q}(\\zeta_{15}+\\zeta_{15}^{-1})$ [LS24, Remark 3.12], simple for the general member (checked on this site modulo $151$)."
       },
       "genus": 8,
@@ -1337,7 +1337,7 @@ window.CERESA_EXAMPLES = {
       "proof": "The family satisfies the hypothesis of criterion (B) [LS24, Example 3.10].",
       "chowLocus": "No member is known to be in the locus, and no criterion is known; [LS24, §3] ask for one. If the cycle of $C_t$ is torsion in the Chow group, then so is that of its <a href=\"example.html?id=ls-d15-reflection-g4\">quotient of genus 4</a>.",
       "methods": [
-        "Invariant holomorphic 3-forms on $J$"
+        "Invariant holomorphic 3-forms on $J_C$"
       ],
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
@@ -1396,8 +1396,8 @@ window.CERESA_EXAMPLES = {
       "verified": "Computed on this site: with the full automorphism group, $A = 2$ and $B = 0$.",
       "model": "Derived on this site from the group $G = ((C_2 \\times C_2) \\rtimes C_9) \\rtimes C_2$ and its signature $[0;2,4,9]$. The normal subgroup $K = C_2 \\times C_2$ has $C/K = \\mathbb{P}^1$, on which $G/K = D_9$ acts by $x \\mapsto \\zeta_9 x$, $x \\mapsto 1/x$; the cover $C \\to C/K$ is branched only over the $9$ points $x^9 = 1$ (the images of the points with stabiliser $C_4$), and since $C_9$ permutes the three involutions of $K$ cyclically, the involution over $\\zeta_9^k$ depends only on $k \\bmod 3$. With $f_j = x^3 - \\zeta_3^j$ ($\\zeta_3 = e^{2\\pi i/3}$) the curve is the $C_2 \\times C_2$-cover $y_1^2 = f_1 f_2$, $y_2^2 = f_0 f_2$ of the $x$-line, a union of three genus $2$ curves in the sense that $g = 2 + 2 + 2 = 6$. Since $f_1 f_2 = x^6 + x^3 + 1$ and $f_1 + f_2 = 2x^3 + 1$, the functions $y = \\sqrt{f_1 f_2}$ and $z = \\sqrt{f_0 f_1} + \\sqrt{f_0 f_2}$ give the model above over $\\mathbb{Q}$. As a check: $2x^3 + 1 + 2y$ has norm $(2x^3+1)^2 - 4(x^6+x^3+1) = -3$, so the double cover $z^2 = (x^3-1)(2x^3+1+2y)$ of the genus $2$ curve is branched exactly at the $6$ zeros of $x^3 - 1$, and has genus $6$.",
       "jacobian": {
-        "decomposition": "J \\sim E^6",
-        "text": "Here $E : v^2 = (u+2)(u^3-3u+1)$, with $j(E) = 790272$, or the curve $3$-isogenous to it with $j = 6912$; there is no complex multiplication. $J$ is isogenous to the cube of the Jacobian of the genus $2$ quotient $y^2 = x^6+x^3+1$, since the three such quotients are permuted by an automorphism of order $9$, and this Jacobian is isogenous to $E^2$, with $u = x + 1/x$. Computed on this site."
+        "decomposition": "J_C \\sim E^6",
+        "text": "Here $E : v^2 = (u+2)(u^3-3u+1)$, with $j(E) = 790272$, or the curve $3$-isogenous to it with $j = 6912$; there is no complex multiplication. $J_C$ is isogenous to the cube of the Jacobian of the genus $2$ quotient $y^2 = x^6+x^3+1$, since the three such quotients are permuted by an automorphism of order $9$, and this Jacobian is isogenous to $E^2$, with $u = x + 1/x$. Computed on this site."
       }
     },
     {
@@ -1409,7 +1409,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^{12} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+i}{x-i}\\Bigr)^{4}",
       "model": "It is the member $t = i$ of the <a href=\"example.html?id=ls-d12\">$D_{12}$ family</a> (computed on this site). On the line $u = x^2$ the quotient by $D_{12}$ is branched at $u = 0, \\infty$ (order $2$), $u = 1$ (order $4$) and $u = t^2$ (order $3$). An automorphism group of order $48$ with signature $[0;2,6,8]$ needs an involution of this line swapping $0$ and $\\infty$ and fixing $1$ and $t^2$, so it is $u \\mapsto 1/u$ and $t^2 = -1$. For $t = i$ the involution $x \\mapsto 1/x$ lifts: it changes the exponents $(3,4)$ to $(3,-4) \\equiv 5\\cdot(3,4) \\pmod{12}$, which defines the same cover. The parameters $t = i$ and $t = -i$ give isomorphic curves.",
       "jacobian": {
-        "decomposition": "J \\sim E^2 \\times A^2",
+        "decomposition": "J_C \\sim E^2 \\times A^2",
         "text": "Here $j(E) = 54000$, so $E$ has complex multiplication and is isogenous to the curve with $j = 0$. $A$ is a simple abelian surface with quaternionic multiplication by the algebra of discriminant $6$ over $\\mathbb{Q}$. It is the decomposition of the <a href=\"example.html?id=ls-d12\">$D_{12}$ family</a> for $t = i$; the $16$-dimensional algebra spanned by $\\mathrm{Aut}(C)$ on the part $A^2$ is $M_2$ of this quaternion algebra. Computed on this site."
       },
       "description": "Special member of the one-parameter $D_{12}$ family whose automorphism group has order 48",
@@ -1458,7 +1458,7 @@ window.CERESA_EXAMPLES = {
       "description": "Special member of the one-parameter $D_{15}$ family whose automorphism group $S_3 \\times D_5$ has order 60",
       "equation": "y^{15} = \\Bigl(\\frac{x+1}{x-1}\\Bigr)^{3}\\Bigl(\\frac{x+i}{x-i}\\Bigr)^{5}",
       "jacobian": {
-        "decomposition": "J \\sim A^4",
+        "decomposition": "J_C \\sim A^4",
         "text": "Here $A$ is a simple abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt5)$, the Jacobian of the genus $2$ quotient by $(x,y) \\mapsto (-x,y^{-1})$ of the <a href=\"example.html?id=ls-d15-60-q-d5\">genus 4 quotient with $D_5$ symmetry</a>. Computed on this site from the representation of $S_3 \\times D_5$ on $H^0(C,\\Omega^1)$."
       },
       "genus": 8,
@@ -1545,8 +1545,8 @@ window.CERESA_EXAMPLES = {
       "equation": "x_2^2 = 28\\,x_0^2 - 3\\,x_1^2, \\quad x_3^2 = 5\\,x_1^2 - 4\\,x_0^2, \\quad x_4^2 = 8\\,x_1^2 - 75\\,x_0^2 \\quad \\subset \\mathbb{P}^4",
       "model": "A Humbert model over $\\mathbb{Q}$. The Atkin–Lehner involutions $w_{30}, w_{105}, w_{42}, w_{70}, w_{210}$ change the sign of $x_0, x_1, x_2, x_3, x_4$ respectively, and the other involutions are products of these (for instance $w_2 = w_{105}w_{210}$). The map $C \\to C/W \\cong \\mathbb{P}^1$, $(x_0^2 : x_1^2)$, is branched over $x_0^2/x_1^2 = 0, \\infty, 3/28, 5/4, 8/75$. The curve has no real points: $x_2^2 \\ge 0$ and $x_4^2 \\ge 0$ give $\\tfrac{75}{8}x_0^2 \\le x_1^2 \\le \\tfrac{28}{3}x_0^2$, so $x_0 = x_1 = 0$. Computed on this site from the models in [PS25] of the four non-elliptic genus $1$ quotients $X_0^{210}(1)/\\langle w_m\\rangle$, $m = 30, 42, 70, 105$, as for $X_0^{330}(1)$: the $j$-invariants of their Jacobians determine the five branch points, and their models over $\\mathbb{Q}$ determine the coefficients (both uniquely). For each of the four $m$, the quotient of this model by $w_m$ is isomorphic over $\\mathbb{Q}$ to the model $y^2 = f(x)$ of [PS25].",
       "jacobian": {
-        "decomposition": "J \\sim E_1 \\times E_2 \\times E_3 \\times E_4 \\times E_5",
-        "text": "Over $\\mathbb{Q}$ the factors are the five isogeny classes 210.a, …, 210.e of elliptic curves of conductor $210$. By the Jacquet–Langlands correspondence $J$ is isogenous to the new part of $J_0(210)$. Checked on this site: the five elliptic quotients of the Humbert model above have, up to quadratic twist, conductor $210$."
+        "decomposition": "J_C \\sim E_1 \\times E_2 \\times E_3 \\times E_4 \\times E_5",
+        "text": "Over $\\mathbb{Q}$ the factors are the five isogeny classes 210.a, …, 210.e of elliptic curves of conductor $210$. By the Jacquet–Langlands correspondence $J_C$ is isogenous to the new part of $J_0(210)$. Checked on this site: the five elliptic quotients of the Humbert model above have, up to quadratic twist, conductor $210$."
       }
     },
     {
@@ -1598,8 +1598,8 @@ window.CERESA_EXAMPLES = {
       "equation": "x_2^2 = x_0^2 + x_1^2, \\quad 9\\,x_3^2 = 64\\,x_1^2 - 11\\,x_0^2, \\quad x_4^2 = 32\\,x_0^2 - 243\\,x_1^2 \\quad \\subset \\mathbb{P}^4",
       "model": "A Humbert model over $\\mathbb{Q}$. The Atkin–Lehner involutions $w_3, w_{22}, w_{33}, w_{165}, w_{330}$ change the sign of $x_0, x_1, x_2, x_3, x_4$ respectively, and the other involutions are products of these (for instance $w_2 = w_{165}w_{330}$). The map $C \\to C/W \\cong \\mathbb{P}^1$, $(x_0^2 : x_1^2)$, is branched over $x_0^2/x_1^2 = 0, \\infty, -1, 64/11, 243/32$. The curve has no real points, as $x_4^2 = 32x_0^2 - 243x_1^2$ and $9x_3^2 = 64x_1^2 - 11x_0^2$ cannot both be non-negative unless $x_0 = x_1 = 0$. Checked on this site against the models in [PS25] of the four non-elliptic genus $1$ quotients $X_0^{330}(1)/\\langle w_m\\rangle$, $m = 3, 22, 33, 165$: the $j$-invariants of their Jacobians determine the five branch points, and their models over $\\mathbb{Q}$ determine the coefficients; for each of the four $m$, the quotient of this model by $w_m$ is isomorphic over $\\mathbb{Q}$ to the model $y^2 = f(x)$ of [PS25]. An equivalent model with smaller coefficients, also checked against [PS25]: $x_{330}^2 = 8x_{33}^2 - 11x_{22}^2$, $x_3^2 = 25x_{33}^2 - 4x_{22}^2$, $x_{165}^2 = 12x_{22}^2 - 11x_{33}^2$, where $x_m$ is the coordinate changed by $w_m$.",
       "jacobian": {
-        "decomposition": "J \\sim E_1 \\times E_2 \\times E_3 \\times E_4 \\times E_5",
-        "text": "Over $\\mathbb{Q}$ the factors are the five isogeny classes 330.a, …, 330.e of elliptic curves of conductor $330$. By the Jacquet–Langlands correspondence $J$ is isogenous to the new part of $J_0(330)$. Checked on this site: the five elliptic quotients of the Humbert model above have, up to quadratic twist, conductor $330$."
+        "decomposition": "J_C \\sim E_1 \\times E_2 \\times E_3 \\times E_4 \\times E_5",
+        "text": "Over $\\mathbb{Q}$ the factors are the five isogeny classes 330.a, …, 330.e of elliptic curves of conductor $330$. By the Jacquet–Langlands correspondence $J_C$ is isogenous to the new part of $J_0(330)$. Checked on this site: the five elliptic quotients of the Humbert model above have, up to quadratic twist, conductor $330$."
       }
     },
     {
@@ -1612,8 +1612,8 @@ window.CERESA_EXAMPLES = {
       "equation": "x_0x_3 - x_1x_2 + x_2x_3 = 0, \\quad x_0^2x_2 - x_0x_2^2 - x_1^3 + x_1^2x_3 - 3x_1x_3^2 + x_2^3 + 3x_3^3 = 0 \\quad \\subset \\mathbb{P}^3",
       "model": "Canonical model computed on this site with PARI/GP: $x_0, \\dots, x_3$ is the basis of $S_2(\\Gamma_0(54))$ in echelon form, with $q$-expansions $q - q^{7} - 2q^{10} - \\cdots$, $q^2 - 2q^{8} - q^{14} + \\cdots$, $q^4 - q^{10} - 3q^{13} + \\cdots$, $q^5 - q^{8} - q^{11} + \\cdots$. The quadric and the cubic are the relations among them, checked to precision $q^{300}$, beyond the Sturm bounds.",
       "jacobian": {
-        "decomposition": "J \\sim E_0^2 \\times E^2",
-        "text": "Over $\\mathbb{Q}$, $J$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$. Over $\\overline{\\mathbb{Q}}$, $E_{54a}$ and $E_{54b}$ are twists of the same curve $E$, with $j = \\frac{9261}{8}$ and no complex multiplication, and $E_0 = E_{27a}$ has $j = 0$."
+        "decomposition": "J_C \\sim E_0^2 \\times E^2",
+        "text": "Over $\\mathbb{Q}$, $J_C$ is isogenous to $E_{27a}^2 \\times E_{54a} \\times E_{54b}$. Over $\\overline{\\mathbb{Q}}$, $E_{54a}$ and $E_{54b}$ are twists of the same curve $E$, with $j = \\frac{9261}{8}$ and no complex multiplication, and $E_0 = E_{27a}$ has $j = 0$."
       },
       "genus": 4,
       "gap": [
@@ -1716,7 +1716,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^4 = x\\,(x^2+3)^2\\,(x^2-6x-3)",
       "model": "It is the quotient of the genus 9 curve $v^4 = q(u)\\,u^2(u^4-1)^2$ with $q = u^4 + 2\\sqrt{-3}\\,u^2 + 1$ by the involution $(u,v) \\mapsto (-u,v)$, which has no fixed points. With $X = u^2$ the quotient is $v^4 = X(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,x/3$, followed by a scaling of $v$, turns this into the model above; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1^2 = x_0(3x_2 + x_4)$, $x_3^2 = x_2x_4$, $x_0^2 = x_3x_4 - 3x_2x_3 - 6x_2x_4$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dx}{y}$, $\\frac{(x^2+3)\\,dx}{y^2}$, $\\frac{(x^2+3)\\,dx}{y^3}$, $\\frac{x(x^2+3)\\,dx}{y^3}$, $\\frac{x^2(x^2+3)\\,dx}{y^3}$.",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E_1^2 \\times E^2",
+        "decomposition": "J_C \\sim E_0 \\times E_1^2 \\times E^2",
         "text": "Here $j(E_0) = 0$, $j(E_1) = 1728$ and $j(E) = -2848 + 544\\sqrt{-3}$, as for the <a href=\"example.html?id=genus9-cyclic-quartic\">genus 9 curve</a>. The factor $E_0 \\times E_1^2$ comes from the étale double cover of the <a href=\"example.html?id=picard-48\">curve $y^4 = x^3 - 1$</a>, and $E^2$ is its Prym variety. Computed on this site."
       }
     },
@@ -1765,7 +1765,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^4 = x^3\\,(x^2+3)^2\\,(x^2-6x-3)",
       "model": "It is the quotient of the genus 9 curve $v^4 = q(u)\\,u^2(u^4-1)^2$ with $q = u^4 + 2\\sqrt{-3}\\,u^2 + 1$ by the involution $(u,v) \\mapsto (-u,-v)$, which has no fixed points. With $X = u^2$ and $V = uv$ the quotient is $V^4 = X^3(X^2-1)^2(X^2+2\\sqrt{-3}\\,X+1)$. Over $\\overline{\\mathbb{Q}}$ the substitution $X = -\\sqrt{-3}\\,x/3$, followed by a scaling of $V$, turns this into the model above; so the curve is defined over $\\mathbb{Q}$. Canonical model in $\\mathbb{P}^4$: $x_1x_3 = x_0x_4$, $x_2^2 = x_1x_4 + 3x_0x_3$, $x_0x_1 = x_4^2 - 6x_3x_4 - 3x_3^2$, where $x_0, \\dots, x_4$ are the differentials $\\frac{dx}{y}$, $\\frac{x\\,dx}{y}$, $\\frac{x(x^2+3)\\,dx}{y^2}$, $\\frac{x^2(x^2+3)\\,dx}{y^3}$, $\\frac{x^3(x^2+3)\\,dx}{y^3}$.",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E^4",
+        "decomposition": "J_C \\sim E_0 \\times E^4",
         "text": "Here $E_0$ has $j = 54000$, so it has complex multiplication and is isogenous to the curve with $j = 0$, and $j(E) = -2848 + 544\\sqrt{-3}$, without complex multiplication. The five elliptic curves of this <a href=\"example.html?id=humbert\">Humbert curve</a> have these $j$-invariants, with $-2848 \\pm 544\\sqrt{-3}$ twice each, and the two conjugate curves are $2$-isogenous. Computed on this site."
       },
       "relations": [
@@ -1787,7 +1787,7 @@ window.CERESA_EXAMPLES = {
           "status": "chow",
           "credit": "C. Qiu and W. Zhang",
           "year": "2022",
-          "text": "It is a member of the <a href=\"example.html?id=family-g5\">one-parameter family</a> with group $C_2^2 \\wr C_2$ ($t = \\zeta_{12}$), and so a <a href=\"example.html?id=humbert\">Humbert curve</a> (see the relations below). For every Humbert curve the base group $C_2^4$ has no invariants in $H^1(C)^{\\otimes 3}$ (see the Humbert curves page), so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ and the Qiu–Zhang criterion applies. In particular $H^3(J)^{\\mathrm{Aut}(C)} = \\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 0$, so the curve also satisfies criterion (A) of [LS24]; this agrees with the Magma computation $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 0$ of the site maintainers."
+          "text": "It is a member of the <a href=\"example.html?id=family-g5\">one-parameter family</a> with group $C_2^2 \\wr C_2$ ($t = \\zeta_{12}$), and so a <a href=\"example.html?id=humbert\">Humbert curve</a> (see the relations below). For every Humbert curve the base group $C_2^4$ has no invariants in $H^1(C)^{\\otimes 3}$ (see the Humbert curves page), so $\\bigl(H^1(C)^{\\otimes 3}\\bigr)^{\\mathrm{Aut}(C)} = 0$ and the Qiu–Zhang criterion applies. In particular $H^3(J_C)^{\\mathrm{Aut}(C)} = \\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 0$, so the curve also satisfies criterion (A) of [LS24]; this agrees with the Magma computation $\\dim\\bigl(\\textstyle\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} = 0$ of the site maintainers."
         },
         {
           "criterion": "Laterveer",
@@ -1834,7 +1834,7 @@ window.CERESA_EXAMPLES = {
       "equation": "x_2^2 = x_0^2 + 4x_1^2, \\quad x_3^2 + x_3x_4 = 4x_0^2, \\quad 4x_3^2 + x_4^2 = 16x_0^2 + 64x_1^2 \\quad \\subset \\mathbb{P}^4",
       "model": "Canonical model computed on this site with PARI/GP. The space $S_2(\\Gamma_H)$ is the sum of $S_2(40, \\chi)$ over the even characters $\\chi$ trivial on $H$, and has dimension $5$; the coordinates are the basis with integer $q$-expansions $x_0 = q - 2q^3 - q^5 + 2q^7 + q^9 + \\cdots$, $x_1 = x_0(q^2)$, $x_2 = q + q^5 - 4q^7 - 3q^9 + 4q^{11} + \\cdots$, $x_3 = 2q - 2q^5 - 2q^9 - 8q^{11} + \\cdots$, $x_4 = -8q^3 + 8q^5 + 8q^7 + \\cdots$, and the three quadrics are the relations among them, checked to precision $q^{700}$, beyond the Sturm bound. On $x_3, x_4$ the pencil diagonalises over $\\mathbb{Q}(\\sqrt{5})$, which gives the diagonal (Humbert) form.",
       "jacobian": {
-        "decomposition": "J \\sim E_0 \\times E_1^2 \\times E_2^2",
+        "decomposition": "J_C \\sim E_0 \\times E_1^2 \\times E_2^2",
         "text": "Here $j(E_0) = \\frac{55296}{5}$, $j(E_1) = 2048$ and $j(E_2) = \\frac{16384}{5}$: the decomposition of a <a href=\"example.html?id=humbert\">Humbert curve</a> with branch points $0, \\pm1, \\pm\\sqrt5$."
       },
       "verified": "Computed on this site with PARI/GP and mpmath: the discriminant of the net of quadrics is a union of $5$ lines, and in the basis of their $5$ vertices all three quadrics are diagonal, so the curve is a Humbert curve. Its branch points are Möbius-equivalent to $0, \\pm 1, \\pm\\sqrt{5}$, a set with exactly one nontrivial Möbius symmetry, so $|\\mathrm{Aut}(C)| = 16 \\cdot 2 = 32$, the group is $C_2^2 \\wr C_2$ and the signature is $[0;2,2,2,4]$. The $j$-invariants of its five elliptic quotients are $55296/5$, $2048$, $2048$, $16384/5$, $16384/5$; no other Humbert curve in the catalogue has these.",
@@ -1915,7 +1915,7 @@ window.CERESA_EXAMPLES = {
       "year": "2024",
       "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by $\\sigma: x \\mapsto 1/x$. The quotient by $C_5 = \\langle y \\mapsto \\zeta_{5}\\,y\\rangle$ is the line with coordinate $q = (y^5/u)^2/v^3$ (so $v = q^3$), and $\\sigma$ acts on it by $q \\mapsto -1/q$ (checked numerically). On the curve $Y^5 = u$ over the $q$-line, branched at $q^3 = \\pm i$, the quotient by $\\sigma$ has coordinate $s = q - 1/q$: the points with $q^3 = i$ not fixed by $\\sigma$ give $s = \\pm i$ (exponent $1$), and the fixed points $q = \\pm i$ give $s = \\pm 2i$ (exponent $2$). With $x = s/i$ this is the curve above.",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A = \\mathrm{Jac}(C/\\tau)$, with $\\tau(x,y) = (-x,y^{-1})$, is an abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt5)$, as for every member of the <a href=\"example.html?id=ls-d5\">$D_5$ family</a>. It is simple (checked on this site modulo $61$)."
       },
       "verified": "Computed on this site: genus $4$, the residual action of $D_5$ has signature $[0;2,2,5,5]$ with the order-$5$ branch points in different conjugacy classes (the passport of the $D_5$ family), and $\\mathrm{Aut}(C) = D_5$, with invariants $A = 4$ and $B = 0$: criterion (B) applies and criterion (A) does not.",
@@ -1984,7 +1984,7 @@ window.CERESA_EXAMPLES = {
       "year": "2024",
       "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by $h: x \\mapsto -1/x$. The quotient by $C_3 = \\langle y \\mapsto \\zeta_3\\,y\\rangle$ is the line with coordinate $p = (y^3/v)^2/u$ (so $u = p^5$), and $h$ acts on it by $p \\mapsto -1/p$ (checked numerically). On the curve $Y^3 = v$ over the $p$-line, branched at $p^5 = i$ (exponent $1$) and $p^5 = -i$ (exponent $2$), the quotient by $h$ has coordinate $s = (p - 1/p)/i$. The non-fixed branch points give $s = \\varphi^{-1}, -\\varphi$ (exponent $1$) and $s = \\varphi, -\\varphi^{-1}$ (exponent $2$), with $\\varphi = \\frac{1+\\sqrt5}{2}$; the fixed points $p = -i$ and $p = i$ give $s = -2$ (exponent $1$) and $s = 2$ (exponent $2$). With $x = s$ this is the curve above.",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A$ is the simple abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt5)$ for which the Jacobian of the <a href=\"example.html?id=ls-d15-60\">genus 8 curve</a> is isogenous to $A^4$."
       },
       "verified": "Computed on this site: genus $4$, the residual action of $S_3$ has signature $[0;2,2,3,3,3]$ with invariants $A = 4$, $B = 0$ (and $\\mathrm{Aut}(C) = S_3$, so criterion (B) applies and criterion (A) does not), and its subgroup $C_3$ has quotient $\\mathbb{P}^1$ with $6$ branch points, exponents $(1,1,1,2,2,2)$.",
@@ -2038,7 +2038,7 @@ window.CERESA_EXAMPLES = {
       "year": "",
       "model": "Write the genus 8 curve as $y^{15} = u^3v^5$ with $u = \\frac{x+1}{x-1}$, $v = \\frac{x+i}{x-i}$. Its automorphism group $S_3 \\times D_5$ has three classes of involutions, of sizes $15$, $5$ and $3$; they act on $x$ by $x \\mapsto -x$, $x \\mapsto -1/x$ and $x \\mapsto 1/x$, and each quotient has genus $4$ (no other subgroup gives genus $\\ge 3$). This one is the quotient by the reflection $\\tau: (x, y) \\mapsto (-x, 1/y)$ of $D_{15}$. The quotient by $C_3 = \\langle y \\mapsto \\zeta_3\\,y\\rangle$ is the line with coordinate $p = (y^3/v)^2/u$, and the curve is $\\beta^3 = v$ over it, with $\\beta = y/p$ and $v = i\\,\\frac{p^5 - i}{p^5 + i}$. The reflection $\\tau$ acts by $p \\mapsto 1/p$ and $\\beta \\mapsto 1/\\beta$, so $x = p + 1/p$ and $y = \\beta + 1/\\beta$ are invariant. Since $\\beta^3 + \\beta^{-3} = v + 1/v = 4/(p^5 + p^{-5})$, and $z^n + z^{-n}$ is the Dickson polynomial $D_n(z + 1/z)$ ($D_3(y) = y^3 - 3y$, $D_5(x) = x^5 - 5x^3 + 5x$), they satisfy $D_5(x)\\,D_3(y) = 4$. The map to the $x$-line has degree $3$ and $y$ satisfies an irreducible cubic over $\\mathbb{C}(x)$, so this is the quotient. Checked numerically (the relation holds to $10^{-13}$ on the genus 8 curve). The residual involution is $(x, y) \\mapsto (-x, -y)$.",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A$ is the simple abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt5)$ for which the Jacobian of the <a href=\"example.html?id=ls-d15-60\">genus 8 curve</a> is isogenous to $A^4$."
       },
       "verified": "Computed on this site: genus $4$; $\\mathrm{Aut}(C) = C_2$ with quotient of genus $2$, and its invariants are $A = 28$, $B = 2$, so neither criterion (A) nor (B) applies directly. The equation was checked numerically.",
@@ -2091,7 +2091,7 @@ window.CERESA_EXAMPLES = {
       "year": "",
       "model": "Write the genus 6 curve as $y^2 = f_1f_2$, $z_1^2 = f_0f_1$, $z_2^2 = f_0f_2$ with $f_j = x^3 - \\zeta_3^j$ and $z_1z_2 = f_0\\,y$ (its model over $\\mathbb{Q}$ uses $y$ and $z_1 + z_2$). Its automorphism group $[72,15]$ has, up to conjugacy, only one subgroup whose quotient has genus at least $3$: the subgroup generated by the involution $\\sigma: (x, y, z_1, z_2) \\mapsto \\bigl(1/x,\\ -y/x^3,\\ c\\,z_2/x^3,\\ z_1/(c\\,x^3)\\bigr)$ with $c = e^{i\\pi/3}$, a lift of the reflection $x \\mapsto 1/x$, and the quotient has genus $3$ (the involutions of the normal subgroup $C_2 \\times C_2$ have quotients of genus $2$, the curves $y^2 = f_if_j$). The $\\sigma$-invariant differentials are $\\omega_1 = (1+x)\\frac{dx}{y}$, $\\omega_2 = \\frac{dx}{z_1} - c^{-1}\\frac{x\\,dx}{z_2}$, $\\omega_3 = \\frac{x\\,dx}{z_1} - c^{-1}\\frac{dx}{z_2}$. In the coordinates $x = \\omega_2 + \\omega_3$, $y = \\frac{i}{\\sqrt3}(\\omega_2 - \\omega_3)$, $z = e^{-i\\pi/6}\\,\\omega_1$ the canonical image is the quartic above; the coefficients were found numerically and the relation holds to $10^{-15}$ on the genus 6 curve.",
       "jacobian": {
-        "decomposition": "J \\sim E^3",
+        "decomposition": "J_C \\sim E^3",
         "text": "Here $j(E) = 790272$, or $6912$ for a $3$-isogenous curve, as for the <a href=\"example.html?id=ls-d9-72\">genus 6 curve</a>, whose Jacobian is isogenous to $E^6$."
       },
       "verified": "Computed on this site: genus $3$ (holomorphic Lefschetz formula, for each of the three refined passports of $[72,15]$), non-hyperelliptic, and the quartic equation. The automorphism group is $C_2$, generated by $(x, y, z) \\mapsto (-x, -y, z)$: of the projective maps that permute the $24$ flexes, only the identity and this one preserve the quartic. Its quotient is the genus $1$ curve $C/\\langle \\sigma, \\kappa \\rangle$, with $\\kappa$ the involution $z_i \\mapsto -z_i$. For $\\mathrm{Aut}(C) = C_2$, $A = 12$ and $B = 1$, so neither criterion (A) nor (B) applies directly.",
@@ -2127,7 +2127,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^3 = \\frac{(x-\\zeta_3)(x^3+\\zeta_3^2)}{(x-\\zeta_3^2)(x^3+\\zeta_3)}",
       "model": "Here $\\zeta_3 = e^{2\\pi i/3}$.",
       "jacobian": {
-        "decomposition": "J \\sim A^2",
+        "decomposition": "J_C \\sim A^2",
         "text": "Here $A$ is the Jacobian of the <a href=\"example.html?id=g6c-quotient-g3\">genus 3 quotient</a> by $(x,y) \\mapsto (1/x,1/y)$, an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication."
       },
       "genus": 6,
@@ -2151,14 +2151,14 @@ window.CERESA_EXAMPLES = {
         "proved": false,
         "how": "Not yet checked on this site."
       },
-      "proof": "Let $\\widetilde{C} \\to C$ be the cyclic triple cover defined by the additional equation $u^3 = x^3-1$: <a href=\"useful-curve.html?id=g19-triple-cover\">T.19.0.a</a>, a curve of genus $19$ with $162$ automorphisms. Write $J$ and $\\widetilde{J}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(\\widetilde{J},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J$ is isogenous to $A^2$, where $A$ is an abelian threefold with real multiplication by the cubic field $\\mathbb{Q}(\\zeta_9)^+$ and no complex multiplication, the case needed is for a power of $A$, and the Hodge classes on the powers of $A$ are generated by divisor classes [Rib83]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(\\widetilde{J})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J)$ has dimension $12$.",
+      "proof": "Let $\\widetilde{C} \\to C$ be the cyclic triple cover defined by the additional equation $u^3 = x^3-1$: <a href=\"useful-curve.html?id=g19-triple-cover\">T.19.0.a</a>, a curve of genus $19$ with $162$ automorphisms. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J_C$ is isogenous to $A^2$, where $A$ is an abelian threefold with real multiplication by the cubic field $\\mathbb{Q}(\\zeta_9)^+$ and no complex multiplication, the case needed is for a power of $A$, and the Hodge classes on the powers of $A$ are generated by divisor classes [Rib83]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $12$.",
       "methods": [
         "Automorphisms of a cover of genus 19",
         "A known case of the Hodge conjecture"
       ],
       "credit": "",
       "year": "",
-      "verified": "Computed on this site: $\\mathrm{Aut}(C) = S_3$, generated by $y \\mapsto \\zeta_3 y$ and $(x,y) \\mapsto (1/x,1/y)$. The trigonal map $x$ is unique since $g \\ge 5$, and $x \\mapsto 1/x$ is the only non-trivial Möbius map compatible with its $8$ branch points; so there are no other automorphisms. The images above and the decomposition of $J$ were computed from the action of the automorphism group of the cover on $H^1$. $A$ has no complex multiplication, since the Frobenius elements at primes above $19$, $37$ and $73$ generate different fields.",
+      "verified": "Computed on this site: $\\mathrm{Aut}(C) = S_3$, generated by $y \\mapsto \\zeta_3 y$ and $(x,y) \\mapsto (1/x,1/y)$. The trigonal map $x$ is unique since $g \\ge 5$, and $x \\mapsto 1/x$ is the only non-trivial Möbius map compatible with its $8$ branch points; so there are no other automorphisms. The images above and the decomposition of $J_C$ were computed from the action of the automorphism group of the cover on $H^1$. $A$ has no complex multiplication, since the Frobenius elements at primes above $19$, $37$ and $73$ generate different fields.",
       "notes": "Added from the catalogue of recorded curve models, label G.6.c, as a sporadic quotient of a genus 19 curve.",
       "references": [
         "Rib83"
@@ -2174,7 +2174,7 @@ window.CERESA_EXAMPLES = {
       "name": "A one-parameter family of Ciani quartics",
       "equation": "2x^4 + 2(t-1)x^2y^2 + 2(t+1)x^2z^2 - (t+1)y^4 + 4y^2z^2 + (t-1)z^4 = 0",
       "jacobian": {
-        "decomposition": "J \\sim E_1 \\times E_2 \\times E_3",
+        "decomposition": "J_C \\sim E_1 \\times E_2 \\times E_3",
         "text": "Here $E_1, E_2, E_3$ are the Jacobians of the quotients of $C$ by the sign changes of $x$, $y$ and $z$, which have genus $1$."
       },
       "genus": 3,
@@ -2226,7 +2226,7 @@ window.CERESA_EXAMPLES = {
       "equation": "x_2^2 = 6x_0^2 + 2(t+3)x_0x_1 + (t+1)x_1^2, \\quad x_3^2 = 2x_0^2 + 2(t+3)x_0x_1 + 3(t+1)x_1^2, \\quad x_4^2 = -2x_0^2 - 2(t-1)x_0x_1 + (t+1)x_1^2 \\quad \\subset \\mathbb{P}^4",
       "model": "Write the equations as $x_{i+1}^2 = q_i(x_0,x_1)$, $i = 1, 2, 3$. The member $t$ of the <a href=\"example.html?id=ciani-chow\">family of Ciani quartics</a> is $Q(x^2,y^2,z^2) = 0$ for a quadratic form $Q$, and $(q_1 : q_2 : q_3)$ parametrises the conic $Q = 0$, starting from its point $(-1:1:-1)$. So $(x_0 : \\dots : x_4) \\mapsto (x_2 : x_3 : x_4)$ is an étale double cover of the Ciani quartic. The parametrisation was computed on this site; the model index only describes the construction.",
       "jacobian": {
-        "decomposition": "J \\sim E_1 \\times E_2 \\times E_3 \\times \\mathrm{Jac}(H)",
+        "decomposition": "J_C \\sim E_1 \\times E_2 \\times E_3 \\times \\mathrm{Jac}(H)",
         "text": "Write the equations as $x_{i+1}^2 = q_i(x_0,x_1)$. The $E_i$ are the elliptic curves $w^2 = q_jq_k$ with $\\{i,j,k\\} = \\{1,2,3\\}$, whose product is isogenous to the Jacobian of the <a href=\"example.html?id=ciani-chow\">Ciani quartic</a> covered by $C$, and $H$ is the curve $w^2 = q_1q_2q_3$ of genus $2$."
       },
       "genus": 5,
@@ -2270,7 +2270,7 @@ window.CERESA_EXAMPLES = {
       "equation": "x_2^2 = (x_0-\\zeta_7 x_1)(x_0-\\zeta_7^3 x_1), \\quad x_3^2 = (x_0-\\zeta_7^2 x_1)(x_0-\\zeta_7^6 x_1), \\quad x_4^2 = (x_0-\\zeta_7^4 x_1)(x_0-\\zeta_7^5 x_1) \\quad \\subset \\mathbb{P}^4",
       "model": "Here $\\zeta_7 = e^{2\\pi i/7}$. The map to the <a href=\"example.html?id=fm-quotient\">genus 3 quotient of the Fricke–Macbeath curve</a> is the quotient by the fixed-point-free involution $x_i \\mapsto -x_i$ ($i = 2, 3, 4$).",
       "jacobian": {
-        "decomposition": "J \\sim E^3 \\times E_1 \\times E_2",
+        "decomposition": "J_C \\sim E^3 \\times E_1 \\times E_2",
         "text": "Here $j(E) = 1792$, and $E^3$ is isogenous to the Jacobian of the <a href=\"example.html?id=fm-quotient\">quartic</a> covered by $C$. $E_1 : v^2 = (u+2)(u^3+u^2-2u-1)$ and $E_2 : v^2 = (u-2)(u^3+u^2-2u-1)$, with $j(E_1) = 48384$ and $j(E_2) = 12544$, come from the genus $2$ quotient $w^2 = x^6+x^5+x^4+x^3+x^2+x+1$, with $u = x+1/x$. Computed on this site."
       },
       "genus": 5,
@@ -2311,7 +2311,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^4 - 4\\eta y^2 + 2\\eta^2 = \\frac{w^3 - 2(1+i)w^2 + (i-5)w + 2i - 2}{w(w+1)}, \\quad w = \\frac{2(1-\\sqrt2)\\,x^2}{x^2-1}",
       "model": "Here $\\eta = \\zeta_{16}^7$ and $i = \\zeta_{16}^4$, with $\\zeta_{16} = e^{2\\pi i/16}$, and $w$ is an auxiliary rational function of $x$.",
       "jacobian": {
-        "decomposition": "J \\sim E \\times A^2",
+        "decomposition": "J_C \\sim E \\times A^2",
         "text": "Here $E$ is an elliptic curve and $A$ an abelian surface. It comes from the action on $H^1$ of the automorphism group of the genus 21 curve that covers $C$."
       },
       "genus": 5,
@@ -2334,7 +2334,7 @@ window.CERESA_EXAMPLES = {
         "proved": false,
         "how": "Not yet checked on this site."
       },
-      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5b-cyclic\">the other genus $5$ curve</a> of this kind. Write $J$ and $\\widetilde{J}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(\\widetilde{J},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(\\widetilde{J})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J)$ has dimension $4$.",
+      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5b-cyclic\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
       "methods": [
         "Automorphisms of a cover of genus 21",
         "A known case of the Hodge conjecture"
@@ -2357,7 +2357,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^4 = \\frac{(x^2-d^2)(x-r)^2}{x^2(x^2-1)}",
       "model": "Here $d = 1+\\sqrt2$ and $r = \\frac{\\sqrt{2+\\sqrt2}}{2}$.",
       "jacobian": {
-        "decomposition": "J \\sim E \\times A^2",
+        "decomposition": "J_C \\sim E \\times A^2",
         "text": "Here $E$ is an elliptic curve and $A$ an abelian surface. It comes from the action on $H^1$ of the automorphism group of the genus 21 curve that covers $C$."
       },
       "genus": 5,
@@ -2381,7 +2381,7 @@ window.CERESA_EXAMPLES = {
         "proved": false,
         "how": "Not yet checked on this site."
       },
-      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5a-klein\">the other genus $5$ curve</a> of this kind. Write $J$ and $\\widetilde{J}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(\\widetilde{J},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(\\widetilde{J})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J)$ has dimension $4$.",
+      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5a-klein\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the {{hodge-conjecture|Hodge conjecture}} it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the {{chow-group|Chow group}} does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
       "methods": [
         "Automorphisms of a cover of genus 21",
         "A known case of the Hodge conjecture"
@@ -2410,7 +2410,7 @@ window.CERESA_EXAMPLES = {
       "equation": "(x^5 - 5x^3 + 5x + 2)(y^3 - 3y - 2) = t^2(x^5 - 5x^3 + 5x - 2)(y^3 - 3y + 2)",
       "model": "Computed on this site. The curve is the quotient of the member $\\widetilde{C}_t : y^{15} = \\bigl(\\frac{x+1}{x-1}\\bigr)^3\\bigl(\\frac{x+t}{x-t}\\bigr)^{5}$ of the <a href=\"example.html?id=ls-d15\">$D_{15}$ family</a> by the reflection $\\tau(x,y) = (-x, y^{-1})$. Write $\\widetilde{C}_t$ as $\\alpha^5 = \\frac{u+1}{u-1}$, $\\beta^3 = \\frac{u+t}{u-t}$, where $u$ is the coordinate $x$ of $\\widetilde{C}_t$ and $\\alpha\\beta$ its coordinate $y$. Then $\\tau$ inverts $\\alpha$ and $\\beta$, so $x = \\alpha + \\alpha^{-1}$ and $y = \\beta + \\beta^{-1}$ are functions on the quotient. With $P = \\alpha^5 + \\alpha^{-5} = x^5 - 5x^3 + 5x$ and $R = \\beta^3 + \\beta^{-3} = y^3 - 3y$ one has $\\frac{P+2}{P-2} = u^2$ and $\\frac{R+2}{R-2} = \\frac{u^2}{t^2}$, which gives $(P+2)(R-2) = t^2(P-2)(R+2)$, the equation above. The inverse image of this irreducible curve is the union of $\\widetilde{C}_t$ and $\\widetilde{C}_{-t}$, so the curve is birational to $\\widetilde{C}_t/\\langle\\tau\\rangle$.",
       "jacobian": {
-        "text": "$J$ is an abelian fourfold with real multiplication by $\\mathbb{Q}(\\zeta_{15}+\\zeta_{15}^{-1})$ [LS24, Remark 3.12]. For the general member it is simple (checked on this site modulo $151$). The Jacobian of the member of the <a href=\"example.html?id=ls-d15\">$D_{15}$ family</a> that covers $C$ is isogenous to $J^2$."
+        "text": "$J_C$ is an abelian fourfold with real multiplication by $\\mathbb{Q}(\\zeta_{15}+\\zeta_{15}^{-1})$ [LS24, Remark 3.12]. For the general member it is simple (checked on this site modulo $151$). The Jacobian of the member of the <a href=\"example.html?id=ls-d15\">$D_{15}$ family</a> that covers $C$ is isogenous to $J_C^2$."
       },
       "genus": 4,
       "gap": [
@@ -2459,7 +2459,7 @@ window.CERESA_EXAMPLES = {
       "equation": "(x^2 - 2)^2(y^3 - 3y - 2) = t^2x^2(x^2 - 4)(y^3 - 3y + 2)",
       "model": "Computed on this site. The curve is the quotient of the member $\\widetilde{C}_t : y^{12} = \\bigl(\\frac{x+1}{x-1}\\bigr)^3\\bigl(\\frac{x+t}{x-t}\\bigr)^{4}$ of the <a href=\"example.html?id=ls-d12\">$D_{12}$ family</a> by the reflection $\\tau(x,y) = (-x, y^{-1})$. Write $\\widetilde{C}_t$ as $\\alpha^4 = \\frac{u+1}{u-1}$, $\\beta^3 = \\frac{u+t}{u-t}$, where $u$ is the coordinate $x$ of $\\widetilde{C}_t$ and $\\alpha\\beta$ its coordinate $y$. Then $\\tau$ inverts $\\alpha$ and $\\beta$, so $x = \\alpha + \\alpha^{-1}$ and $y = \\beta + \\beta^{-1}$ are functions on the quotient. With $P = \\alpha^4 + \\alpha^{-4} = x^4 - 4x^2 + 2$ and $R = \\beta^3 + \\beta^{-3} = y^3 - 3y$ one has $\\frac{P+2}{P-2} = u^2$ and $\\frac{R+2}{R-2} = \\frac{u^2}{t^2}$, which gives $(P+2)(R-2) = t^2(P-2)(R+2)$, the equation above. The inverse image of this irreducible curve is the union of $\\widetilde{C}_t$ and $\\widetilde{C}_{-t}$, so the curve is birational to $\\widetilde{C}_t/\\langle\\tau\\rangle$.",
       "jacobian": {
-        "decomposition": "J \\sim E \\times A",
+        "decomposition": "J_C \\sim E \\times A",
         "text": "Here $j(E) = \\frac{27(t^2-1)(9-t^2)^3}{t^6}$, and $A$ is an abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt3)$, simple for the general member. The Jacobian of the member of the <a href=\"example.html?id=ls-d12\">$D_{12}$ family</a> that covers $C$ is isogenous to $E^2 \\times A^2$. Computed on this site."
       },
       "genus": 3,
@@ -2515,7 +2515,7 @@ window.CERESA_EXAMPLES = {
       "equation": "y^9 - 9q(x)y^7 + 27q(x)^2y^5 - 30q(x)^3y^3 + 9q(x)^4y = 2a(x)",
       "model": "Here $q(x)$ and $a(x)$ are rational functions given by an elliptic construction: on $E : v^2 = f(x)$ choose a nonzero $T \\in E[3]$ and a point $Q$, put $P = 2T + 3Q$, $B = 2Q$ and choose $F$ with $\\mathrm{div}(F) = 3(P) - 3(-P) - 9(B) + 9(O)$. After rescaling, $F = a(x) + b(x)v$ with $F(x,v)F(x,-v) = q(x)^9$. The curve is the quotient of $w^9 = F$ by $(x,v,w) \\mapsto (x,-v,q(x)/w)$, and $y = w + q(x)/w$. The two parameters are the curve $E$ and the point $Q$. This is not a universal formula for $a$ and $q$, and a universal canonical quartic is not supplied.",
       "jacobian": {
-        "text": "$J$ is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$. The cover $w^9 = F$ of $E$ is ramified only above $\\pm P$, with index $3$, and has genus $7$. Its Jacobian is isogenous to $E \\times J^2$, where $J^2$ is the part on which $w \\mapsto \\zeta_9w$ acts with order $9$."
+        "text": "$J_C$ is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$. The cover $w^9 = F$ of $E$ is ramified only above $\\pm P$, with index $3$, and has genus $7$. Its Jacobian is isogenous to $E \\times J_C^2$, where $J_C^2$ is the part on which $w \\mapsto \\zeta_9w$ acts with order $9$."
       },
       "genus": 3,
       "gap": [
@@ -2589,7 +2589,7 @@ window.CERESA_EXAMPLES = {
       "name": "A plane quartic with $S_3$ symmetry",
       "equation": "x^3z + 2y^3z + 3x^2y^2 + 3xyz^2 - z^4 = 0",
       "jacobian": {
-        "decomposition": "J \\sim E_1 \\times E_2^2",
+        "decomposition": "J_C \\sim E_1 \\times E_2^2",
         "text": "Here $E_1$, with $j(E_1) = -\\frac{35937}{4}$, is the Jacobian of the quotient of $C$ by $C_3$, and $E_2$ that of the quotient by an involution: $H^0(C,\\Omega^1)$ is the sum of a character and the $2$-dimensional representation of $S_3$. Computed on this site."
       },
       "genus": 3,
@@ -2661,7 +2661,7 @@ window.CERESA_EXAMPLES = {
       "name": "A plane quartic with $C_2$ symmetry",
       "equation": "16x^3y + 108x^2y^2 + 288xy^3 + 216y^4 - 9x^2z^2 - 48xyz^2 - 54y^2z^2 + 3z^4 = 0",
       "jacobian": {
-        "decomposition": "J \\sim E \\times A",
+        "decomposition": "J_C \\sim E \\times A",
         "text": "Here $E$ is the Jacobian of the quotient of $C$ by $z \\mapsto -z$, and $A$ is an abelian surface with real multiplication by $\\mathbb{Q}(\\sqrt3)$, as for every member of the <a href=\"example.html?id=ls-d12-reflection-g3\">family of quotients of the $D_{12}$ family</a>."
       },
       "genus": 3,
@@ -2726,7 +2726,7 @@ window.CERESA_EXAMPLES = {
       ],
       "model": "Submitted model. Over $\\mathbb{Q}(\\zeta_3)$ the differentials $\\eta_j = \\omega_j + \\sigma^*\\omega_j$ with $\\omega_j = \\frac{x^j\\,y\\,dx}{(x-\\zeta_3)(x^3+\\zeta_3^2)}$, $j = 0,1,2$, span $H^0(C,\\Omega^1)$. In the coordinates $(x_0:x_1:x_2) = (\\eta_0:\\eta_1:\\eta_2)$ the canonical quartic is $x_0^4 - \\zeta_3^2x_0^3x_1 + x_0^3x_2 - 3x_0^2x_1^2 - (2+\\zeta_3)x_0x_1^3 - x_0x_2^3 + (1-\\zeta_3)x_1^3x_2 + 3x_1^2x_2^2 + \\zeta_3 x_1x_2^3 - x_2^4 = 0$. Complex conjugation $\\zeta_3 \\mapsto \\zeta_3^2$ sends this quartic $Q$ to $-Q(x_2,x_1,x_0)$, and with $x = x_0 + x_2$, $y = 2x_1$, $z = (x_0-x_2)/\\sqrt{-3}$ it becomes $\\sqrt{-3}$ times the rational equation $x^3y - xy^3 + 12x^3z + 3x^2yz - 12xy^2z - 3y^3z - 9xyz^2 - 12xz^3 - 3yz^3 = 0$.",
       "jacobian": {
-        "text": "$J$ is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication. The Jacobian of the <a href=\"example.html?id=g6-sporadic-g19\">genus 6 curve</a> that covers $C$ is isogenous to $J^2$."
+        "text": "$J_C$ is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication. The Jacobian of the <a href=\"example.html?id=g6-sporadic-g19\">genus 6 curve</a> that covers $C$ is isogenous to $J_C^2$."
       },
       "verified": "Recomputed on this site: the factored equation above expands to this quartic; the quartic is smooth over $\\overline{\\mathbb{Q}}$ (Gröbner basis of the Jacobian ideal). Not in the catalogue already: its numbers of points over $\\mathbb{F}_p$ for the primes $5 \\le p \\le 97$ differ from those of every other genus 3 plane quartic over $\\mathbb{Q}$ listed here (the plane quartics with <a href=\"example.html?id=s3-quartic-u13\">$S_3$ symmetry</a>, with <a href=\"example.html?id=u14\">trivial automorphism group</a> and with <a href=\"example.html?id=els-surviving-g3\">$C_2$ symmetry</a>, the Fricke–Macbeath quotient and the genus 3 quotient of the $[72,15]$ curve), and no member with parameter $t$ or $u$ a rational number of height at most 40 of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> or of the family with trivial automorphism group has the same point counts for $p \\le 23$ (this does not exclude members with other parameters).",
       "notes": "Added on 2026-12-24 from a submission with the label G.6.c quotient. The submitter states that $\\mathrm{Aut}(C)$ is trivial and that $C$ is a smooth genus 3 curve over $\\mathbb{Q}$; both were recomputed here. The equations in $(x_0,x_1,x_2)$ were not recomputed here. The Ceresa status is inherited from the parent entry, which is itself unchecked.",

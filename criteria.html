@@ -4,29 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011907"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011907">
-<link rel="stylesheet" href="assets/style.css?v=202701011907">
-<script src="assets/gate.js?v=202701011907"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011907"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011907"></script>
-<script defer src="data/examples.js?v=202701011907"></script>
-<script defer src="data/knowls.js?v=202701011907"></script>
-<script defer src="assets/site.js?v=202701011907"></script>
-<script defer src="assets/knowls.js?v=202701011907"></script>
+<script src="assets/theme.js?v=202701011909"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011909">
+<link rel="stylesheet" href="assets/style.css?v=202701011909">
+<script src="assets/gate.js?v=202701011909"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011909"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011909"></script>
+<script defer src="data/examples.js?v=202701011909"></script>
+<script defer src="data/knowls.js?v=202701011909"></script>
+<script defer src="assets/site.js?v=202701011909"></script>
+<script defer src="assets/knowls.js?v=202701011909"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
 <main>
   <h1 class="wide">Vanishing criteria</h1>
-  <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, $J$ is its Jacobian,
+  <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, $J_C$ is its Jacobian,
     and $\kappa(C)$ is its <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a>, taken with $\mathbb{Q}$-coefficients. The criteria are stated in terms of the action of
     $\mathrm{Aut}(C)$ on cohomology.</p>
 
   <h2 id="background">Background</h2>
-  <p>Fix a divisor $e$ of degree $1$ on $C$, with $\mathbb{Q}$-coefficients, and let $\iota_e \colon C \to J$, $P \mapsto [P - e]$, be the Abel–Jacobi map.
+  <p>Fix a divisor $e$ of degree $1$ on $C$, with $\mathbb{Q}$-coefficients, and let $\iota_e \colon C \to J_C$, $P \mapsto [P - e]$, be the Abel–Jacobi map.
     The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> is
-    $$\kappa(C, e) = [\iota_e(C)] - [-1]^*[\iota_e(C)] \in \mathrm{CH}_1(J)_{\mathbb{Q}},$$
+    $$\kappa(C, e) = [\iota_e(C)] - [-1]^*[\iota_e(C)] \in \mathrm{CH}_1(J_C)_{\mathbb{Q}},$$
     and the Gross–Kudla–Schoen <a class="knowl" data-knowl="modified-diagonal">modified diagonal cycle</a> is
     $$\Delta(C, e) = \Delta_{123} - \Delta_{12} - \Delta_{13} - \Delta_{23} + \Delta_1 + \Delta_2 + \Delta_3 \in \mathrm{CH}_1(C^3)_{\mathbb{Q}},$$
     where $\Delta_{123} = \{(x,x,x)\}$ is the small diagonal, $\Delta_{12} = \{(x,x,e)\}$ and so on, and $\Delta_1 = \{(x,e,e)\}$ and so on.
@@ -38,14 +38,14 @@
     The criteria below are stated for one or the other, depending on the source; by Theorem 1 they say the same.</p>
 
   <h2 id="laga-shnidman">Laga–Shnidman</h2>
-  <div class="thm"><p><span class="thm-head">Criterion A (Laga–Shnidman).</span> <em>If $H^3(J)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="rational-equivalence">rational equivalence</a>.</em> [LS24, Theorem A]</p></div>
-  <div class="thm"><p><span class="thm-head">Criterion B (Laga–Shnidman).</span> <em>Assume the <a class="knowl" data-knowl="hodge-conjecture">Hodge conjecture</a>. If $H^0(J, \Omega^3_J)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="algebraic-equivalence">algebraic equivalence</a>.</em> [LS24, Theorem B]</p></div>
+  <div class="thm"><p><span class="thm-head">Criterion A (Laga–Shnidman).</span> <em>If $H^3(J_C)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="rational-equivalence">rational equivalence</a>.</em> [LS24, Theorem A]</p></div>
+  <div class="thm"><p><span class="thm-head">Criterion B (Laga–Shnidman).</span> <em>Assume the <a class="knowl" data-knowl="hodge-conjecture">Hodge conjecture</a>. If $H^0(J_C, \Omega^3_{J_C})^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo <a class="knowl" data-knowl="algebraic-equivalence">algebraic equivalence</a>.</em> [LS24, Theorem B]</p></div>
   <p id="a-versus-b"><b>Criterion B without criterion A.</b> Write $V = H^0(C, \Omega^1)$ and $G = \mathrm{Aut}(C)$. Then $H^1(C) = V \oplus \overline{V}$ with
-    $\overline{V} \cong V^\vee$, and $H^3(J) = \bigwedge^3 H^1(C)$ splits by Hodge type as
+    $\overline{V} \cong V^\vee$, and $H^3(J_C) = \bigwedge^3 H^1(C)$ splits by Hodge type as
     $\bigwedge^3 V \oplus \bigl(\bigwedge^2 V \otimes \overline{V}\bigr) \oplus \bigl(V \otimes \bigwedge^2 \overline{V}\bigr) \oplus \bigwedge^3 \overline{V}$.
     Criterion B asks that $B = \dim\bigl(\bigwedge^3 V\bigr)^G$ vanish, which removes the outer terms. What is left is
-    $A = \dim H^3(J)^G = 2 \dim \mathrm{Hom}_G\bigl(V, \bigwedge^2 V\bigr)$. So when criterion B holds, criterion A fails exactly when
-    some irreducible constituent of $V$ also occurs in $\bigwedge^2 V$: these give $G$-invariant classes of Hodge type $(2,1)$ and $(1,2)$ in $H^3(J)$.
+    $A = \dim H^3(J_C)^G = 2 \dim \mathrm{Hom}_G\bigl(V, \bigwedge^2 V\bigr)$. So when criterion B holds, criterion A fails exactly when
+    some irreducible constituent of $V$ also occurs in $\bigwedge^2 V$: these give $G$-invariant classes of Hodge type $(2,1)$ and $(1,2)$ in $H^3(J_C)$.
     For a cyclic group this means three eigenvalues $\lambda, \mu, \nu$ of a generator on $V$ (the first two on independent forms) with $\lambda\mu = \nu$.
     For the dihedral group $D_n$, with $\rho_k$ the $2$-dimensional representation in which a rotation acts by $\zeta_n^{\pm k}$, it comes from
     $\rho_a \otimes \rho_b = \rho_{a+b} \oplus \rho_{a-b}$ (and $\rho_k \cong \rho_{-k} \cong \rho_{n-k}$). Each example decided by criterion B

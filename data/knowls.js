@@ -4,11 +4,11 @@
 window.CERESA_KNOWLS = {
   "ceresa-cycle": {
     "title": "Ceresa cycle",
-    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J$ and an arbitrary degree-one divisor $e$, we have an {{abel-jacobi|Abel–Jacobi map}} $\\iota_e \\colon C \\to J$, $x \\mapsto [x] - e$. The Ceresa cycle is defined by $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J).$$ It is {{homologically-trivial|homologically trivial}}, and does not depend on the choice of $e$ modulo {{algebraic-equivalence|algebraic equivalence}}."
+    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J_C$ and an arbitrary degree-one divisor $e$, we have an {{abel-jacobi|Abel–Jacobi map}} $\\iota_e \\colon C \\to J_C$, $x \\mapsto [x] - e$. The Ceresa cycle is defined by $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J_C).$$ It is {{homologically-trivial|homologically trivial}}, and does not depend on the choice of $e$ modulo {{algebraic-equivalence|algebraic equivalence}}."
   },
   "abel-jacobi": {
     "title": "Abel–Jacobi map",
-    "content": "Given a degree-one divisor $e$ on $C$, the map $\\iota_e\\colon C \\to J$, $x \\mapsto [x - e]$. For $g \\ge 1$ it is an embedding. More generally, an <em>Abel–Jacobi map</em> sends homologically trivial cycles to points of an {{intermediate-jacobian|intermediate Jacobian}}."
+    "content": "Given a degree-one divisor $e$ on $C$, the map $\\iota_e\\colon C \\to J_C$, $x \\mapsto [x - e]$. For $g \\ge 1$ it is an embedding. More generally, an <em>Abel–Jacobi map</em> sends homologically trivial cycles to points of an {{intermediate-jacobian|intermediate Jacobian}}."
   },
   "chow-group": {
     "title": "Chow group",
@@ -24,11 +24,11 @@ window.CERESA_KNOWLS = {
   },
   "griffiths-group": {
     "title": "Griffiths group",
-    "content": "$\\mathrm{Gr}_k(X)$ is the group of {{homologically-trivial|homologically trivial}} $k$-cycles modulo {{algebraic-equivalence|algebraic equivalence}}. Griffiths showed it can be non-zero (even infinitely generated, by Clemens). The image $\\bar\\kappa(C)$ of the {{ceresa-cycle|Ceresa cycle}} lives in $\\mathrm{Gr}_1(J)\\otimes\\mathbb{Q}$."
+    "content": "$\\mathrm{Gr}_k(X)$ is the group of {{homologically-trivial|homologically trivial}} $k$-cycles modulo {{algebraic-equivalence|algebraic equivalence}}. Griffiths showed it can be non-zero (even infinitely generated, by Clemens). The image $\\bar\\kappa(C)$ of the {{ceresa-cycle|Ceresa cycle}} lives in $\\mathrm{Gr}_1(J_C)\\otimes\\mathbb{Q}$."
   },
   "homologically-trivial": {
     "title": "Homologically trivial cycle",
-    "content": "A cycle whose class in cohomology (Betti, or ℓ-adic) is zero. The {{ceresa-cycle|Ceresa cycle}} is homologically trivial because $-1$ acts trivially on $H^{2g-2}(J)$."
+    "content": "A cycle whose class in cohomology (Betti, or ℓ-adic) is zero. The {{ceresa-cycle|Ceresa cycle}} is homologically trivial because $-1$ acts trivially on $H^{2g-2}(J_C)$."
   },
   "torsion": {
     "title": "Torsion / vanishing",
