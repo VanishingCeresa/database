@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011932"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011932">
-<link rel="stylesheet" href="assets/style.css?v=202701011932">
-<script src="assets/gate.js?v=202701011932"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011932"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011932"></script>
-<script defer src="data/examples.js?v=202701011932"></script>
-<script defer src="data/knowls.js?v=202701011932"></script>
-<script defer src="assets/site.js?v=202701011932"></script>
-<script defer src="assets/knowls.js?v=202701011932"></script>
+<script src="assets/theme.js?v=202701011934"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011934">
+<link rel="stylesheet" href="assets/style.css?v=202701011934">
+<script src="assets/gate.js?v=202701011934"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011934"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011934"></script>
+<script defer src="data/examples.js?v=202701011934"></script>
+<script defer src="data/knowls.js?v=202701011934"></script>
+<script defer src="assets/site.js?v=202701011934"></script>
+<script defer src="assets/knowls.js?v=202701011934"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -24,12 +24,11 @@
     $\mathrm{Aut}(C)$ on cohomology.</p>
 
   <h2 id="background">Background</h2>
-  <p>Chow groups are taken with $\mathbb{Q}$-coefficients, so &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients. Let $e$ be a divisor of degree $1$ on $C$, and let $\iota_e \colon C \to J_C$, $P \mapsto [P - e]$, be the Abel–Jacobi map.
-    The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> is
-    $$\kappa(C, e) = [\iota_e(C)] - [-1]^*[\iota_e(C)] \in \mathrm{CH}_1(J_C)_{\mathbb{Q}}.$$</p>
-  <div class="thm" id="modified-diagonal"><p><span class="thm-head">Definition.</span> Write $\Delta_C^{(m)}$ for the small diagonal in $C^m$, and $\mathrm{pr}_2$, $\mathrm{pr}_{13}$ for the projections of $C^3$ to the second factor and to the product of the first and the third. The <em>modified diagonal cycle</em> of Gross–Kudla–Schoen is
+  <p>Chow groups are taken with $\mathbb{Q}$-coefficients, so &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients.</p>
+  <p>The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> $\kappa(C, e)$, where $e$ is a divisor of degree $1$ on $C$, is closely related to a different cycle, which lives on $C^3$ and was introduced by Gross–Kudla–Schoen.</p>
+  <div class="thm" id="modified-diagonal"><p><span class="thm-head">Definition.</span> Let $e$ be a divisor of degree $1$ on $C$. Write $\Delta_C^{(m)}$ for the small diagonal in $C^m$, and $\mathrm{pr}_2$, $\mathrm{pr}_{13}$ for the projections of $C^3$ to the second factor and to the product of the first and the third. The <em>modified diagonal cycle</em> is
     $$\begin{aligned} \Gamma_3(C, e) = \Delta_C^{(3)} &- \Delta_C^{(2)} \times e - e \times \Delta_C^{(2)} - \mathrm{pr}_{13}^*\Delta_C^{(2)} \cdot \mathrm{pr}_2^*e \\ &+ e \times e \times C + e \times C \times e + C \times e \times e \;\in\; \mathrm{CH}_1(C^3)_{\mathbb{Q}}. \end{aligned}$$</p></div>
-  <p>Both cycles are homologically trivial.</p>
+  <p>Like the Ceresa cycle, it is homologically trivial. The precise relationship between the two is given by the following theorem.</p>
   <div class="thm" id="zhang"><p><span class="thm-head">Theorem 1</span> <span class="thm-note">(Zhang [Zha10, Theorem 1.5.5])</span>. <em>Let $e$ be a divisor of degree $1$ on $C$. Then
     $$\kappa(C, e) = 0 \iff \Gamma_3(C, e) = 0,$$
     and this can happen only if $e = K_C/(2g-2)$ in $\mathrm{CH}^1(C)_{\mathbb{Q}}$.</em></p></div>
@@ -42,7 +41,7 @@
   <div class="thm" id="quotient-prop"><p><span class="thm-head">Proposition 2</span> <span class="thm-note">[LR25, Proposition 6.1]</span>. <em>Let $\pi \colon C \to D$ be a finite morphism of curves of genus at least $2$, and let $e$ be a divisor of degree $1$ on $C$.
     If $\kappa(C, e) = 0$ in $\mathrm{CH}_1(J_C)_{\mathbb{Q}}$, then $\kappa(D, \pi_* e) = 0$ in $\mathrm{CH}_1(J_D)_{\mathbb{Q}}$.</em></p></div>
   <div class="proof"><p><span class="proof-head">Proof.</span> The morphism $\pi$ induces $\alpha = \pi_* \colon J_C \to J_D$, $[\textstyle\sum n_i P_i] \mapsto [\sum n_i \pi(P_i)]$, and
-    $\alpha \circ \iota_e = \iota_{\pi_* e} \circ \pi$, since $[P - e] \mapsto [\pi(P) - \pi_* e]$. So $\alpha$ maps $\iota_e(C)$ onto $\iota_{\pi_*e}(D)$ with degree $\deg \pi$, and
+    $\alpha \circ \iota_e = \iota_{\pi_* e} \circ \pi$, where $\iota_e \colon P \mapsto [P - e]$ is the Abel–Jacobi map, since $[P - e] \mapsto [\pi(P) - \pi_* e]$. So $\alpha$ maps $\iota_e(C)$ onto $\iota_{\pi_*e}(D)$ with degree $\deg \pi$, and
     $\alpha_*[\iota_e(C)] = \deg(\pi)\,[\iota_{\pi_* e}(D)]$. As $\alpha$ is a homomorphism, it commutes with $[-1]$, hence
     $$\alpha_*\,\kappa(C, e) = \deg(\pi)\, \kappa(D, \pi_* e).$$
     If $\kappa(C, e) = 0$, the right-hand side vanishes, and since $\deg \pi \neq 0$ and the coefficients are rational, $\kappa(D, \pi_* e) = 0$. <span class="qed">$\square$</span></p></div>
