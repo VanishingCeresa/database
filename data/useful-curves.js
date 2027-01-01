@@ -22,7 +22,7 @@
 //   criterion   optional: how the hypothesis of the criterion was checked
 //   verified    optional: what was recomputed on this site
 //   notes       optional: anything else
-// The last five are shown on the curve's own page; in them TeX goes between $...$ and {{jacobian|Jacobian}} is a definition.
+// The last five are shown on the curve's own page; in them TeX goes between $...$ and {{signature|signature}} is a definition.
 //
 // The label is built automatically as T.genus.dimension.letter, e.g. T.19.0.a (T for top-down), in the order of this file:
 // add new curves at the end. Every backslash is doubled: "\\mathbb{Q}(\\zeta_3)".

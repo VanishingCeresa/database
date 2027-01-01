@@ -17,7 +17,7 @@
 //   nonhyp      optional: why the curve is not hyperelliptic
 //   verified    optional: what was checked on this site
 //   notes       optional: anything else, e.g. why it is suspected and what is missing
-// The last three are shown on the curve's own page; in them TeX goes between $...$ and {{jacobian|Jacobian}} is a definition.
+// The last three are shown on the curve's own page; in them TeX goes between $...$ and {{signature|signature}} is a definition.
 //
 // The label is built automatically as U.genus.dimension.letter, e.g. U.3.0.a (U for unknown). The letters follow the order
 // of this file, both tables together, so add new curves at the end. When a curve is removed, add  "label": "U.3.0.b"  to the

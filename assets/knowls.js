@@ -1,7 +1,7 @@
 // LMFDB-style "knowls": clickable terms that open a definition box inside the page, below the line.
 //
-// In HTML pages:   <a class="knowl" data-knowl="hyperelliptic">hyperelliptic curves</a>
-// In JSON text:    {{hyperelliptic|hyperelliptic curves}}   (or just {{hyperelliptic}})
+// In HTML pages:   <a class="knowl" data-knowl="signature">signatures</a>
+// In JSON text:    {{signature|signatures}}   (or just {{signature}})
 // Definitions live in data/knowls.js.
 
 function loadKnowls() {

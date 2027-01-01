@@ -120,7 +120,7 @@ The toolbar is `NAV` at the top of `assets/site.js`. Every line of a drop-down l
 ## Definitions
 
 Underlined terms open a gray box with a definition. Definitions are in `data/knowls.js`.
-In a page: `<a class="knowl" data-knowl="jacobian">Jacobian</a>`. In the data: `{{jacobian|Jacobian}}`.
+In a page: `<a class="knowl" data-knowl="signature">signature</a>`. In the data: `{{signature|signature}}`.
 
 ## The catalogue page
 

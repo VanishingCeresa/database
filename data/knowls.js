@@ -4,19 +4,11 @@
 window.CERESA_KNOWLS = {
   "ceresa-cycle": {
     "title": "Ceresa cycle",
-    "content": "For a curve $C$ of genus $g \\ge 2$ with {{jacobian|Jacobian}} $J$ and {{abel-jacobi|Abel–Jacobi map}} $\\iota_e\\colon C \\to J$, the Ceresa cycle is $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J).$$ It is {{homologically-trivial|homologically trivial}}. With $\\mathbb{Q}$-coefficients and $e$ a {{canonical-divisor|canonical}} degree-one class $K_C/(2g-2)$, its class $\\kappa(C)$ does not depend on $e$. Introduced by Ceresa (1983)."
-  },
-  "hyperelliptic": {
-    "title": "Hyperelliptic curve",
-    "content": "A curve $C$ of genus $g \\ge 2$ admitting a degree-2 map $C \\to \\mathbb{P}^1$; equivalently, with a model $y^2 = f(x)$, $\\deg f \\in \\{2g+1, 2g+2\\}$ (char $\\neq 2$). The covering involution is the <em>hyperelliptic involution</em>; its $2g+2$ fixed points are the {{weierstrass-point|Weierstrass points}}. Every curve of genus 2 is hyperelliptic. The {{ceresa-cycle|Ceresa cycle}} of a hyperelliptic curve vanishes."
+    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J$ and {{abel-jacobi|Abel–Jacobi map}} $\\iota_e\\colon C \\to J$, the Ceresa cycle is $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J).$$ It is {{homologically-trivial|homologically trivial}}. With $\\mathbb{Q}$-coefficients and $e$ a {{canonical-divisor|canonical}} degree-one class $K_C/(2g-2)$, its class $\\kappa(C)$ does not depend on $e$. Introduced by Ceresa (1983)."
   },
   "weierstrass-point": {
     "title": "Weierstrass point (hyperelliptic case)",
-    "content": "On a {{hyperelliptic|hyperelliptic curve}}, the Weierstrass points are the fixed points of the hyperelliptic involution, i.e. the ramification points of $C \\to \\mathbb{P}^1$. Taking one as base point, the involution acts on the {{jacobian|Jacobian}} as $-1$."
-  },
-  "jacobian": {
-    "title": "Jacobian",
-    "content": "The Jacobian $J = \\mathrm{Pic}^0(C)$ of a curve $C$ of genus $g$ is a principally polarised abelian variety of dimension $g$ parametrising degree-zero divisor classes on $C$. The curve embeds in $J$ via the {{abel-jacobi|Abel–Jacobi map}}."
+    "content": "On a hyperelliptic curve, the Weierstrass points are the fixed points of the hyperelliptic involution, i.e. the ramification points of $C \\to \\mathbb{P}^1$. Taking one as base point, the involution acts on the Jacobian as $-1$."
   },
   "abel-jacobi": {
     "title": "Abel–Jacobi map",
@@ -54,13 +46,9 @@ window.CERESA_KNOWLS = {
     "title": "Canonical divisor",
     "content": "$K_C$ is the divisor class of the sheaf of differentials $\\Omega^1_C$, of degree $2g-2$. The class $\\xi = K_C/(2g-2)$ is the natural degree-one base point for the {{ceresa-cycle|Ceresa cycle}}."
   },
-  "automorphism-group": {
-    "title": "Automorphism group",
-    "content": "$\\mathrm{Aut}(C)$, the group of automorphisms of $C$ over an algebraic closure. For $g \\ge 2$ it is finite, of order at most $84(g-1)$ (Hurwitz bound; see {{hurwitz-curve|Hurwitz curve}}). It acts on $H^1(C)$ and on the cohomology of $J$; the vanishing criteria use the invariants of these actions."
-  },
   "signature": {
     "title": "Signature",
-    "content": "Let $C$ be a curve of genus $g \\ge 2$ with {{automorphism-group|automorphism group}} $G = \\mathrm{Aut}(C)$. The signature $[h;\\, e_1, \\dots, e_r]$ describes the quotient map $C \\to C/G$: $h$ is the genus of $C/G$, and $e_1, \\dots, e_r$ are the orders of its branch points, that is, the orders of the stabilisers in $G$ of the points of $C$ above them. They satisfy the Riemann–Hurwitz formula $$2g - 2 = |G|\\Bigl(2h - 2 + \\sum_{i=1}^{r}\\Bigl(1 - \\frac{1}{e_i}\\Bigr)\\Bigr).$$ For example, a {{hurwitz-curve|Hurwitz curve}} has signature $[0;\\, 2, 3, 7]$. When $G$ is trivial, $C/G = C$ and there are no branch points: the signature is $[g;\\, -]$. For a family, it is the signature of the general member."
+    "content": "Let $C$ be a curve of genus $g \\ge 2$ with automorphism group $G = \\mathrm{Aut}(C)$. The signature $[h;\\, e_1, \\dots, e_r]$ describes the quotient map $C \\to C/G$: $h$ is the genus of $C/G$, and $e_1, \\dots, e_r$ are the orders of its branch points, that is, the orders of the stabilisers in $G$ of the points of $C$ above them. They satisfy the Riemann–Hurwitz formula $$2g - 2 = |G|\\Bigl(2h - 2 + \\sum_{i=1}^{r}\\Bigl(1 - \\frac{1}{e_i}\\Bigr)\\Bigr).$$ For example, a {{hurwitz-curve|Hurwitz curve}} has signature $[0;\\, 2, 3, 7]$. When $G$ is trivial, $C/G = C$ and there are no branch points: the signature is $[g;\\, -]$. For a family, it is the signature of the general member."
   },
   "picard-curve": {
     "title": "Picard curve",
@@ -76,7 +64,7 @@ window.CERESA_KNOWLS = {
   },
   "hurwitz-curve": {
     "title": "Hurwitz curve",
-    "content": "A curve of genus $g \\ge 2$ whose {{automorphism-group|automorphism group}} attains the Hurwitz bound $84(g-1)$. Examples: the Klein quartic ($g=3$) and the Fricke–Macbeath curve ($g = 7$)."
+    "content": "A curve of genus $g \\ge 2$ whose automorphism group attains the Hurwitz bound $84(g-1)$. Examples: the Klein quartic ($g=3$) and the Fricke–Macbeath curve ($g = 7$)."
   },
   "harmonic-volume": {
     "title": "Harmonic volume",

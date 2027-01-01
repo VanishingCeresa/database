@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testing non-hyperellipticity | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011859"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011859">
-<link rel="stylesheet" href="assets/style.css?v=202701011859">
-<script src="assets/gate.js?v=202701011859"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011859"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011859"></script>
-<script defer src="data/examples.js?v=202701011859"></script>
-<script defer src="data/knowls.js?v=202701011859"></script>
-<script defer src="assets/site.js?v=202701011859"></script>
-<script defer src="assets/knowls.js?v=202701011859"></script>
+<script src="assets/theme.js?v=202701011902"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011902">
+<link rel="stylesheet" href="assets/style.css?v=202701011902">
+<script src="assets/gate.js?v=202701011902"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011902"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011902"></script>
+<script defer src="data/examples.js?v=202701011902"></script>
+<script defer src="data/knowls.js?v=202701011902"></script>
+<script defer src="assets/site.js?v=202701011902"></script>
+<script defer src="assets/knowls.js?v=202701011902"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
 <main>
   <h1 class="wide">Testing non-hyperellipticity</h1>
-  <p class="lede">The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> of a <a class="knowl" data-knowl="hyperelliptic">hyperelliptic</a> curve vanishes, so the catalogue records only curves proved to be non-hyperelliptic.
+  <p class="lede">The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> of a hyperelliptic curve vanishes, so the catalogue records only curves proved to be non-hyperelliptic.
     Throughout, $C$ is a curve of genus $g \ge 3$. Any one of the tests below is enough.</p>
 
   <h2 id="magma">By computer</h2>
@@ -31,7 +31,7 @@ Genus(C);</pre>
 
   <h2 id="automorphisms">Large automorphism groups</h2>
   <p>A hyperelliptic curve has comparatively few automorphisms. The following results of Qiu and Zhang [QZ24] make this precise.
-    They are used throughout the catalogue to show that curves with a large <a class="knowl" data-knowl="automorphism-group">automorphism group</a> are not hyperelliptic.</p>
+    They are used throughout the catalogue to show that curves with a large automorphism group are not hyperelliptic.</p>
 
   <div class="thm" id="qz-lemma-3-1-1"><p><span class="thm-head">Lemma 1</span> [QZ24, Lemma 3.1.1]. <em>Let $X$ be a hyperelliptic curve of genus $g \ge 2$
     and let $\sigma$ be its hyperelliptic involution. Then $\mathrm{Aut}(X)$ is a central extension of a finite subgroup of $\mathrm{PGL}_2(\mathbb{C})$
@@ -58,7 +58,7 @@ Genus(C);</pre>
     $$\varphi_K \colon C \longrightarrow \mathbb{P}^{g-1}, \qquad P \longmapsto [\omega_1(P) : \dots : \omega_g(P)].$$
     When $\varphi_K$ is a closed embedding it is called the <em>canonical embedding</em>, and its image, a curve of degree $2g-2$ not contained in a hyperplane, is the <em>canonical curve</em> or canonical model of $C$.</p>
   <p>Another basis changes $\varphi_K$ by an element of $\mathrm{PGL}_g$, so the canonical model is determined by $C$ up to a projective linear change of coordinates, and every automorphism of $C$ extends to a linear automorphism of $\mathbb{P}^{g-1}$.
-    The basic fact is that $K_C$ is very ample, that is, $\varphi_K$ is an embedding, exactly when $C$ is not <a class="knowl" data-knowl="hyperelliptic">hyperelliptic</a> [Har77, Prop. IV.5.2].
+    The basic fact is that $K_C$ is very ample, that is, $\varphi_K$ is an embedding, exactly when $C$ is not hyperelliptic [Har77, Prop. IV.5.2].
     If $C$ is hyperelliptic, say $y^2 = f(x)$ with double cover $\pi = x \colon C \to \mathbb{P}^1$, the differentials $x^i\,dx/y$ for $0 \le i \le g-1$ form a basis, so $\varphi_K = [1 : x : \dots : x^{g-1}]$ is $\pi$ followed by the rational normal curve of degree $g-1$ in $\mathbb{P}^{g-1}$: it is $2:1$ onto its image.</p>
   <p>So a curve given already canonically embedded is non-hyperelliptic, and this is often the quickest test: it suffices to recognise that the line bundle cut out by hyperplanes is the canonical bundle.</p>
   <div class="thm" id="canonical-prop"><p><span class="thm-head">Proposition 3.</span> <em>Let $C \subset \mathbb{P}^{g-1}$ be a smooth curve of genus $g \ge 3$ and degree $2g-2$, not contained in a hyperplane. Then $C$ is canonically embedded, and in particular $C$ is not hyperelliptic.</em></p></div>
@@ -86,7 +86,7 @@ Genus(C);</pre>
     <li><strong>Quadrics through the canonical curve.</strong> By Max Noether's theorem, $C$ is non-hyperelliptic exactly when
       $\mathrm{Sym}^2 H^0(C, K_C) \to H^0(C, 2K_C)$ is surjective. Equivalently, the canonical image lies on exactly
       $\tfrac{(g-2)(g-3)}{2}$ independent quadrics; in the hyperelliptic case it lies on $\tfrac{(g-1)(g-2)}{2}$.</li>
-    <li><strong>Involutions.</strong> The hyperelliptic involution is central in <a class="knowl" data-knowl="automorphism-group">$\mathrm{Aut}(C)$</a>, has $2g+2$ fixed points, and its quotient has genus $0$.
+    <li><strong>Involutions.</strong> The hyperelliptic involution is central in $\mathrm{Aut}(C)$, has $2g+2$ fixed points, and its quotient has genus $0$.
       So if no involution of $C$ has a quotient of genus $0$, then $C$ is non-hyperelliptic.</li>
     <li><strong>Size of the automorphism group.</strong> If $|\mathrm{Aut}(C)| &gt; \max\{8(g+1),\, 120\}$, then $C$ is not hyperelliptic
       (<a href="#qz-lemma-3-1-1">Lemma 1</a>). In particular, <a class="knowl" data-knowl="hurwitz-curve">Hurwitz curves</a> are never hyperelliptic (<a href="#qz-cor-3-1-2">Corollary 2</a>).</li>
