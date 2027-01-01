@@ -28,6 +28,7 @@
 //   relations   optional further relations, same form as parent plus "how", e.g. a curve that is also a quotient
 //               of another example: [{ "id": "...", "relation": "Quotient of", "how": "..." }]. "how" is a short
 //               justification kept in this file only: the page just says "This curve is a quotient of ..."
+//   bottomUp    when it is decided by the bottom-up criterion ("criterion": "Bottom-up criterion"): the id of the curve that it covers
 //   limits      for a family: the smooth curves (or families) that its closure in the moduli space M_g adds, that is, the limits
 //               of its members that are not members: [{ "id": "...", "how": "..." }]. "how" is kept in this file only.
 //               [] means that the family is closed in M_g. Leave it out when the closure is not known
@@ -2247,17 +2248,21 @@ window.CERESA_EXAMPLES = {
       ],
       "group": "C_2^3",
       "status": "chow",
-      "criterion": "See notes",
+      "criterion": "Bottom-up criterion",
+      "bottomUp": "ciani-chow",
       "nonhyp": {
         "proved": true,
         "how": "Every member is a smooth complete intersection of three quadrics in $\\mathbb{P}^4$, so it is canonically embedded and not hyperelliptic by <a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>. Indeed, for equations $x_{i+1}^2 = q_i(x_0,x_1)$ the intersection is smooth exactly when the $6$ zeros of $q_1q_2q_3$ on $\\mathbb{P}^1$ are distinct. The discriminants of the $q_i$ are all $4(t^2+3)$, and their resultants in pairs are constant multiples of products of $t-1$ and $t+1$, so this holds when $(t^2-1)(t^2+3) \\ne 0$."
       },
-      "proof": "Recorded in the model index of curve models (label C.5.d). The proof of torsion is not reproduced here.",
-      "methods": [],
+      "proof": "The <a href=\"criteria.html#bottom-up-chow\">bottom-up criterion</a> applies to the étale double cover $\\pi \\colon C \\to D$ of the <a href=\"example.html?id=ciani-chow\">Ciani quartic</a> $D = C/\\langle\\iota\\rangle$, where $\\iota$ changes the signs of $x_2, x_3, x_4$. (a) Let $G = C_2^3 \\subseteq \\mathrm{Aut}(C)$ be the group of sign changes of $x_2, x_3, x_4$. As $C$ is canonically embedded, $H^0(C,\\Omega^1)$ has basis $x_j\\,\\omega$, $j = 0, \\dots, 4$, where $\\omega$ is multiplied by the product of the three signs. So, with $\\chi_i$ the character giving the sign of $x_i$, $$H^0(C,\\Omega^1) = (\\chi_2\\chi_3\\chi_4)^{\\oplus 2} \\oplus \\chi_3\\chi_4 \\oplus \\chi_2\\chi_4 \\oplus \\chi_2\\chi_3,$$ and $H^1(C)$ is twice this representation. The only way to get the trivial character as a product of three of these is $\\chi_3\\chi_4 \\cdot \\chi_2\\chi_4 \\cdot \\chi_2\\chi_3$, so $\\bigl(\\bigwedge^3 H^1(C)\\bigr)^G$ has dimension $2^3 = 8$ and comes from the part of $H^1(C)$ where $\\iota$ acts trivially, which is $\\pi^*H^1(D)$. Hence $\\bigl(\\bigwedge^3 H^1(C)\\bigr)^{\\mathrm{Aut}(C)} \\subseteq \\pi^*H^3(J_D)$. (b<sub>1</sub>) The Ceresa cycle of $D$ is torsion in the Chow group. (b<sub>2</sub>) Since $\\pi$ is étale of degree $2$, $K_C = \\pi^*K_D$, so $\\pi_*(K_C/8) = 2K_D/8 = K_D/4$. This holds for every member.",
+      "methods": [
+        "Bottom-up criterion",
+        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$"
+      ],
       "credit": "",
       "year": "",
       "verified": "Computed on this site: the general member has $\\mathrm{Aut}(C) = C_2^3$, the sign changes of $x_2, x_3, x_4$; the quotient is the line with coordinates $(x_0:x_1)$, branched at the $6$ zeros of $q_1q_2q_3$. Checked by exact computation modulo several primes for two members. Special members may have more.",
-      "notes": "Added from the catalogue of recorded curve models, label C.5.d. Parameter restriction: $(t^2-1)(t^2+3) \\ne 0$. Criterion left blank until checked.",
+      "notes": "Added from the catalogue of recorded curve models, label C.5.d. Parameter restriction: $(t^2-1)(t^2+3) \\ne 0$.",
       "references": [],
       "seed": true,
       "parameters": [

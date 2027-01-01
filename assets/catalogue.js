@@ -40,7 +40,7 @@ const COLUMNS = [
   { id: "signature", head: "Signature",            knowl: "signature" },
   { id: "status",    head: "Torsion in",           key: "status" },
   { id: "nonhyp",    head: "Non-hyp.",             cls: "ctr",       title: "Proved non-hyperelliptic" },
-  { id: "criterion", head: "Decided by",           key: "criterion", title: "Everything that decides the example. QZ = Qiu–Zhang; LS(A), LS(B), LS(C) = Laga–Shnidman, criteria A and B, Theorem C; t-d(A), t-d(B) = top-down criterion, Chow and Griffiths versions; Quot.X = quotient of X; Q = Qiu; LiSh = Lilienfeldt–Shnidman; Lat = Laterveer; EN = Eskandari–Nemoto; * = a weaker conclusion" },
+  { id: "criterion", head: "Decided by",           key: "criterion", title: "Everything that decides the example. QZ = Qiu–Zhang; LS(A), LS(B), LS(C) = Laga–Shnidman, criteria A and B, Theorem C; t-d(A), t-d(B) = top-down criterion, Chow and Griffiths versions; b-u(A), b-u(B) = bottom-up criterion, likewise; Quot.X = quotient of X; Q = Qiu; LiSh = Lilienfeldt–Shnidman; Lat = Laterveer; EN = Eskandari–Nemoto; * = a weaker conclusion" },
 ];
 const COLS_KEY = "ceresa-hidden-columns";
 
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <tbody></tbody>
       </table>
     </div>
-    <p class="muted legend table-only">Decided by: QZ = Qiu–Zhang; LS(A), LS(B), LS(C) = Laga–Shnidman, criteria A and B, Theorem C; t-d(A), t-d(B) = top-down criterion, Chow and Griffiths versions; Quot.X = quotient of X; Q = Qiu; LiSh = Lilienfeldt–Shnidman; Lat = Laterveer; EN = Eskandari–Nemoto; * = a proof giving a weaker conclusion than the column “Torsion in”; – = no criterion recorded.</p>
+    <p class="muted legend table-only">Decided by: QZ = Qiu–Zhang; LS(A), LS(B), LS(C) = Laga–Shnidman, criteria A and B, Theorem C; t-d(A), t-d(B) = top-down criterion, Chow and Griffiths versions; b-u(A), b-u(B) = bottom-up criterion, likewise; Quot.X = quotient of X; Q = Qiu; LiSh = Lilienfeldt–Shnidman; Lat = Laterveer; EN = Eskandari–Nemoto; * = a proof giving a weaker conclusion than the column “Torsion in”; – = no criterion recorded.</p>
     </div>`;
   const tbody = root.querySelector("tbody");
   const state = { key: "label", dir: 1 };

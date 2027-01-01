@@ -287,6 +287,7 @@ const CRITERION_CODES = [
   [/^Eskandari–Nemoto/, "EN", "Eskandari–Nemoto"],
 ];
 const TOP_DOWN_CODES = { chow: ["t-d(A)", "top-down criterion, Chow version"], other: ["t-d(B)", "top-down criterion, Griffiths version"] };
+const BOTTOM_UP_CODES = { chow: ["b-u(A)", "bottom-up criterion, Chow version"], other: ["b-u(B)", "bottom-up criterion, Griffiths version"] };
 const labelLink = (x, cls = "label") => `<a class="${cls}" href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
 // For an example decided by the top-down criterion (r.topDown): " from " and a link to the curve that covers it.
 // Needs data/useful-curves.js and assets/useful-curves.js on the page; otherwise only the criterion is named.
@@ -308,6 +309,12 @@ function decidedCodes(r, examples) {
       out.push({ code, name, title: `${name}${c ? `, from ${labelOf(c)}` : ""}`, html: c ? `<a href="useful-curve.html?id=${encodeURIComponent(c.id)}">${code}</a>` : code, weaker });
       return;
     }
+    if (/^bottom-up/i.test(criterion)) {
+      const [code, name] = (status || r.status) === "chow" ? BOTTOM_UP_CODES.chow : BOTTOM_UP_CODES.other;
+      const d = find(r.bottomUp);
+      out.push({ code, name, title: `${name}${d ? `, from ${labelOf(d)}` : ""}`, html: d ? `<a href="example.html?id=${encodeURIComponent(d.id)}">${code}</a>` : code, weaker });
+      return;
+    }
     const known = CRITERION_CODES.find(([re]) => re.test(criterion || ""));
     if (known) out.push({ code: known[1], name: known[2], title: criterion, html: known[1], weaker });
   };
@@ -323,6 +330,8 @@ function decidedShortHTML(r, examples) {
 }
 function decidedHTML(r, examples) {
   const p = r.parent && examples.find(x => x.id === r.parent.id);
+  const below = r.bottomUp && examples.find(x => x.id === r.bottomUp);   // decided by the bottom-up criterion: the curve that r covers
+  if (below) return `<a href="criteria.html#bottom-up">${escapeHTML(r.criterion)}</a> from ${labelLink(below)}`;
   if (!p) return escapeHTML(r.criterion) + topDownHTML(r);
   const rel = `${escapeHTML(r.parent.relation || "From")} <a class="label" href="example.html?id=${encodeURIComponent(p.id)}">${escapeHTML(labelOf(p))}</a>`;
   // A member of a family is decided by a criterion: show it, with the family in brackets.
