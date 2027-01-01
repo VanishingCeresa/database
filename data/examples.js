@@ -328,6 +328,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "bielliptic-picard",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "{{bielliptic|Bielliptic}} Picard curves",
@@ -367,7 +368,7 @@ window.CERESA_EXAMPLES = {
         "LS24"
       ],
       "seed": true,
-      "notes": "The group and signature are those of the general member.",
+      "notes": "The group and signature are those of the general member. The family is closed in $\\mathcal{M}_3$: a smooth limit keeps the action of $C_6$, so it is again $y^3 = x^4 + ax^2 + c$; the discriminant $16c(a^2-4c)^2$ is non-zero, so $c \\ne 0$, and scaling gives the member $t = \\frac{a}{2\\sqrt{c}}$ (computed on this site).",
       "locus": {
         "group": "Chow group",
         "statement": "The Ceresa cycle of $C_t\\colon y^3 = x^4+2tx^2+1$ is torsion in the Chow group if and only if $$Q_t = \\bigl(\\sqrt[3]{t^2-1},\\ t\\bigr)$$ is a torsion point of the elliptic curve $y^2 = x^3+1$.",
@@ -693,6 +694,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "family-g5",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "A one-parameter family with $C_2^2 \\wr C_2$ symmetry",
@@ -741,7 +743,7 @@ window.CERESA_EXAMPLES = {
       "parameters": [
         "t"
       ],
-      "model": "Computed on this site. A curve of genus $5$ with an action of $C_2^2 \\wr C_2$ is a <a href=\"example.html?id=humbert\">Humbert curve</a> for the base group $C_2^4$, so it is $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, and $C \\to C/C_2^4 \\cong \\mathbb{P}^1$ is branched over the $5$ zeros of the $\\ell_k$. The remaining involution acts on $\\mathbb{P}^1$ preserving these $5$ points, so it fixes one of them and swaps the other two pairs; moving its fixed points to $0$ and $\\infty$, the branch points are $0, \\pm 1, \\pm t$, and $\\ell_0 = U$, $\\ell_{1,2} = U \\mp V$, $\\ell_{3,4} = U \\mp sV$ give the equations above. Conversely, for every $t$ with $t^2 \\neq 0, 1$ the involution $x_1 \\leftrightarrow x_2$, $x_3 \\leftrightarrow x_4$ together with the sign changes of the coordinates generates $(C_2^5/\\langle -1 \\rangle) \\rtimes C_2 \\cong C_2^2 \\wr C_2$: as a module over the swap, $C_2^5/\\langle -1 \\rangle$ is the sum of two regular representations. The parameters $t$, $-t$, $1/t$, $-1/t$ give isomorphic curves. Members with more symmetric branch points have a larger automorphism group.",
+      "model": "Computed on this site. A curve of genus $5$ with an action of $C_2^2 \\wr C_2$ is a <a href=\"example.html?id=humbert\">Humbert curve</a> for the base group $C_2^4$, so it is $x_k^2 = \\ell_k(U,V)$, $k = 0, \\dots, 4$, and $C \\to C/C_2^4 \\cong \\mathbb{P}^1$ is branched over the $5$ zeros of the $\\ell_k$. The remaining involution acts on $\\mathbb{P}^1$ preserving these $5$ points, so it fixes one of them and swaps the other two pairs; moving its fixed points to $0$ and $\\infty$, the branch points are $0, \\pm 1, \\pm t$, and $\\ell_0 = U$, $\\ell_{1,2} = U \\mp V$, $\\ell_{3,4} = U \\mp sV$ give the equations above. Conversely, for every $t$ with $t^2 \\neq 0, 1$ the involution $x_1 \\leftrightarrow x_2$, $x_3 \\leftrightarrow x_4$ together with the sign changes of the coordinates generates $(C_2^5/\\langle -1 \\rangle) \\rtimes C_2 \\cong C_2^2 \\wr C_2$: as a module over the swap, $C_2^5/\\langle -1 \\rangle$ is the sum of two regular representations. The parameters $t$, $-t$, $1/t$, $-1/t$ give isomorphic curves. Members with more symmetric branch points have a larger automorphism group. The family is closed in $\\mathcal{M}_5$: a smooth limit keeps the action of $C_2^2 \\wr C_2$, so by the first part of this argument it is again a member.",
       "jacobian": {
         "decomposition": "J \\sim E_0 \\times E_1^2 \\times E_2^2",
         "text": "Here $E_0, E_1, E_2$ are the double covers of $\\mathbb{P}^1$ branched at $\\{\\pm1, \\pm t\\}$, $\\{0, 1, \\pm t\\}$ and $\\{0, \\pm1, t\\}$, with $$j(E_0) = \\frac{16(t^4+14t^2+1)^3}{t^2(t^2-1)^4}, \\qquad j(E_1) = \\frac{64(t^2+3)^3}{(t^2-1)^2}, \\qquad j(E_2) = \\frac{64(3t^2+1)^3}{t^2(t^2-1)^2}.$$ It is the decomposition of a <a href=\"example.html?id=humbert\">Humbert curve</a>, for the branch points $0, \\pm1, \\pm t$."
