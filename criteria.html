@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701012008"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012008">
-<link rel="stylesheet" href="assets/style.css?v=202701012008">
-<script src="assets/gate.js?v=202701012008"></script>
-<script defer src="assets/katex/katex.min.js?v=202701012008"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012008"></script>
-<script defer src="data/examples.js?v=202701012008"></script>
-<script defer src="data/knowls.js?v=202701012008"></script>
-<script defer src="assets/site.js?v=202701012008"></script>
-<script defer src="assets/knowls.js?v=202701012008"></script>
+<script src="assets/theme.js?v=202701012011"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012011">
+<link rel="stylesheet" href="assets/style.css?v=202701012011">
+<script src="assets/gate.js?v=202701012011"></script>
+<script defer src="assets/katex/katex.min.js?v=202701012011"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012011"></script>
+<script defer src="data/examples.js?v=202701012011"></script>
+<script defer src="data/knowls.js?v=202701012011"></script>
+<script defer src="assets/site.js?v=202701012011"></script>
+<script defer src="assets/knowls.js?v=202701012011"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
 <main>
   <h1 class="wide">Vanishing criteria</h1>
-  <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, and $J_C$ is its Jacobian.</p>
+  <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, and $J_C$ is its Jacobian.
+    A cover $\pi \colon C \to D$ is a non-constant morphism between two such curves.</p>
 
   <h2 id="background">Background</h2>
   <p>Chow groups are taken with $\mathbb{Q}$-coefficients, so &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients.</p>
@@ -35,9 +36,9 @@
 
   <h2 id="quotients">Quotients</h2>
   <p>A vanishing result passes from a curve to all of its quotients, and more generally to every curve it covers.</p>
-  <div class="thm" id="quotient-prop"><p><span class="thm-head">Proposition 2</span> <span class="thm-note">[LR25, Proposition 6.1]</span>. <em>Let $\pi \colon C \to D$ be a finite morphism of curves of genus at least $2$, and let $e$ be a divisor of degree $1$ on $C$.
+  <div class="thm" id="quotient-prop"><p><span class="thm-head">Proposition 2</span> <span class="thm-note">[LR25, Proposition 6.1]</span>. <em>Let $\pi \colon C \to D$ be a cover, and let $e$ be a divisor of degree $1$ on $C$.
     If $\kappa(C, e) = 0$ in $\mathrm{CH}_1(J_C)_{\mathbb{Q}}$, then $\kappa(D, \pi_* e) = 0$ in $\mathrm{CH}_1(J_D)_{\mathbb{Q}}$.</em></p></div>
-  <div class="proof"><p><span class="proof-head">Proof.</span> The morphism $\pi$ induces $\alpha = \pi_* \colon J_C \to J_D$, $[\textstyle\sum n_i P_i] \mapsto [\sum n_i \pi(P_i)]$, and
+  <div class="proof"><p><span class="proof-head">Proof.</span> The cover $\pi$ induces $\alpha = \pi_* \colon J_C \to J_D$, $[\textstyle\sum n_i P_i] \mapsto [\sum n_i \pi(P_i)]$, and
     $\alpha \circ \iota_e = \iota_{\pi_* e} \circ \pi$, where $\iota_e \colon P \mapsto [P - e]$ is the Abel–Jacobi map, since $[P - e] \mapsto [\pi(P) - \pi_* e]$. So $\alpha$ maps $\iota_e(C)$ onto $\iota_{\pi_*e}(D)$ with degree $\deg \pi$, and
     $\alpha_*[\iota_e(C)] = \deg(\pi)\,[\iota_{\pi_* e}(D)]$. As $\alpha$ is a homomorphism, it commutes with $[-1]$, hence
     $$\alpha_*\,\kappa(C, e) = \deg(\pi)\, \kappa(D, \pi_* e).$$
@@ -46,43 +47,42 @@
     $$\pi_*\bigl(K_C/(2g_C-2)\bigr) = K_D/(2g_D-2) \quad \text{in } \mathrm{CH}^1(D)_{\mathbb{Q}}.$$</p></div>
 
   <h2 id="qiu-zhang">Qiu–Zhang</h2>
-  <div class="thm"><p><span class="thm-head">Criterion</span> <span class="thm-note">(Qiu–Zhang [QZ24])</span>. <em>If $\bigl(H^1(C)^{\otimes 3}\bigr)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C) = 0$ in the Chow group.</em></p></div>
+  <div class="thm"><p><span class="thm-head">Criterion</span> <span class="thm-note">(Qiu–Zhang [QZ24])</span>. <em>If $\bigl(H^1(C)^{\otimes 3}\bigr)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo rational equivalence.</em></p></div>
   <p class="todo">Add details here.</p>
 
   <h2 id="laga-shnidman">Laga–Shnidman</h2>
   <div class="thm"><p><span class="thm-head">Criterion A</span> <span class="thm-note">(Laga–Shnidman [LS24, Theorem A])</span>. <em>If $H^3(J_C)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo rational equivalence.</em></p></div>
-  <div class="thm"><p><span class="thm-head">Criterion B</span> <span class="thm-note">(Laga–Shnidman [LS24, Theorem B])</span>. <em>Assume the Hodge conjecture. If $H^0(J_C, \Omega^3_{J_C})^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo algebraic equivalence.</em></p></div>
+  <div class="thm"><p><span class="thm-head">Criterion B</span> <span class="thm-note">(Laga–Shnidman [LS24, Theorem B])</span>. <em>Assume the Hodge conjecture. If $H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo algebraic equivalence.</em></p></div>
   <p class="todo">Add details here.</p>
 
   <h2 id="top-down">Top-down criterion</h2>
-  <p>One can refine the criteria of Laga–Shnidman by considering covers. For a cover $f \colon C \to D$, let $f_*$ be the map $H^3(J_C) = \bigwedge^3 H^1(C) \to \bigwedge^3 H^1(D) = H^3(J_D)$ induced by $f_* \colon H^1(C) \to H^1(D)$.
-    It sends $H^0(J_C, \Omega^3)$ to $H^0(J_D, \Omega^3)$.</p>
-  <div class="thm" id="top-down-griffiths"><p><span class="thm-head">Top-down criterion</span> <span class="thm-note">(Griffiths version)</span>. <em>Assume the Hodge conjecture. Let $f \colon C \to D$ be a cover.
-    If $f_*\bigl(H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo algebraic equivalence.</em></p></div>
-  <div class="thm" id="top-down-chow"><p><span class="thm-head">Top-down criterion</span> <span class="thm-note">(Chow version)</span>. <em>Let $f \colon C \to D$ be a cover. If $f_*\bigl(H^3(J_C)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo rational equivalence.</em></p></div>
+  <p>One can refine the criteria of Laga–Shnidman by considering covers. For a cover $\pi \colon C \to D$, let
+    $\pi_* \colon H^3(J_C) = \bigwedge^3 H^1(C) \to \bigwedge^3 H^1(D) = H^3(J_D)$ be the map induced by $\pi_* \colon H^1(C) \to H^1(D)$. It sends $H^0(J_C, \Omega^3)$ to $H^0(J_D, \Omega^3)$.</p>
+  <div class="thm" id="top-down-griffiths"><p><span class="thm-head">Top-down criterion</span> <span class="thm-note">(Griffiths version)</span>. <em>Assume the Hodge conjecture. Let $\pi \colon C \to D$ be a cover.
+    If $\pi_*\bigl(H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo algebraic equivalence.</em></p></div>
+  <div class="thm" id="top-down-chow"><p><span class="thm-head">Top-down criterion</span> <span class="thm-note">(Chow version)</span>. <em>Let $\pi \colon C \to D$ be a cover. If $\pi_*\bigl(H^3(J_C)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo rational equivalence.</em></p></div>
   <p>For $D = C$ these are criteria B and A.</p>
   <p>The curves $C$ used in this way, with the curves $D$ that they cover, are listed in <a href="useful-curves.html">useful curves</a>.</p>
 
   <h2 id="bottom-up">Bottom-up criterion</h2>
-  <p>In the other direction, the vanishing of $\kappa(D)$ can imply that of $\kappa(C)$, when the invariants of $\mathrm{Aut}(C)$ come from $D$. Let $\pi \colon C \to D$ be a non-constant morphism with $g_D \ge 2$, and let
+  <p>In the other direction, the vanishing of $\kappa(D)$ can imply that of $\kappa(C)$, when the invariants of $\mathrm{Aut}(C)$ come from $D$. For a cover $\pi \colon C \to D$, let
     $\pi^* \colon H^3(J_D) = \bigwedge^3 H^1(D) \to \bigwedge^3 H^1(C) = H^3(J_C)$ be the map induced by $\pi^* \colon H^1(D) \to H^1(C)$. It sends $H^0(J_D, \Omega^3)$ to $H^0(J_C, \Omega^3)$.</p>
-  <div class="thm" id="bottom-up-griffiths"><p><span class="thm-head">Bottom-up criterion</span> <span class="thm-note">(Griffiths version)</span>. <em>Assume the Hodge conjecture. Suppose that</em></p>
+  <div class="thm" id="bottom-up-griffiths"><p><span class="thm-head">Bottom-up criterion</span> <span class="thm-note">(Griffiths version)</span>. <em>Assume the Hodge conjecture. Let $\pi \colon C \to D$ be a cover. Suppose that</em></p>
     <ul class="conditions">
       <li><span>(a)</span> $H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)} \subseteq \pi^* H^0(J_D, \Omega^3)$;</li>
       <li><span>(b)</span> <em>$\kappa(D)$ is torsion modulo algebraic equivalence.</em></li>
     </ul>
     <p><em>Then $\kappa(C)$ is torsion modulo algebraic equivalence.</em></p></div>
-  <div class="thm" id="bottom-up-chow"><p><span class="thm-head">Bottom-up criterion</span> <span class="thm-note">(Chow version)</span>. <em>Let $\theta \in \bigwedge^2 H^1(C)$ be the class of the theta divisor, and let $e = K_C/(2g_C-2)$. Suppose that</em></p>
+  <div class="thm" id="bottom-up-chow"><p><span class="thm-head">Bottom-up criterion</span> <span class="thm-note">(Chow version)</span>. <em>Let $\pi \colon C \to D$ be a cover. Let $\theta \in \bigwedge^2 H^1(C) = H^2(J_C)$ be the class of the theta divisor, and let $e = K_C/(2g_C-2)$. Suppose that</em></p>
     <ul class="conditions">
-      <li><span>(a)</span> $\bigl(\bigwedge^3 H^1(C)\bigr)^{\mathrm{Aut}(C)} \subseteq \theta \wedge H^1(C) + \pi^* H^3(J_D)$;</li>
+      <li><span>(a)</span> $H^3(J_C)^{\mathrm{Aut}(C)} \subseteq \theta \wedge H^1(C) + \pi^* H^3(J_D)$;</li>
       <li><span>(b)</span> $(\pi \times \pi \times \pi)_*\,\Gamma_3(C, e) = \deg(\pi) \cdot \Gamma_3(D, \pi_* e) = 0$.</li>
     </ul>
-    <p><em>Then $\kappa(C) = 0$. Condition</em> (b) <em>is equivalent to the following two conditions together:</em></p>
+    <p><em>Then $\kappa(C)$ is torsion modulo rational equivalence. Condition</em> (b) <em>is equivalent to the following two conditions together:</em></p>
     <ul class="conditions">
-      <li><span>(b<sub>1</sub>)</span> $\kappa(D) = 0$;</li>
+      <li><span>(b<sub>1</sub>)</span> <em>$\kappa(D)$ is torsion modulo rational equivalence;</em></li>
       <li><span>(b<sub>2</sub>)</span> $\pi_*\bigl(K_C/(2g_C-2)\bigr) = K_D/(2g_D-2)$ <em>in</em> $\mathrm{CH}^1(D)_{\mathbb{Q}}$.</li>
     </ul></div>
-  <p>The Griffiths version needs no condition on the canonical divisors, because modulo algebraic equivalence the Ceresa cycle does not depend on the choice of $e$.</p>
 
   <p>Before applying any of these criteria, <a href="non-hyperelliptic.html">check that the curve is not hyperelliptic</a>. To check the hypotheses in practice, see the <a href="implementation.html">implementation</a>.</p>
 </main>
