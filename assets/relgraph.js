@@ -8,7 +8,7 @@
 // a curve, or a family, that is in the closure of the family without belonging to it.
 // In the program the first two are { from, to } as in the data, "from is a quotient of to" and "from is a member of to"; only
 // the head of the arrow is at the other end for a quotient (HEAD_AT_START).
-// A membership implied by a chain of memberships is not drawn. The examples without relations are shown apart.
+// A membership implied by a chain of memberships is not drawn; nor is, in the nested families, a quotient implied by a chain of quotients. The examples without relations are shown apart.
 // The layouts are computed from data/examples.js: nothing has to be placed by hand when an example is added.
 
 // ---------------------------------------------------------------------------
@@ -465,7 +465,7 @@ function drawGraphView(stage, model, width) {
 // column of their own at the right.
 // ---------------------------------------------------------------------------
 function drawNestedView(stage, model, width) {
-  const { nodes, edges } = model;
+  const { nodes } = model, edges = withoutImplied(model.edges, "quotient");   // a quotient of a quotient gets no arrow of its own
   const AXIS = 88, PAD = 9, GAP = 8, BETWEEN = 66, STACK = 3;
   const members = new Map(nodes.map(n => [n.id, []])), box = new Map(), arrows = [], limits = edges.filter(e => e.kind === "limit");
   const inside = (id, other) => { for (let p = id; p; p = box.get(p)) if (p === other) return true; return false; };
