@@ -6,10 +6,6 @@ window.CERESA_KNOWLS = {
     "title": "Ceresa cycle",
     "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J$ and {{abel-jacobi|Abel–Jacobi map}} $\\iota_e\\colon C \\to J$, the Ceresa cycle is $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J).$$ It is {{homologically-trivial|homologically trivial}}. With $\\mathbb{Q}$-coefficients and $e$ a {{canonical-divisor|canonical}} degree-one class $K_C/(2g-2)$, its class $\\kappa(C)$ does not depend on $e$. Introduced by Ceresa (1983)."
   },
-  "weierstrass-point": {
-    "title": "Weierstrass point (hyperelliptic case)",
-    "content": "On a hyperelliptic curve, the Weierstrass points are the fixed points of the hyperelliptic involution, i.e. the ramification points of $C \\to \\mathbb{P}^1$. Taking one as base point, the involution acts on the Jacobian as $-1$."
-  },
   "abel-jacobi": {
     "title": "Abel–Jacobi map",
     "content": "Given a degree-one divisor $e$ on $C$, the map $\\iota_e\\colon C \\to J$, $x \\mapsto [x - e]$. For $g \\ge 1$ it is an embedding. More generally, an <em>Abel–Jacobi map</em> sends homologically trivial cycles to points of an {{intermediate-jacobian|intermediate Jacobian}}."
@@ -65,10 +61,6 @@ window.CERESA_KNOWLS = {
   "hurwitz-curve": {
     "title": "Hurwitz curve",
     "content": "A curve of genus $g \\ge 2$ whose automorphism group attains the Hurwitz bound $84(g-1)$. Examples: the Klein quartic ($g=3$) and the Fricke–Macbeath curve ($g = 7$)."
-  },
-  "harmonic-volume": {
-    "title": "Harmonic volume",
-    "content": "An analytic invariant of a compact Riemann surface defined by B. Harris using iterated integrals of harmonic 1-forms. It is related to the Abel–Jacobi image of the {{ceresa-cycle|Ceresa cycle}}; showing it is non-torsion proves $\\bar\\kappa(C) \\neq 0$."
   },
   "intermediate-jacobian": {
     "title": "Intermediate Jacobian",
