@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011926"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011926">
-<link rel="stylesheet" href="assets/style.css?v=202701011926">
-<script src="assets/gate.js?v=202701011926"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011926"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011926"></script>
-<script defer src="data/examples.js?v=202701011926"></script>
-<script defer src="data/knowls.js?v=202701011926"></script>
-<script defer src="assets/site.js?v=202701011926"></script>
-<script defer src="assets/knowls.js?v=202701011926"></script>
+<script src="assets/theme.js?v=202701011930"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011930">
+<link rel="stylesheet" href="assets/style.css?v=202701011930">
+<script src="assets/gate.js?v=202701011930"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011930"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011930"></script>
+<script defer src="data/examples.js?v=202701011930"></script>
+<script defer src="data/knowls.js?v=202701011930"></script>
+<script defer src="assets/site.js?v=202701011930"></script>
+<script defer src="assets/knowls.js?v=202701011930"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -33,8 +33,8 @@
   <div class="thm" id="zhang"><p><span class="thm-head">Theorem 1</span> <span class="thm-note">(Zhang [Zha10, Theorem 1.5.5])</span>. <em>Let $e$ be a divisor of degree $1$ on $C$. Then
     $$\kappa(C, e) = 0 \iff \Gamma_3(C, e) = 0,$$
     and this can happen only if $e = K_C/(2g-2)$ in $\mathrm{CH}^1(C)_{\mathbb{Q}}$.</em></p></div>
-  <p>So the natural choice of $e$ is the canonical one, $\xi = K_C/(2g-2)$:
-    throughout this site, $\kappa(C) = \kappa(C, \xi)$ and &ldquo;the Ceresa cycle vanishes&rdquo; means that $\kappa(C)$ is torsion, equivalently that $\Gamma_3(C, \xi)$ is.
+  <p>So the natural choice of $e$ is $K_C/(2g-2)$:
+    throughout this site, $\kappa(C) = \kappa\bigl(C, K_C/(2g-2)\bigr)$ and &ldquo;the Ceresa cycle vanishes&rdquo; means that $\kappa(C)$ is torsion, equivalently that $\Gamma_3\bigl(C, K_C/(2g-2)\bigr)$ is.
     The criteria below are stated for one or the other, depending on the source; by Theorem 1 they say the same.</p>
 
   <h2 id="quotients">Quotients</h2>
@@ -47,8 +47,9 @@
     $\alpha_*[\iota_e(C)] = \deg(\pi)\,[\iota_{\pi_* e}(D)]$. As $\alpha$ is a homomorphism, it commutes with $[-1]$, hence
     $$\alpha_*\,\kappa(C, e) = \deg(\pi)\, \kappa(D, \pi_* e).$$
     If $\kappa(C, e) = 0$, the right-hand side vanishes, and since $\deg \pi \neq 0$ and the coefficients are rational, $\kappa(D, \pi_* e) = 0$. <span class="qed">$\square$</span></p></div>
-  <div class="thm remark" id="canonical-base-point"><p><span class="thm-head">Remark.</span> For the canonical base points $\xi_C = K_C/(2g_C-2)$ and $\xi_D = K_D/(2g_D-2)$, if $\kappa(C) = 0$, one gets $\pi_*\xi_C = \xi_D$ in $\mathrm{CH}^1(D)_{\mathbb{Q}}$ for free:
-    Proposition 2 gives $\kappa(D, \pi_*\xi_C) = 0$, and then $(2g_D-2)\,\pi_*\xi_C = K_D$ by Zhang's theorem (Theorem 1). Hence $\kappa(D) = 0$.</p></div>
+  <div class="thm remark" id="canonical-pushforward"><p><span class="thm-head">Remark.</span> If $\kappa(C) = 0$, one gets for free that
+    $$\pi_*\Bigl(\frac{K_C}{2g_C-2}\Bigr) = \frac{K_D}{2g_D-2} \quad \text{in } \mathrm{CH}^1(D)_{\mathbb{Q}}.$$
+    Indeed, Proposition 2 gives $\kappa(D, \pi_*e) = 0$ for $e = K_C/(2g_C-2)$, and then $\pi_*e = K_D/(2g_D-2)$ by Zhang's theorem (Theorem 1). Hence $\kappa(D) = 0$.</p></div>
 
   <h2 id="qiu-zhang">Qiu–Zhang</h2>
   <div class="thm"><p><span class="thm-head">Criterion</span> <span class="thm-note">(Qiu–Zhang [QZ24])</span>. <em>If $\bigl(H^1(C)^{\otimes 3}\bigr)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C) = 0$ in the Chow group.</em></p></div>

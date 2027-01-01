@@ -297,7 +297,6 @@ code { font-size: .82em; }
 .thm-note { font-style: normal; }
 .thm em { font-style: italic; }
 .thm .katex-display, .proof .katex-display { margin: .7em 0; overflow-x: auto; overflow-y: hidden; }
-.thm .katex-display:last-child { margin-bottom: .1em; }
 .thm.remark { background: none; border: 0; padding: 0; }
 .thm.remark .thm-head { font-style: italic; font-weight: 400; color: inherit; margin-right: .2em; }
 .checked { border-left: 3px solid var(--green-edge); padding-left: .9rem; }
@@ -377,6 +376,8 @@ ul.refs { padding-left: 1.2rem; }
 .lm-body > h2 { font: 700 22px/1.35 var(--display); color: var(--lavender); margin: 1.4rem 0 .6rem; padding: 2px 0 5px; max-width: none; }
 .lm-body p, .lm-body ul { padding-left: 8.4px; margin: .9em 0; max-width: 95ch; }
 .lm-body li { max-width: none; }
+.lm-body .thm { margin-left: 8.4px; }
+.lm-body .thm p { margin: 0; padding: 0; max-width: none; }
 .lm-rows { border-collapse: collapse; margin: 0 0 .4rem 8.4px; width: auto; }
 .lm-rows td { border: 0; padding: 1px 10px 1px 0; vertical-align: baseline; background: none; white-space: normal; cursor: default; }
 .lm-rows td.lm-key { padding-right: 1.2rem; white-space: nowrap; }
