@@ -89,7 +89,7 @@ The top of that file explains every field.
   "equations": ["x^3z + 2y^3z + 3x^2y^2 + 3xyz^2 - z^4 = 0"],
   "group": "S_3",
   "suspected": "chow",         // the table it appears in: "chow" or "griffiths"
-  "griffithsLocus": "s3-quartic-u13"   // for "chow": id of the family or curve of data/examples.js, known for Griffiths, containing it
+  "griffithsLocus": "s3-quartic"   // for "chow": id of the family or curve of data/examples.js, known for Griffiths, containing it
 }
 ```
 
@@ -139,7 +139,7 @@ in `assets/relgraph.js`.
 A family can also have `limits`: the curves, or families, that its closure in the moduli space adds without being members of it.
 
 ```js
-"limits": [{ "id": "picard-t0", "how": "Why, kept in the data file only." }]
+"limits": [{ "id": "sg162-19-limit", "how": "Why, kept in the data file only." }]
 ```
 
 Use `"limits": []` for a family that is closed, and leave the field out when the closure is not known. The pages of the family and

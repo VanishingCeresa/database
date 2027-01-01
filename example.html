@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701012123"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012123">
-<link rel="stylesheet" href="assets/style.css?v=202701012123">
-<script src="assets/gate.js?v=202701012123"></script>
-<script defer src="assets/katex/katex.min.js?v=202701012123"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012123"></script>
-<script defer src="data/examples.js?v=202701012123"></script>
-<script defer src="data/useful-curves.js?v=202701012123"></script>
-<script defer src="data/knowls.js?v=202701012123"></script>
-<script defer src="assets/site.js?v=202701012123"></script>
-<script defer src="assets/useful-curves.js?v=202701012123"></script>
-<script defer src="assets/knowls.js?v=202701012123"></script>
+<script src="assets/theme.js?v=202701012126"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012126">
+<link rel="stylesheet" href="assets/style.css?v=202701012126">
+<script src="assets/gate.js?v=202701012126"></script>
+<script defer src="assets/katex/katex.min.js?v=202701012126"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012126"></script>
+<script defer src="data/examples.js?v=202701012126"></script>
+<script defer src="data/useful-curves.js?v=202701012126"></script>
+<script defer src="data/knowls.js?v=202701012126"></script>
+<script defer src="assets/site.js?v=202701012126"></script>
+<script defer src="assets/useful-curves.js?v=202701012126"></script>
+<script defer src="assets/knowls.js?v=202701012126"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   try { data = await loadExamples(); }
   catch (e) { main.innerHTML = `<p class="notice">${escapeHTML(e.message)}</p>`; return; }
   const r = data.examples.find(x => x.id === id || labelOf(x) === id);
+  if (!r && followRenamed(id)) return;
   if (!r) { main.innerHTML = `<h1>No such example</h1><p>There is no example called <code>${escapeHTML(id)}</code>. <a href="index.html">Back to the catalogue</a></p>`; return; }
 
   document.title = `${labelOf(r)} | ${SITE.title}`;

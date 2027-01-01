@@ -2123,7 +2123,7 @@ window.CERESA_EXAMPLES = {
       ]
     },
     {
-      "id": "g6-sporadic-g19",
+      "id": "g19-quotient-g6",
       "added": "2026-12-19",
       "type": "curve",
       "dimension": 0,
@@ -2132,7 +2132,7 @@ window.CERESA_EXAMPLES = {
       "model": "Here $\\zeta_3 = e^{2\\pi i/3}$.",
       "jacobian": {
         "decomposition": "J_C \\sim A^2",
-        "text": "Here $A$ is the Jacobian of the <a href=\"example.html?id=g6c-quotient-g3\">genus 3 quotient</a> by $(x,y) \\mapsto (1/x,1/y)$, an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication."
+        "text": "Here $A$ is the Jacobian of the <a href=\"example.html?id=g6-quotient-g3\">genus 3 quotient</a> by $(x,y) \\mapsto (1/x,1/y)$, an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication."
       },
       "genus": 6,
       "gap": [
@@ -2319,7 +2319,7 @@ window.CERESA_EXAMPLES = {
       "seed": true
     },
     {
-      "id": "x5a-klein",
+      "id": "g21-quotient-g5-c2c2",
       "added": "2026-12-19",
       "type": "curve",
       "dimension": 0,
@@ -2345,12 +2345,12 @@ window.CERESA_EXAMPLES = {
       "group": "C_2^2",
       "status": "griffiths",
       "criterion": "Top-down criterion",
-      "topDown": "x21",
+      "topDown": "g21-order-384",
       "nonhyp": {
         "proved": true,
         "how": "The quotient of $C$ by the involution $\\sigma(x,y) = (x,-y)$ has genus $1$. Indeed, put $a = \\frac{\\sqrt2}{2} + \\bigl(1 + \\frac{\\sqrt2}{2}\\bigr)i$ and $c = 2(1-\\sqrt2)$. Adding $2\\eta^2$ to both sides, the equation becomes $$(y^2 - 2\\eta)^2 = \\frac{(w-a)^2(w-c)}{w(w+1)} = \\frac{(w-a)^2(x^2-1)}{x^2\\bigl((\\sqrt2-1)^2x^2-1\\bigr)},$$ so the quotient is the curve $s^2 = (x^2-1)\\bigl((\\sqrt2-1)^2x^2-1\\bigr)$, of genus $1$. Hence $\\sigma$ acts on $H^0(C,\\Omega^1)$, of dimension $5$, with eigenvalue $1$ once and $-1$ four times. On a hyperelliptic curve the eigenvalues of an involution would be all equal or alternate, $3$ of one sign and $2$ of the other, so $C$ is not hyperelliptic (<a href=\"non-hyperelliptic.html#tests\">eigenvalue test</a>)."
       },
-      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5b-cyclic\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
+      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=g21-order-384\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=g21-quotient-g5-c4\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
       "methods": [
         "Automorphisms of a cover of genus 21",
         "A known case of the Hodge conjecture"
@@ -2358,14 +2358,14 @@ window.CERESA_EXAMPLES = {
       "credit": "",
       "year": "",
       "verified": "Computed on this site: $\\mathrm{Aut}(C) = C_2^2$, with quotient of genus $1$. Exact computation modulo several primes, and the net of quadrics containing the canonical curve bounds the order by $4$ over $\\overline{\\mathbb{Q}}$.",
-      "notes": "Added from the catalogue of recorded curve models. The covering map from <a href=\"useful-curve.html?id=x21\">T.21.0.a</a> is not written explicitly here; what was checked about it is on the page of that curve.",
+      "notes": "Added from the catalogue of recorded curve models. The covering map from <a href=\"useful-curve.html?id=g21-order-384\">T.21.0.a</a> is not written explicitly here; what was checked about it is on the page of that curve.",
       "references": [
         "RM08"
       ],
       "seed": true
     },
     {
-      "id": "x5b-cyclic",
+      "id": "g21-quotient-g5-c4",
       "added": "2026-12-19",
       "type": "curve",
       "dimension": 0,
@@ -2392,12 +2392,12 @@ window.CERESA_EXAMPLES = {
       "group": "C_4",
       "status": "griffiths",
       "criterion": "Top-down criterion",
-      "topDown": "x21",
+      "topDown": "g21-order-384",
       "nonhyp": {
         "proved": true,
         "how": "The quotient of $C$ by the involution $\\sigma(x,y) = (x,-y)$ is the curve $s^2 = (x^2-d^2)(x^2-1)$, with $s = \\frac{x(x^2-1)}{x-r}y^2$, of genus $1$. Hence $\\sigma$ acts on $H^0(C,\\Omega^1)$, of dimension $5$, with eigenvalue $1$ once and $-1$ four times. On a hyperelliptic curve the eigenvalues of an involution would be all equal or alternate, $3$ of one sign and $2$ of the other, so $C$ is not hyperelliptic (<a href=\"non-hyperelliptic.html#tests\">eigenvalue test</a>)."
       },
-      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=x21\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=x5a-klein\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
+      "proof": "This curve $C$ is covered, with degree $4$, by <a href=\"useful-curve.html?id=g21-order-384\">T.21.0.a</a>, a curve $\\widetilde{C}$ of genus $21$ with $384$ automorphisms, which also covers <a href=\"example.html?id=g21-quotient-g5-c2c2\">the other genus $5$ curve</a> of this kind. Write $J_C$ and $J_{\\widetilde{C}}$ for the Jacobians of $C$ and $\\widetilde{C}$. The image of $H^0(J_{\\widetilde{C}},\\Omega^3)^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^0(J_C,\\Omega^3)$ is $0$, so the Griffiths version of the <a href=\"criteria.html#top-down-griffiths\">top-down criterion</a> applies. The case of the Hodge conjecture it needs is known: $J_C$ is isogenous to $E \\times A^2$, with $E$ an elliptic curve and $A$ an abelian surface, and the case needed is for a product of abelian surfaces and elliptic curves [RM08]. The version of the criterion for the Chow group does not apply to this cover: the image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ has dimension $4$.",
       "methods": [
         "Automorphisms of a cover of genus 21",
         "A known case of the Hodge conjecture"
@@ -2405,7 +2405,7 @@ window.CERESA_EXAMPLES = {
       "credit": "",
       "year": "",
       "verified": "Computed on this site: $\\mathrm{Aut}(C) = C_4$, generated by $y \\mapsto iy$; the quotient is the $x$-line, branched at $\\pm 1, \\pm d$ (order $4$) and $0, r$ (order $2$). Exact computation modulo several primes, and the net of quadrics containing the canonical curve bounds the order by $4$ over $\\overline{\\mathbb{Q}}$.",
-      "notes": "Added from the catalogue of recorded curve models. The covering map from <a href=\"useful-curve.html?id=x21\">T.21.0.a</a> is not written explicitly here; what was checked about it is on the page of that curve.",
+      "notes": "Added from the catalogue of recorded curve models. The covering map from <a href=\"useful-curve.html?id=g21-order-384\">T.21.0.a</a> is not written explicitly here; what was checked about it is on the page of that curve.",
       "references": [
         "RM08"
       ],
@@ -2560,7 +2560,7 @@ window.CERESA_EXAMPLES = {
       "id": "sg162-19-quotient",
       "limits": [
         {
-          "id": "picard-t0",
+          "id": "sg162-19-limit",
           "how": "For t -> 0 and t -> infinity (see chowLocus)."
         }
       ],
@@ -2586,7 +2586,7 @@ window.CERESA_EXAMPLES = {
         "how": "The members are smooth plane quartics, which are canonically embedded, so they are not hyperelliptic. By a Gröbner basis computation on this site, the quartic is smooth exactly when $t(t^6-1) \\ne 0$."
       },
       "proof": "Recorded in the model index of curve models. The proof of torsion is not reproduced here.",
-      "chowLocus": "No member is known to be in the locus, and no criterion is known. The closure of the family in $\\mathcal{M}_3$ contains one curve that is: for $t \\to 0$ and for $t \\to \\infty$ the members tend to <a href=\"example.html?id=picard-t0\">the Picard curve $T_0 : y^3 = x^4 - 150x^2 - 856x - 1299$</a>, whose Ceresa cycle is torsion in the Chow group [LS24, Theorem C]. For $t \\to 0$ the limit is found by replacing $y$ by $t^{-1/3}y$ in the equation, which gives $x^4 - 2x^3z - 3x^2z^2 + xz^3 + z^4 = 3(x-2z)y^3$ (computed on this site). The member <a href=\"challenge.html?id=quartic-2\">U.3.0.b</a> is suspected to be in the locus.",
+      "chowLocus": "No member is known to be in the locus, and no criterion is known. The closure of the family in $\\mathcal{M}_3$ contains one curve that is: for $t \\to 0$ and for $t \\to \\infty$ the members tend to <a href=\"example.html?id=sg162-19-limit\">the Picard curve $y^3 = x^4 - 150x^2 - 856x - 1299$</a>, whose Ceresa cycle is torsion in the Chow group [LS24, Theorem C]. For $t \\to 0$ the limit is found by replacing $y$ by $t^{-1/3}y$ in the equation, which gives $x^4 - 2x^3z - 3x^2z^2 + xz^3 + z^4 = 3(x-2z)y^3$ (computed on this site). The member <a href=\"challenge.html?id=quartic-2\">U.3.0.b</a> is suspected to be in the locus.",
       "methods": [],
       "credit": "",
       "year": "",
@@ -2598,7 +2598,7 @@ window.CERESA_EXAMPLES = {
       "seed": true
     },
     {
-      "id": "s3-quartic-u13",
+      "id": "s3-quartic",
       "added": "2026-12-19",
       "type": "curve",
       "dimension": 0,
@@ -2637,7 +2637,7 @@ window.CERESA_EXAMPLES = {
       "seed": true
     },
     {
-      "id": "u14",
+      "id": "sg162-19-member",
       "added": "2026-12-19",
       "type": "curve",
       "dimension": 0,
@@ -2670,7 +2670,7 @@ window.CERESA_EXAMPLES = {
       "seed": true
     },
     {
-      "id": "els-surviving-g3",
+      "id": "ls-d12-reflection-member",
       "added": "2026-12-19",
       "type": "curve",
       "dimension": 0,
@@ -2713,7 +2713,7 @@ window.CERESA_EXAMPLES = {
       "seed": true
     },
     {
-      "id": "g6c-quotient-g3",
+      "id": "g6-quotient-g3",
       "added": "2026-12-24",
       "type": "curve",
       "dimension": 0,
@@ -2729,32 +2729,32 @@ window.CERESA_EXAMPLES = {
       "status": "griffiths",
       "criterion": "See notes",
       "parent": {
-        "id": "g6-sporadic-g19",
+        "id": "g19-quotient-g6",
         "relation": "Quotient of"
       },
       "nonhyp": {
         "proved": true,
         "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic. Checked on this site: the Jacobian ideal of the quartic below contains a power of each of $x, y, z$, so it is smooth."
       },
-      "proof": "The curve is the quotient of <a href=\"example.html?id=g6-sporadic-g19\">the genus 6 curve</a> $y^3 = \\frac{(x-\\zeta_3)(x^3+\\zeta_3^2)}{(x-\\zeta_3^2)(x^3+\\zeta_3)}$ by the involution $\\sigma : (x,y) \\mapsto (1/x, 1/y)$, so the vanishing of the Ceresa cycle in the Griffiths group recorded for that curve is the one that applies; it is not re-derived here. The automorphism group is trivial (as submitted; also computed on this site, from all projective symmetries of the quartic, found numerically from its $24$ flexes), so none of the criteria that use $\\mathrm{Aut}(C)$ applies directly.",
+      "proof": "The curve is the quotient of <a href=\"example.html?id=g19-quotient-g6\">the genus 6 curve</a> $y^3 = \\frac{(x-\\zeta_3)(x^3+\\zeta_3^2)}{(x-\\zeta_3^2)(x^3+\\zeta_3)}$ by the involution $\\sigma : (x,y) \\mapsto (1/x, 1/y)$, so the vanishing of the Ceresa cycle in the Griffiths group recorded for that curve is the one that applies; it is not re-derived here. The automorphism group is trivial (as submitted; also computed on this site, from all projective symmetries of the quartic, found numerically from its $24$ flexes), so none of the criteria that use $\\mathrm{Aut}(C)$ applies directly.",
       "methods": [
         "Quotient of the genus 6 curve with $S_3$ symmetry by $\\sigma$"
       ],
       "model": "Submitted model. Over $\\mathbb{Q}(\\zeta_3)$ the differentials $\\eta_j = \\omega_j + \\sigma^*\\omega_j$ with $\\omega_j = \\frac{x^j\\,y\\,dx}{(x-\\zeta_3)(x^3+\\zeta_3^2)}$, $j = 0,1,2$, span $H^0(C,\\Omega^1)$. In the coordinates $(x_0:x_1:x_2) = (\\eta_0:\\eta_1:\\eta_2)$ the canonical quartic is $x_0^4 - \\zeta_3^2x_0^3x_1 + x_0^3x_2 - 3x_0^2x_1^2 - (2+\\zeta_3)x_0x_1^3 - x_0x_2^3 + (1-\\zeta_3)x_1^3x_2 + 3x_1^2x_2^2 + \\zeta_3 x_1x_2^3 - x_2^4 = 0$. Complex conjugation $\\zeta_3 \\mapsto \\zeta_3^2$ sends this quartic $Q$ to $-Q(x_2,x_1,x_0)$, and with $x = x_0 + x_2$, $y = 2x_1$, $z = (x_0-x_2)/\\sqrt{-3}$ it becomes $\\sqrt{-3}$ times the rational equation $x^3y - xy^3 + 12x^3z + 3x^2yz - 12xy^2z - 3y^3z - 9xyz^2 - 12xz^3 - 3yz^3 = 0$.",
       "jacobian": {
-        "text": "$J_C$ is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication. The Jacobian of the <a href=\"example.html?id=g6-sporadic-g19\">genus 6 curve</a> that covers $C$ is isogenous to $J_C^2$."
+        "text": "$J_C$ is an abelian threefold with real multiplication by $\\mathbb{Q}(\\zeta_9+\\zeta_9^{-1})$ and no complex multiplication. The Jacobian of the <a href=\"example.html?id=g19-quotient-g6\">genus 6 curve</a> that covers $C$ is isogenous to $J_C^2$."
       },
-      "verified": "Recomputed on this site: the factored equation above expands to this quartic; the quartic is smooth over $\\overline{\\mathbb{Q}}$ (Gröbner basis of the Jacobian ideal). Not in the catalogue already: its numbers of points over $\\mathbb{F}_p$ for the primes $5 \\le p \\le 97$ differ from those of every other genus 3 plane quartic over $\\mathbb{Q}$ listed here (the plane quartics with <a href=\"example.html?id=s3-quartic-u13\">$S_3$ symmetry</a>, with <a href=\"example.html?id=u14\">trivial automorphism group</a> and with <a href=\"example.html?id=els-surviving-g3\">$C_2$ symmetry</a>, the Fricke–Macbeath quotient and the genus 3 quotient of the $[72,15]$ curve), and no member with parameter $t$ or $u$ a rational number of height at most 40 of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> or of the family with trivial automorphism group has the same point counts for $p \\le 23$ (this does not exclude members with other parameters).",
+      "verified": "Recomputed on this site: the factored equation above expands to this quartic; the quartic is smooth over $\\overline{\\mathbb{Q}}$ (Gröbner basis of the Jacobian ideal). Not in the catalogue already: its numbers of points over $\\mathbb{F}_p$ for the primes $5 \\le p \\le 97$ differ from those of every other genus 3 plane quartic over $\\mathbb{Q}$ listed here (the plane quartics with <a href=\"example.html?id=s3-quartic\">$S_3$ symmetry</a>, with <a href=\"example.html?id=sg162-19-member\">trivial automorphism group</a> and with <a href=\"example.html?id=ls-d12-reflection-member\">$C_2$ symmetry</a>, the Fricke–Macbeath quotient and the genus 3 quotient of the $[72,15]$ curve), and no member with parameter $t$ or $u$ a rational number of height at most 40 of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> or of the family with trivial automorphism group has the same point counts for $p \\le 23$ (this does not exclude members with other parameters).",
       "notes": "Added on 2026-12-24 from a submission. The submitter states that $\\mathrm{Aut}(C)$ is trivial and that $C$ is a smooth genus 3 curve over $\\mathbb{Q}$; both were recomputed here. The equations in $(x_0,x_1,x_2)$ were not recomputed here. The Ceresa status is inherited from the parent entry, which is itself unchecked.",
       "references": [],
       "seed": true
     },
     {
-      "id": "picard-t0",
+      "id": "sg162-19-limit",
       "added": "2027-01-01",
       "type": "curve",
       "dimension": 0,
-      "name": "The {{picard-curve|Picard curve}} $T_0$, a limit of the family from the group $[162,19]$",
+      "name": "A {{picard-curve|Picard curve}}, the limit of the family from the group $[162,19]$",
       "equation": "y^3 = x^4 - 150x^2 - 856x - 1299",
       "model": "The polynomial on the right is $(x+3)(x^3-3x^2-141x-433)$, with discriminant $2^{24}\\cdot 3^6$. Replacing $x$ by $4x+1$ and rescaling $y$ gives the smaller model $y^3 = x^4 + x^3 - 9x^2 - 18x - 9$, isomorphic to it over $\\mathbb{Q}(\\sqrt[3]{2})$. As a limit of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> the curve appears as the plane quartic $3y^3(x-2z) = (x+z)(x^3-3x^2z+z^3)$.",
       "genus": 3,
@@ -2787,7 +2787,7 @@ window.CERESA_EXAMPLES = {
       "credit": "J. Laga and A. Shnidman",
       "year": "2024",
       "verified": "Checked on this site by exact computation: the discriminant, $P_f \\in E_f$ and $2P_f = -P_f$; and that the limits of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> for $t \\to 0$ and $t \\to \\infty$ are two Picard curves with the same invariants $b^2/a^3 = -\\frac{91592}{421875}$ and $c/a^2 = -\\frac{433}{7500}$ as this one, so that all three are isomorphic over $\\overline{\\mathbb{Q}}$.",
-      "notes": "Since $a$, $b$ and $c$ are all non-zero, the only automorphisms are the powers of $y \\mapsto \\zeta_3y$: a larger group would require $b = 0$ or $a = c = 0$. Added from the note on the closures of the catalogue families (1 January 2027), where the curve is called $T_0$.",
+      "notes": "Since $a$, $b$ and $c$ are all non-zero, the only automorphisms are the powers of $y \\mapsto \\zeta_3y$: a larger group would require $b = 0$ or $a = c = 0$. Added from the note on the closures of the catalogue families (1 January 2027).",
       "references": [
         "LS24"
       ],

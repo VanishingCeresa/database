@@ -32,8 +32,8 @@ window.CERESA_CHALLENGES = [
     "equations": ["x^3z + 2y^3z + 3x^2y^2 + 3xyz^2 - z^4 = 0"],
     "group": "S_3",
     "suspected": "chow",
-    "griffithsLocus": "s3-quartic-u13",
-    "example": "s3-quartic-u13",
+    "griffithsLocus": "s3-quartic",
+    "example": "s3-quartic",
     "nonhyp": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic.",
     "verified": "The quartic is smooth. Its automorphism group was computed numerically, from the action on the 24 flexes."
   },
@@ -46,7 +46,7 @@ window.CERESA_CHALLENGES = [
     "group": "C_1",
     "suspected": "chow",
     "griffithsLocus": "sg162-19-quotient",
-    "example": "u14",
+    "example": "sg162-19-member",
     "nonhyp": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic.",
     "verified": "The quartic is smooth. Its automorphism group was computed numerically, from the action on the 24 flexes."
   },
@@ -60,7 +60,7 @@ window.CERESA_CHALLENGES = [
     "group": "C_2",
     "suspected": "chow",
     "griffithsLocus": "ls-d12-reflection-g3",
-    "example": "els-surviving-g3",
+    "example": "ls-d12-reflection-member",
     "nonhyp": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic.",
     "verified": "The quartic is smooth. Its automorphism group was computed numerically, from the action on the 24 flexes."
   }

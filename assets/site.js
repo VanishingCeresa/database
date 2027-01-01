@@ -19,8 +19,8 @@ const NAV = [
       ["useful-curves.html", "Useful curves"],
   ]},
   { label: "Vanishing criteria", href: "criteria.html", section: "criteria", items: [
-      ["non-hyperelliptic.html", "Testing non-hyperellipticity"],
       ["criteria.html", "Vanishing criteria"],
+      ["non-hyperelliptic.html", "Testing non-hyperellipticity"],
       ["implementation.html", "Implementation"],
   ]},
   { label: "Open questions", href: "questions.html", section: "questions" },
@@ -55,6 +55,24 @@ function issueURL(template, title) {
   if (template) q.set("template", template);
   if (title) q.set("title", title);
   return `https://github.com/${SITE.REPO}/issues/new?${q}`;
+}
+
+// Page addresses (?id=...) that were changed, old: new. A visitor who follows an old link is sent to the new address.
+const RENAMED = {
+  "x21": "g21-order-384",
+  "x5a-klein": "g21-quotient-g5-c2c2",
+  "x5b-cyclic": "g21-quotient-g5-c4",
+  "g6-sporadic-g19": "g19-quotient-g6",
+  "s3-quartic-u13": "s3-quartic",
+  "u14": "sg162-19-member",
+  "els-surviving-g3": "ls-d12-reflection-member",
+  "g6c-quotient-g3": "g6-quotient-g3",
+  "picard-t0": "sg162-19-limit",
+};
+function followRenamed(id) {
+  if (!Object.hasOwn(RENAMED, id)) return false;
+  location.replace(`${location.pathname.split("/").pop()}?id=${encodeURIComponent(RENAMED[id])}${location.hash}`);
+  return true;
 }
 
 // Shared toolbar and footer
