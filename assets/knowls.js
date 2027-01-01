@@ -40,6 +40,8 @@ function placeKnowl(box, link) {
     after.after(row);
     return;
   }
+  const head = !link.closest(".knowl-box") && link.closest("th");
+  if (head) { (head.closest(".table-wrap") || head.closest("table")).before(box); return; }   // column header: above the table
   const parentBody = link.closest(".knowl-body");
   if (parentBody) { parentBody.appendChild(box); return; }   // nested: open inside the parent box
   const li = link.closest("li");

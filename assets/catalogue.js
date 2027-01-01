@@ -1,13 +1,13 @@
 // Builds the records (home page) and the catalogue list from data/examples.js.
 //
 //   <div id="records"></div>     number of examples and highest genus
-//   <div id="catalogue"></div>   search, filters and the list
+//   <div id="catalogue"></div>   the examples, in three parts from top to bottom:
+//       the filters        which examples (they apply to every view)
+//       the views          how they are shown: the table, or a diagram of their relations (assets/relgraph.js)
+//       the view itself    with what belongs to it only, e.g. the choice of the columns for the table
 //
 // A page shows a subset when its <body> has data-status="chow|griffiths|conditional"
-// and/or data-genus="3". To make a page for genus 4: copy genus3.html, change the 3s.
-
-const STATUS_PAGE = { chow: "chow.html", griffiths: "griffiths.html", conditional: "conditional.html" };
-const GENUS_PAGE = { 3: "genus3.html" };   // add  4: "genus4.html"  once that page exists
+// and/or data-genus="3". No page of the toolbar uses this at present.
 
 const stripKnowls = s => String(s ?? "").replace(/\{\{[\w-]+\|?([^}]*)\}\}/g, "$1");
 const plainText = s => stripKnowls(s).replace(/<[^>]*>/g, "").replace(/[$\\{}]/g, "").toLowerCase();
@@ -27,17 +27,17 @@ function renderRecords(el, all) {
 function signatureHTML(r) {
   if (!r.gap || r.signature === null) return DASH;
   const sig = r.signature || [];
-  return sig.length ? `$[0;\\,${sig.join(",")}]$` : `$[${escapeHTML(r.genus)};\\,-]$`;
+  return sig.length ? `$[${r.orbitGenus || 0};\\,${sig.join(",")}]$` : `$[${escapeHTML(r.genus)};\\,-]$`;
 }
-// The table's columns. "Label" is always shown; the others can be hidden with the Columns menu,
-// and the choice is remembered in this browser.
+// The table's columns. "Label" is always shown; the others can be hidden with the Columns menu above the table,
+// and the choice is remembered in this browser. "knowl" makes the header open that definition (for columns without "key").
 const COLUMNS = [
   { id: "label",     head: "Label",                key: "label",     fixed: true },
   { id: "genus",     head: "Genus",                key: "genus",     cls: "num" },
   { id: "dimension", head: "Dim.",                 key: "dimension", cls: "num", title: "Dimension of the locus in the moduli space M_g (0 for a single curve)" },
   { id: "group",     head: "$\\mathrm{Aut}(C)$", key: "group" },
   { id: "order",     head: "Order",                key: "order",     cls: "num" },
-  { id: "signature", head: "Signature" },
+  { id: "signature", head: "Signature",            knowl: "signature" },
   { id: "status",    head: "Torsion in",           key: "status" },
   { id: "nonhyp",    head: "Non-hyp.",             cls: "ctr",       title: "Proved non-hyperelliptic" },
   { id: "criterion", head: "Decided by",           key: "criterion", title: "Every criterion that decides the example. QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman, LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * = only a weaker conclusion" },
@@ -46,7 +46,7 @@ const COLS_KEY = "ceresa-hidden-columns";
 
 // ---------------------------------------------------------------------------
 // Search form. Every field is a constraint; an example is shown only if it
-// satisfies all the filled-in fields.
+// satisfies all the filled-in fields. The fields with "main" are always visible, the others are under "More filters".
 // ---------------------------------------------------------------------------
 // Numbers: "3", "3,5", "3-5", "3-", "-5" (and combinations "1,3-5").
 function parseNumbers(text) {
@@ -63,22 +63,16 @@ function parseNumbers(text) {
   if (!parts.length || tests.includes(null)) return null;
   return x => x != null && !isNaN(x) && tests.some(t => t(x));
 }
-// Group names written as in TeX or plainly compare equal: "C_9" = "C9", "\\mathrm{PSL}_2(\\mathbb{F}_8)" = "PSL2(F8)".
-const normGroup = s => String(s ?? "").replace(/\\(mathrm|mathbb|operatorname|rm)/g, "").replace(/[\s{}_^\\$]/g, "").toLowerCase();
-// GAP id: "[48,33]", "48,33", "48.33", "48-33".
-const parseGap = t => { const m = t.match(/^\[?\s*(\d+)\s*[,.\-]\s*(\d+)\s*\]?$/); return m ? [+m[1], +m[2]] : null; };
 
 const SEARCH_FIELDS = [
-  { id: "label",     name: "Label",              hint: "3.48-33.01, or the start of one: 3.48-33" },
-  { id: "genus",     name: "Genus",              hint: "3, 3,5 or 4-7" },
+  { id: "keyword",   name: "Search",             main: true, hint: "Label, name or keyword" },
+  { id: "genus",     name: "Genus",              main: true, options: rows => [["", "any"], ...[...new Set(rows.map(genusOf))].sort((a, b) => a - b).map(g => [String(g), String(g)])] },
+  { id: "status",    name: "Torsion in",         main: true, options: [["", "any"], ["chow", "Chow group"], ["griffiths", "Griffiths group"], ["conditional", "conditional"]] },
+  { id: "genera",    name: "Several genera",     hint: "3,5 or 4-7" },
   { id: "dimension", name: "Dimension of the locus", hint: "0, or 1-3" },
-  { id: "group",     name: "Automorphism group", hint: "[48,33], or a name: C9, PSL2(F8)" },
   { id: "order",     name: "Order of the group", hint: "504, or 100-" },
   { id: "signature", name: "Signature",          hint: "2,3,7 (orders of the branch points)" },
-  { id: "status",    name: "Torsion in",         options: [["", "any"], ["chow", "Chow group"], ["griffiths", "Griffiths group"], ["conditional", "conditional"]] },
-  { id: "nonhyp",    name: "Non-hyperelliptic",  options: [["", "any"], ["yes", "proved"], ["no", "not proved"]] },
   { id: "criterion", name: "Decided by",         options: rows => criterionOptions(rows) },
-  { id: "keyword",   name: "Keyword",            hint: "a word in the name, proof or methods" },
 ];
 
 // Returns a test for one field, or null when the text cannot be read (shown as an error).
@@ -86,16 +80,9 @@ function fieldTest(id, text, all) {
   const t = text.trim();
   if (!t) return () => true;
   switch (id) {
-    case "label": { const q = t.toLowerCase(); return r => labelOf(r).toLowerCase().startsWith(q); }
-    case "genus": { const f = parseNumbers(t); return f && (r => f(genusOf(r))); }
+    case "genus": case "genera": { const f = parseNumbers(t); return f && (r => f(genusOf(r))); }
     case "dimension": { const f = parseNumbers(t); return f && (r => f(r.dimension)); }
     case "order": { const f = parseNumbers(t); return f && (r => !!r.gap && f(r.gap[0])); }
-    case "group": {
-      const gap = parseGap(t);
-      if (gap) return r => !!r.gap && r.gap[0] === gap[0] && r.gap[1] === gap[1];
-      const q = normGroup(t);
-      return r => !!r.group && normGroup(r.group) === q;
-    }
     case "signature": {
       const nums = t.replace(/^\[?\s*0\s*;/, "").replace(/[\[\]]/g, "").split(/[,\s]+/).filter(Boolean);
       if (!nums.length || nums.some(n => !/^\d+$/.test(n))) return null;
@@ -103,7 +90,6 @@ function fieldTest(id, text, all) {
       return r => !!r.gap && (r.signature || []).slice().sort((a, b) => a - b).join(",") === want;
     }
     case "status": return r => r.status === t;
-    case "nonhyp": return r => !!r.nonhyp?.proved === (t === "yes");
     case "criterion":
       if (t === "@quotient") return r => isQuotient(r);
       if (t === "@member") return r => !!r.parent && !isQuotient(r);
@@ -151,60 +137,79 @@ document.addEventListener("DOMContentLoaded", async () => {
   const rows = all.filter(r => (!fixedStatus || r.status === fixedStatus) && (!fixedGenus || String(genusOf(r)) === fixedGenus)
     && (!fixedLocus || r.locus));
 
+  const fields = SEARCH_FIELDS.filter(f => !(/^gen/.test(f.id) && fixedGenus) && !(f.id === "status" && fixedStatus));
+  const optionsOf = f => (typeof f.options === "function" ? f.options(rows) : f.options);
+  const control = f => f.options
+    ? `<select name="${f.id}">${optionsOf(f).map(([v, l]) => `<option value="${escapeAttr(v)}">${escapeHTML(l)}</option>`).join("")}</select>`
+    : `<input type="${f.id === "keyword" ? "search" : "text"}" name="${f.id}" placeholder="${escapeAttr(f.hint)}" spellcheck="false"${f.id === "keyword" ? ` aria-label="${f.name}"` : ""}>`;
+  // The views: the table, then the diagrams when there are relations to draw.
+  const views = [{ id: "table", name: "Table" }, ...(relationEdges(rows).length ? RELATION_VIEWS : [])];
+
   root.innerHTML = `
-    <div class="controls">
-      <button type="button" class="chip" id="search-toggle" aria-controls="search" aria-expanded="false">Search</button>
-      <details class="colpick">
-        <summary class="chip">Columns</summary>
-        <div class="colpick-menu" role="group" aria-label="Columns to show">
-          ${COLUMNS.filter(c => !c.fixed).map(c => `<label><input type="checkbox" data-col="${c.id}"> ${c.head}</label>`).join("")}
-          <button type="button" class="colpick-all">Show all</button>
-        </div>
-      </details>
-      <button type="button" class="chip" id="graph-toggle" aria-controls="relgraph" aria-expanded="false">Relations</button>
-    </div>
-    <div class="relgraph" id="relgraph" hidden></div>
-    <form class="search" id="search" autocomplete="off" hidden>
-      <p class="search-intro">The objects returned will satisfy all of the constraints that you enter.</p>
-      <div class="search-grid">
-        ${SEARCH_FIELDS.filter(f => !(f.id === "genus" && fixedGenus) && !(f.id === "status" && fixedStatus)).map(f => `
+    <form class="filters" id="filters" role="search" autocomplete="off">
+      <div class="filters-main">
+        ${fields.filter(f => f.main).map(f => f.options ? `<label>${f.name} ${control(f)}</label>` : control(f)).join("")}
+        <button type="button" class="chip" id="more-toggle" aria-controls="more-filters" aria-expanded="false">More filters</button>
+      </div>
+      <div class="filters-more" id="more-filters" hidden>
+        ${fields.filter(f => !f.main).map(f => `
         <label class="search-field">
           <span class="search-name">${f.name}</span>
-          ${f.options
-            ? `<select name="${f.id}">${(typeof f.options === "function" ? f.options(rows) : f.options).map(([v, l]) => `<option value="${escapeAttr(v)}">${escapeHTML(l)}</option>`).join("")}</select>`
-            : `<input type="text" name="${f.id}" placeholder="${escapeAttr(f.hint)}" spellcheck="false">`}
+          ${control(f)}
           <span class="search-error" data-error="${f.id}"></span>
         </label>`).join("")}
       </div>
-      <button type="reset" class="chip">Clear all</button>
+      <div class="filter-tags" id="filter-tags" role="group" aria-label="Filters in use" hidden></div>
     </form>
+    ${views.length > 1 ? `<div class="views" role="group" aria-label="How to show the examples">
+      ${views.map(v => `<button type="button" data-view="${v.id}">${v.name}</button>`).join("")}
+    </div>` : ""}
+    <div class="results">
     <div class="summary">
-      <span id="count"></span>
-      <span class="muted">Click a column header to sort, and a row to open the example.</span>
-      <a href="#" id="download">Download the data (JSON)</a>
+      <span id="count" role="status"></span>
+      <span class="muted table-only">Click a header to sort, a row to open the example.</span>
+      <span class="summary-tools">
+        <details class="colpick table-only">
+          <summary class="chip">Columns</summary>
+          <div class="colpick-menu" role="group" aria-label="Columns to show">
+            ${COLUMNS.filter(c => !c.fixed).map(c => `<label><input type="checkbox" data-col="${c.id}"> ${c.head}</label>`).join("")}
+            <button type="button" class="colpick-all">Show all</button>
+          </div>
+        </details>
+        <a href="#" id="download" title="Every example and reference, whatever the filters, as a JSON file">Download all the data</a>
+      </span>
     </div>
+    <div class="relgraph" id="relgraph" hidden></div>
     <div class="table-wrap">
       <table id="tbl">
         <thead><tr>${COLUMNS.map(c => c.key
           ? `<th data-col="${c.id}" data-key="${c.key}"${c.cls ? ` class="${c.cls}"` : ""}${c.title ? ` title="${c.title}"` : ""}>${c.head} <span class="arrow"></span></th>`
-          : `<th data-col="${c.id}" class="nosort${c.cls ? " " + c.cls : ""}"${c.title ? ` title="${c.title}"` : ""}>${c.head}</th>`).join("")}</tr></thead>
+          : `<th data-col="${c.id}" class="nosort${c.cls ? " " + c.cls : ""}"${c.title ? ` title="${c.title}"` : ""}>${c.knowl ? `<a class="knowl" data-knowl="${c.knowl}" href="#" role="button">${c.head}</a>` : c.head}</th>`).join("")}</tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="muted legend">Decided by: QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman (criteria (A), (B), Theorem C), LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * marks a proof giving only a weaker conclusion (e.g. torsion in the Griffiths group).</p>`;
+    <p class="muted legend table-only">Decided by: QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman (criteria (A), (B), Theorem C), LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * marks a proof giving only a weaker conclusion (e.g. torsion in the Griffiths group).</p>
+    </div>`;
   const tbody = root.querySelector("tbody");
   const state = { key: "label", dir: 1 };
-  const form = root.querySelector("#search");
+  const form = root.querySelector("#filters");
   const orderOf = r => (r.gap ? r.gap[0] : Infinity);
 
+  let matches = null;                       // ids of the examples satisfying the filters; null when no filter is in use
+  let view = "table", diagram = null;       // the diagrams are built the first time one of them is shown
+
+  function showCount() {
+    const total = `${rows.length} example${rows.length === 1 ? "" : "s"}`;
+    document.getElementById("count").textContent = !matches ? total : `${matches.size} of ${total}${view === "table" ? "" : "; the others are faded"}`;
+  }
   function render() {
     const tests = [];
+    let filtered = false;
     form.querySelectorAll("[name]").forEach(el => {
-      const test = fieldTest(el.name, el.value, all);
-      const bad = !test;
+      const test = fieldTest(el.name, el.value, all), bad = !test, error = form.querySelector(`[data-error="${el.name}"]`);
       el.classList.toggle("invalid", bad);
-      form.querySelector(`[data-error="${el.name}"]`).textContent = bad ? `Could not read this; for example: ${SEARCH_FIELDS.find(f => f.id === el.name).hint}` : "";
-      if (test) tests.push(test);
+      if (error) error.textContent = bad ? `Could not read this; for example: ${SEARCH_FIELDS.find(f => f.id === el.name).hint}` : "";
+      if (test) { tests.push(test); filtered = filtered || !!el.value.trim(); }
     });
     let out = rows.filter(r => tests.every(t => t(r)));
     out = out.slice().sort((a, b) => {
@@ -234,7 +239,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         <td data-col="nonhyp" class="ctr">${r.nonhyp?.proved ? `<span class="tick" title="${escapeAttr("Proved non-hyperelliptic. " + plainText(r.nonhyp.how))}">✓</span>` : DASH}</td>
         <td data-col="criterion">${decidedShortHTML(r, all)}</td>
       </tr>`).join("") || `<tr><td colspan="${COLUMNS.length}" class="muted">No examples satisfy all of these constraints. <a href="submit.html">Submit one</a>.</td></tr>`;
-    document.getElementById("count").textContent = `Showing ${out.length} of ${rows.length} example${rows.length === 1 ? "" : "s"}`;
+    matches = filtered ? new Set(out.map(r => r.id)) : null;
+    if (diagram) diagram.setMatches(matches);
+    showCount();
     root.querySelectorAll("th[data-key] .arrow").forEach(a => a.textContent = "");
     root.querySelector(`th[data-key="${state.key}"] .arrow`).textContent = state.dir > 0 ? "▲" : "▼";
     typeset(tbody);
@@ -267,48 +274,75 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.addEventListener("click", e => { if (picker.open && !picker.contains(e.target)) picker.open = false; });
   applyColumns();
 
-  // The graph of relations is drawn the first time the Relations button is clicked.
-  const graphToggle = root.querySelector("#graph-toggle");
-  const graphBox = root.querySelector("#relgraph");
-  let graph = null;
-  // the graph is as wide as the table (which is only as wide as its columns)
-  const tableWrap = root.querySelector(".table-wrap");
-  const matchWidth = () => { graphBox.style.width = `${tableWrap.offsetWidth}px`; };
-  if (window.ResizeObserver) new ResizeObserver(matchWidth).observe(tableWrap);
-  graphToggle.addEventListener("click", () => {
-    matchWidth();
-    graphBox.hidden = !graphBox.hidden;
-    graphToggle.setAttribute("aria-expanded", String(!graphBox.hidden));
-    graphToggle.classList.toggle("on", !graphBox.hidden);
-    if (!graphBox.hidden) { if (!graph) graph = renderRelationGraph(graphBox, rows); else graph?.refit(); }
-  });
-
-  // The search form is hidden until the Search button is clicked.
-  // While it is hidden, the button says how many constraints still apply.
-  const toggle = root.querySelector("#search-toggle");
-  function updateToggle() {
-    const open = !form.hidden;
-    const active = [...form.querySelectorAll("[name]")].filter(el => el.value.trim()).length;
-    toggle.textContent = `Search${!open && active ? ` (${active} constraint${active > 1 ? "s" : ""} active)` : ""}`;
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.classList.toggle("on", open || active > 0);
+  // The views. The choice lasts until the browser is closed, so that coming back from the page of an example shows
+  // the same view; ?view=nested in the address opens a view directly.
+  const VIEW_KEY = "ceresa-view", params = new URLSearchParams(location.search);
+  const results = root.querySelector(".results"), graphBox = root.querySelector("#relgraph");
+  const viewButtons = root.querySelectorAll(".views [data-view]");
+  function showView(id) {
+    view = views.some(v => v.id === id) ? id : "table";
+    results.dataset.view = view;
+    viewButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    root.querySelector(".table-wrap").hidden = view !== "table";
+    root.querySelectorAll(".table-only").forEach(el => { el.hidden = view !== "table"; });
+    graphBox.hidden = view === "table";
+    if (view !== "table") {
+      if (!diagram) { diagram = renderRelationGraph(graphBox, rows); diagram.setMatches(matches); }
+      diagram.show(view);
+    }
+    showCount();
   }
-  toggle.addEventListener("click", () => {
-    form.hidden = !form.hidden;
-    updateToggle();
-    if (!form.hidden) form.querySelector("input")?.focus();
-  });
-  form.addEventListener("input", updateToggle);
-  form.addEventListener("change", updateToggle);
-  form.addEventListener("reset", () => setTimeout(updateToggle));
+  viewButtons.forEach(b => b.addEventListener("click", () => {
+    try { sessionStorage.setItem(VIEW_KEY, b.dataset.view); } catch (e) {}
+    const url = new URL(location.href);     // a view asked for in the address no longer applies
+    url.searchParams.delete("view");
+    if (url.href !== location.href) try { history.replaceState(history.state, "", url); } catch (e) {}
+    showView(b.dataset.view);
+  }));
 
-  form.addEventListener("input", render);
-  form.addEventListener("change", render);
+  // The filters in use, as tags that remove them when clicked.
+  const more = root.querySelector("#more-filters"), moreToggle = root.querySelector("#more-toggle"), tags = root.querySelector("#filter-tags");
+  moreToggle.addEventListener("click", () => {
+    more.hidden = !more.hidden;
+    moreToggle.textContent = more.hidden ? "More filters" : "Fewer filters";
+    moreToggle.setAttribute("aria-expanded", String(!more.hidden));
+    if (!more.hidden) more.querySelector("input")?.focus();
+  });
+  function showTags() {
+    const used = [...form.querySelectorAll("[name]")].filter(el => el.value.trim());
+    tags.hidden = !used.length;
+    tags.innerHTML = used.map(el => {
+      const name = fields.find(f => f.id === el.name).name, value = el.tagName === "SELECT" ? el.selectedOptions[0].textContent : el.value.trim();
+      const bad = el.classList.contains("invalid");
+      return `<button type="button" class="filter-tag${bad ? " invalid" : ""}" data-field="${el.name}" aria-label="Remove the filter ${escapeAttr(`${name}: ${value}`)}">${escapeHTML(name)}: <b>${escapeHTML(value)}</b>${bad ? " (not understood)" : ""} <span aria-hidden="true">✕</span></button>`;
+    }).join("") + '<button type="reset" class="filter-clear">Clear all</button>';
+  }
+  tags.addEventListener("click", e => {
+    const tag = e.target.closest("[data-field]");
+    if (!tag) return;
+    form.querySelector(`[name="${tag.dataset.field}"]`).value = "";
+    update();
+    (tags.querySelector("button") || form.querySelector("[name]")).focus();
+  });
+  // The address of the page always contains the filters: they are still there when one comes back from an example,
+  // and the address can be sent to somebody.
+  function keepInAddress() {
+    const url = new URL(location.href);
+    form.querySelectorAll("[name]").forEach(el => { const v = el.value.trim(); v ? url.searchParams.set(el.name, v) : url.searchParams.delete(el.name); });
+    if (url.href !== location.href) try { history.replaceState(history.state, "", url); } catch (e) {}
+  }
+  const update = () => { render(); showTags(); keepInAddress(); };
+  form.addEventListener("input", update);
   form.addEventListener("submit", e => e.preventDefault());
-  form.addEventListener("reset", () => setTimeout(render));
+  form.addEventListener("reset", () => setTimeout(() => { update(); form.querySelector("[name]").focus(); }));
   // index.html?genus=7 (or any other field name) opens the catalogue with that field filled in.
-  new URLSearchParams(location.search).forEach((v, k) => { const el = form.querySelector(`[name="${k}"]`); if (el) el.value = v; });
-  updateToggle();
+  // Several genera (?genus=4-7) are not in the list of that field, but have a field of their own.
+  params.forEach((v, k) => {
+    const el = [...form.querySelectorAll("[name]")].find(x => x.name === k);
+    if (!el) return;
+    el.value = v;
+    if (k === "genus" && el.value !== v) { el.value = ""; form.querySelector('[name="genera"]').value = v; }
+  });
   // Download everything as a JSON file.
   document.getElementById("download").addEventListener("click", e => {
     e.preventDefault();
@@ -318,5 +352,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   typeset(document.querySelector("main"));
-  render();
+  update();
+  let last = null;
+  try { last = sessionStorage.getItem(VIEW_KEY); } catch (e) {}
+  showView(params.get("view") || last || "table");
 });

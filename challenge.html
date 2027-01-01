@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge | Vanishing locus of the Ceresa cycle</title>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/challenges.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/challenges.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
+</head>
+<body data-section="catalogue">
+<header class="site"></header>
+<main>
+  <div id="challenge"></div>
+</main>
+<footer></footer>
+<script>
+// The page of one curve of data/challenges.js: challenge.html?id=<id>, or ?id=<label>.
+// Runs before the listener of assets/site.js, which then typesets the formulas and links the citations.
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.getElementById("challenge");
+  const id = new URLSearchParams(location.search).get("id");
+  const list = loadChallenges();
+  if (!list) { box.innerHTML = '<p class="notice">Could not load data/challenges.js. Check the file for a typo (a missing comma or quote).</p>'; return; }
+  const c = list.find(x => x.id === id || labelOf(x) === id);
+  if (!c) { box.innerHTML = `<h1>No such curve</h1><p>There is no challenge called <code>${escapeHTML(id)}</code>. <a href="challenges.html">Back to the challenges</a></p>`; return; }
+
+  const label = escapeHTML(labelOf(c));
+  document.title = `${labelOf(c)} | ${SITE.title}`;
+  // Rows "name: value"; rows with no value are left out.
+  const rows = list => `<table class="lm-rows">${list.filter(([, v]) => v !== "" && v != null)
+    .map(([k, v]) => `<tr><td class="lm-key">${k}:</td><td>${v}</td></tr>`).join("")}</table>`;
+  const chow = c.suspected === "chow";
+  box.innerHTML = `
+  <div class="lm">
+    <div class="lm-crumbs"><a href="challenges.html">Challenges</a> → <a href="challenges.html#${c.suspected}">${STATUS[c.suspected].label}</a> → ${label}</div>
+    <h1 class="lm-title">Genus ${escapeHTML(c.genus)} curve ${label}</h1>
+    <div class="lm-body">
+      <h2>${c.equations.length > 1 ? "Equations" : "Equation"}</h2>
+      ${c.equations.map(e => `<div class="lm-eq">$$${escapeHTML(e)}$$</div>`).join("")}
+
+      <h2>Invariants</h2>
+      ${rows([
+        ["Genus", `$${escapeHTML(c.genus)}$`],
+        ["Dimension of the locus", c.dimension != null ? `$${c.dimension}$` : ""],
+        ["$\\mathrm{Aut}(C)$", challengeGroup(c)],
+        ["Signature", challengeSignature(c)],
+      ])}
+
+      <h2>Vanishing</h2>
+      ${rows([
+        ["Suspected", STATUS[c.suspected].long.replace(/ \(.*\)$/, "") + ", not proved"],
+        ["Griffiths locus", chow ? catalogueLink(c.griffithsLocus) : ""],
+        ["Entry in the catalogue", catalogueLink(c.example)],
+      ])}
+      ${c.nonhyp ? `<h2>Non-hyperellipticity proof</h2><p>${linkKnowls(c.nonhyp)}</p>` : ""}
+      ${c.notes || c.verified ? `<h2>Additional information</h2>
+        ${c.notes ? `<p>${linkKnowls(c.notes)}</p>` : ""}
+        ${c.verified ? `<p><b>Checked on this site.</b> ${linkKnowls(c.verified)}</p>` : ""}` : ""}
+      <p><a data-issue="" data-title="Challenge ${label}: ">Can you prove it, or do you have a remark on this curve?</a></p>
+    </div>
+  </div>`;
+});
+</script>
+</body>
+</html>

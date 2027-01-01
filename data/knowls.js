@@ -58,6 +58,10 @@ window.CERESA_KNOWLS = {
     "title": "Automorphism group",
     "content": "$\\mathrm{Aut}(C)$, the group of automorphisms of $C$ over an algebraic closure. For $g \\ge 2$ it is finite, of order at most $84(g-1)$ (Hurwitz bound; see {{hurwitz-curve|Hurwitz curve}}). It acts on $H^1(C)$ and on the cohomology of $J$; the vanishing criteria use the invariants of these actions."
   },
+  "signature": {
+    "title": "Signature",
+    "content": "Let $C$ be a curve of genus $g \\ge 2$ with {{automorphism-group|automorphism group}} $G = \\mathrm{Aut}(C)$. The signature $[h;\\, e_1, \\dots, e_r]$ describes the quotient map $C \\to C/G$: $h$ is the genus of $C/G$, and $e_1, \\dots, e_r$ are the orders of its branch points, that is, the orders of the stabilisers in $G$ of the points of $C$ above them. They satisfy the Riemann–Hurwitz formula $$2g - 2 = |G|\\Bigl(2h - 2 + \\sum_{i=1}^{r}\\Bigl(1 - \\frac{1}{e_i}\\Bigr)\\Bigr).$$ For example, a {{hurwitz-curve|Hurwitz curve}} has signature $[0;\\, 2, 3, 7]$. When $G$ is trivial, $C/G = C$ and there are no branch points: the signature is $[g;\\, -]$. For a family, it is the signature of the general member."
+  },
   "picard-curve": {
     "title": "Picard curve",
     "content": "A curve of genus 3 with model $y^3 = f(x)$, $f$ of degree 4 without repeated roots. It is a non-hyperelliptic {{plane-quartic|plane quartic}} with an automorphism $y \\mapsto \\zeta_3 y$ of order 3."

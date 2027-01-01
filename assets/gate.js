@@ -24,7 +24,7 @@
     "#gate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg, #fbfaff); z-index: 9999; }" +
     "#gate form { display: flex; flex-direction: column; gap: .75rem; padding: 2rem; background: var(--panel, #fff); border: 1px solid var(--rule, #e7e2f3); border-radius: var(--r-lg, 20px); box-shadow: var(--shadow); font-family: var(--ui, sans-serif); color: var(--ink, #221c35); min-width: 16rem; }" +
     "#gate input, #gate button { font: inherit; padding: .5rem .75rem; border-radius: var(--r-md, 14px); border: 1px solid var(--rule, #e7e2f3); }" +
-    "#gate button { background: var(--lavender, #5e44a8); color: #fff; border: none; cursor: pointer; }" +
+    "#gate button { background: var(--lavender, #5e44a8); color: var(--panel, #fff); border: none; cursor: pointer; }" +
     "#gate .err { color: var(--pink, #b8306f); min-height: 1.2em; margin: 0; font-size: .9em; }";
   document.head.appendChild(style);
 

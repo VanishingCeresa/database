@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useful curves | Vanishing locus of the Ceresa cycle</title>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/useful-curves.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/challenges.js?v=202612311544"></script>
+<script defer src="assets/useful-curves.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
+</head>
+<body data-section="catalogue">
+<header class="site"></header>
+<main>
+  <h1>Useful curves</h1>
+  <p class="lede">Curves $C$ used in the <a href="criteria.html#top-down">top-down criterion</a>: for a cover $f \colon C \to D$, the action of
+    <a class="knowl" data-knowl="automorphism-group">$\mathrm{Aut}(C)$</a> shows that the <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> of $D$ is <a class="knowl" data-knowl="torsion">torsion</a>.
+    Nothing is claimed about the Ceresa cycle of $C$ itself.</p>
+  <!-- The table is filled in from data/useful-curves.js -->
+  <div id="useful-curves"></div>
+  <p>The last two columns give the curves $D$ by their labels in the <a href="index.html">catalogue</a>, and where the criterion shows that their Ceresa cycle is torsion:
+    <span class="pill chow">Chow group</span> for the version with $H^3$, <span class="pill griffiths">Griffiths group</span> for the one with $\Omega^3$ when the case of the <a class="knowl" data-knowl="hodge-conjecture">Hodge conjecture</a> it needs is known, <span class="pill conditional">Conditional</span> when it is not.</p>
+  <p><a class="button" data-issue="" data-title="Useful curve: ">Suggest a curve</a></p>
+</main>
+<footer></footer>
+<script>
+// Runs before the listener of assets/site.js, which then typesets the formulas and links the citations.
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.getElementById("useful-curves");
+  const list = loadUsefulCurves();
+  if (!list) { box.innerHTML = '<p class="notice">Could not load data/useful-curves.js. Check the file for a typo (a missing comma or quote).</p>'; return; }
+  const lines = (items, cell) => items.map(x => `<div>${cell(x)}</div>`).join("");
+  const columns = [
+    ["Label", usefulLink],
+    ["Genus", c => c.genus],
+    ["$\\mathrm{Aut}(C)$", usefulGroup],
+    ["Signature", challengeSignature],
+    ["Equations", c => lines(c.equations, e => `$${escapeHTML(e)}$`)],
+    ["Covers $D$", c => lines(c.covers, d => catalogueLink(d.id) || CHALLENGE_NONE)],
+    ["$D$ torsion in", c => lines(c.covers, d => statusHTML(d.status))],
+  ];
+  box.innerHTML = `<div class="table-wrap"><table class="plain challenges">
+    <thead><tr>${columns.map(([head]) => `<th>${head}</th>`).join("")}</tr></thead>
+    <tbody>${list.map(c => `<tr id="${escapeAttr(c.id)}">${columns.map(([, cell]) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+});
+</script>
+</body>
+</html>

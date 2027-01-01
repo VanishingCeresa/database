@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612240258">
-<link rel="stylesheet" href="assets/style.css?v=202612240258">
-<script src="assets/gate.js?v=202612240258"></script>
-<script defer src="assets/katex/katex.min.js?v=202612240258"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612240258"></script>
-<script defer src="data/examples.js?v=202612240258"></script>
-<script defer src="data/knowls.js?v=202612240258"></script>
-<script defer src="assets/site.js?v=202612240258"></script>
-<script defer src="assets/knowls.js?v=202612240258"></script>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/useful-curves.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/useful-curves.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -53,6 +56,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   const relationsOf = x => [x.parent, ...(x.relations || [])].filter(Boolean);
   const children = data.examples.filter(x => x !== r && relationsOf(x).some(rel => rel.id === r.id))
     .map(x => ({ ex: x, rel: relationsOf(x).find(rel => rel.id === r.id) }));
+  // Chow vanishing locus of a family: its members, and the members of its subfamilies, with torsion Ceresa cycle in the Chow group.
+  const membersOf = (id, seen = new Set()) => {
+    data.examples.filter(x => !seen.has(x) && relationsOf(x).some(rel => rel.id === id && /^member/i.test(rel.relation || "")))
+      .forEach(x => { seen.add(x); membersOf(x.id, seen); });
+    return seen;
+  };
+  const chowMembers = isFamily ? [...membersOf(r.id)].filter(x => x !== r && x.status === "chow").sort(compareExamples) : [];
   const refs = (r.references || []).map(k => {
     const ref = data.references[k] || { text: k };
     const t = escapeHTML(ref.text);
@@ -104,20 +114,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       ${rows([
         ["Genus", `$${escapeHTML(r.genus)}$`],
         ["Dimension of the locus", r.dimension != null ? `$${r.dimension}$` : ""],
-        ["Field of definition", linkKnowls(r.field)],
-        ["Gonality", gonalityHTML(r)],
       ])}
-      ${gonalityOf(r)?.how ? `<p class="footnote">* ${linkKnowls(gonalityOf(r).how.replace(/^./, c => c.toUpperCase()))}${/[.]$/.test(gonalityOf(r).how) ? "" : "."}</p>` : ""}
 
       <h2>${knowlHead("automorphism-group", "Automorphism group")}</h2>
       ${r.gap || r.group ? rows([
         ["$\\mathrm{Aut}(C)$", groupMath],
         ["GAP identifier", r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : ""],
         ["Order", r.gap ? `$${r.gap[0]}$${hurwitz}` : ""],
-        ["Signature", sigMath ? `${sigMath}${sigMark}` : ""],
+        [knowlHead("signature", "Signature"), sigMath ? `${sigMath}${sigMark}` : ""],
         ["LMFDB", lmfdb ? `<a href="${lmfdb}">family ${escapeHTML(lmfdb.split("/").pop())}</a>` : ""],
       ]) + autFootnotes() + (isFamily ? '<p>For a family, the group and signature are those of the general member.</p>' : "")
         : `<p>${NONE}${parent ? ` This curve is ${escapeHTML((r.parent.relation || "from").toLowerCase())} ${link(parent)}.` : ""}</p>`}
+
+      ${r.jacobian ? `<h2>${knowlHead("jacobian", "Jacobian")}</h2>
+      ${r.jacobian.decomposition ? `${rows([["Decomposition", `$${r.jacobian.decomposition}$*`]])}<p class="footnote">* Up to isogeny over $\\overline{\\mathbb{Q}}$${isFamily ? ", for the general member" : ""}.</p>` : ""}
+      ${r.jacobian.text ? `<p>${linkKnowls(r.jacobian.text)}</p>` : ""}` : ""}
 
       <h2>${knowlHead("hyperelliptic", "Non-hyperellipticity")} proof</h2>
       <p>${r.nonhyp?.proved ? linkKnowls(r.nonhyp.how) : '<span class="muted">Not yet proved.</span>'}</p>
@@ -138,8 +149,14 @@ document.addEventListener("DOMContentLoaded", async () => {
           + extra.map((p, i) => `<p>${head(i + 2, p)}${p.status && p.status !== r.status ? ` Torsion in the ${statusHTML(p.status)}${p.conjecture ? ` assuming the ${escapeHTML(p.conjecture)}` : ""}.` : ""} ${linkKnowls(p.text)}</p>`).join("");
       })()}
       ${r.notA ? `<p id="not-a"><b>Why criterion (A) does not apply.</b> ${linkKnowls(r.notA)} <a href="criteria.html#a-versus-b">(Explanation.)</a></p>` : ""}
-      ${r.locus ? `<p id="locus"><b>Criterion in the ${escapeHTML(r.locus.group)}.</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
       ${r.computation ? `<p><b>Computation.</b> ${linkKnowls(r.computation)}</p>` : ""}
+
+      ${isFamily && r.status !== "chow" ? `<h2 id="locus">Chow vanishing locus</h2>
+      <p>The members whose Ceresa cycle is torsion in the ${knowlHead("chow-group", "Chow group")}, not only in the ${knowlHead("griffiths-group", "Griffiths group")}.</p>
+      ${r.locus ? `<p><b>${chowMembers.length || !/not torsion/.test(r.locus.statement) ? "Criterion." : "Result."}</b> ${linkKnowls(r.locus.statement)} ${escapeHTML(r.locus.source || "")}</p>` : ""}
+      ${r.chowLocus ? `<p>${linkKnowls(r.chowLocus)}</p>` : ""}
+      ${!r.locus && !r.chowLocus ? '<p class="muted">Nothing recorded yet.</p>' : ""}
+      ${rows([["Members in the catalogue", chowMembers.map(x => link(x) + (x.type === "family" ? ` (family of dimension $${x.dimension}$)` : "")).join(", ")]])}` : ""}
 
       <h2>Quotients and families</h2>
       ${(() => {
@@ -167,10 +184,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             : `related to (${escapeHTML(rel || "from")})`;
           const chain = isMember(relation) ? chains.get(relation.id) : [];
           const target = [link(other), ...chain.map(x => link(byId(x.id)))].join(" → ");
-          // explanations: this relation's, then those of the folded direct memberships
-          const folded = chain.map(x => rels.find(y => isMember(y) && y.id === x.id)).filter(Boolean);
-          const hows = [...new Set([relation, ...folded].map(x => x.how).filter(Boolean))].map(linkKnowls).join(" ");
-          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${target}.${hows ? " " + hows : ""}</p>`);
+          out.push(`<p>This ${isFamily ? "family" : "curve"} is ${how} ${target}.</p>`);
         });
         const groups = {};
         children.forEach(c => { const k = /^quotient/i.test(c.rel.relation) ? "Quotients" : "Members"; (groups[k] = groups[k] || []).push(c.ex); });

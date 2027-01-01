@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conventions | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612240258">
-<link rel="stylesheet" href="assets/style.css?v=202612240258">
-<script src="assets/gate.js?v=202612240258"></script>
-<script defer src="assets/katex/katex.min.js?v=202612240258"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612240258"></script>
-<script defer src="data/examples.js?v=202612240258"></script>
-<script defer src="data/knowls.js?v=202612240258"></script>
-<script defer src="assets/site.js?v=202612240258"></script>
-<script defer src="assets/knowls.js?v=202612240258"></script>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
 </head>
 <body data-section="about">
 <header class="site"></header>
@@ -24,15 +25,20 @@
     <li><span class="pill chow">Chow group</span> torsion modulo rational equivalence (so also in the Griffiths group).</li>
     <li><span class="pill griffiths">Griffiths group</span> torsion modulo algebraic equivalence.</li>
     <li><span class="pill conditional">Conditional</span> torsion assuming a conjecture, named in the entry.</li>
-    <li><span class="label">3.48-33.01</span> A label is genus, group identifier, kind and number. The group identifier is the GAP id
-      $[48,33]$ of the automorphism group (written $?$ when it is not recorded), or $S$ when the curve is decided by a
-      criterion for Shimura curves (modular curves included) rather than by its automorphism group, as in <span class="label">3.S.01</span>. The kind is $0$ when a criterion applies to the
-      curve directly, and $1$ when the curve is a quotient of another example; then the group identifier is that of the curve it
-      is a quotient of, so <span class="label">3.504-156.11</span> is a genus $3$ quotient of the Fricke–Macbeath curve, whose
-      group is $[504,156]$. The number counts the examples with the same genus, group and kind: $1, 2, 3, \dots$</li>
+    <li><span class="label">3.0.a</span> A label is genus, dimension and letter. The dimension is that of the family, and $0$ for a
+      single curve. The letters $a, b, c, \dots$ distinguish the examples with the same genus and dimension, in the order in which
+      they were added: <span class="label">3.0.b</span> is the second single curve of genus $3$, and
+      <span class="label">3.1.a</span> is the first one-parameter family of genus $3$.</li>
+    <li><span class="label">U.3.0.a</span> The curves of the <a href="challenges.html">challenges</a> are labelled in the same way, with a U (unknown) in front.</li>
+    <li><span class="label">T.19.0.a</span> The <a href="useful-curves.html">useful curves</a>, which cover curves of the catalogue, are labelled in the same way, with a T (top-down) in front.</li>
     <li>Equations use the variables $x, y$ for an affine model and $x, y, z$ for a projective one with at most three variables,
       and $x_0, \dots, x_n$ for a model in $\mathbb{P}^n$ with $n \ge 3$. Several equations are shown as a system. The parameters
       of a family are shown in <span class="param">colour</span> and listed under its equation.</li>
+    <li>On every page $C$ is the curve of the page and $J$ is its <a class="knowl" data-knowl="jacobian">Jacobian</a>; a curve of the catalogue that is studied through a cover is $C$, and the cover is $\widetilde{C}$.
+      The parameter of a one-parameter family is $t$ (or $u$, when $t$ is already the parameter of a family covering it), and $\zeta_n = e^{2\pi i/n}$.</li>
+    <li>A <a class="knowl" data-knowl="signature">signature</a> is written $[h;\, e_1, \dots, e_r]$. The sign $\cong$ means isomorphic, and $\sim$ means isogenous over $\overline{\mathbb{Q}}$.
+      For a family, the group, the signature and the decomposition of the Jacobian are those of the general member.</li>
+    <li>The page of a family known only in the Griffiths group has a section "Chow vanishing locus", with what is known about its members with torsion Ceresa cycle in the Chow group.</li>
     <li>The $\mathrm{Aut}(C)$ column shows the group's symbol when it has one ($C_n$ is the cyclic group of order $n$), and its GAP id otherwise.</li>
   </ul>
 </main>

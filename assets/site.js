@@ -3,23 +3,20 @@
 // ---------------------------------------------------------------------------
 const SITE = {
   title: "Vanishing locus of the Ceresa cycle",
-  REPO: "your-username/ceresa-vanishing",
+  REPO: "VanishingCeresa/database",
   EMAIL: "vanishing_ceresa@proton.me",
 };
 
 // ---------------------------------------------------------------------------
 // Toolbar. Each entry is one item; "items" is its drop-down list, and every
 // line in a list opens its own page. To add a line: create the page (copy an
-// existing one, e.g. genus3.html) and add ["my-page.html", "Label"].
+// existing one, e.g. questions.html) and add ["my-page.html", "Label"].
 // ---------------------------------------------------------------------------
 const NAV = [
   { label: "Catalogue", href: "index.html", section: "catalogue", items: [
       ["index.html", "All examples"],
-      ["genus3.html", "Genus 3"],
-      ["chow.html", "Chow group"],
-      ["griffiths.html", "Griffiths group"],
-      ["conditional.html", "Conditional"],
-      ["locus.html", "Families with a criterion"],
+      ["challenges.html", "Challenges"],
+      ["useful-curves.html", "Useful curves"],
   ]},
   { label: "Vanishing criteria", href: "criteria.html", section: "criteria", items: [
       ["non-hyperelliptic.html", "Testing non-hyperellipticity"],
@@ -75,7 +72,14 @@ function renderChrome() {
   }).join("");
   const header = document.querySelector("header.site");
   if (header) {
-    header.innerHTML = `<div class="inner"><a class="brand" href="index.html">${SITE.title}</a><nav>${nav}</nav></div>`;
+    header.innerHTML = `<div class="inner"><a class="brand" href="index.html">${SITE.title}</a><nav>${nav}</nav>
+      <button type="button" class="theme-btn">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button></div>`;
+    const themeButton = header.querySelector(".theme-btn");
+    THEME.label(themeButton);
+    themeButton.addEventListener("click", THEME.toggle);
     const closeAll = except => header.querySelectorAll(".nav-item.open").forEach(el => {
       if (el !== except) { el.classList.remove("open"); el.querySelector(".nav-btn").setAttribute("aria-expanded", "false"); }
     });
@@ -227,34 +231,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ---------------------------------------------------------------------------
 // Labels and groups.
-//   label            = genus.groupidentifier.kind number      e.g. 3.48-33.01, 3.504-156.11
-//   group identifier = S when the criterion is a Shimura-curve one, modular curves included (not given by a group); otherwise
-//                      GAP id [N,i] written N-i: of Aut(C) itself, or for a quotient, of the
-//                      automorphism group of the curve it is a quotient of ("?" when not recorded)
-//   kind             = 1 for a quotient of another example ("parent" with relation "Quotient of"),
-//                      0 for a direct application of a criterion
-//   number           = 1, 2, 3, ... among the examples with the same genus, group and kind,
-//                      in the order of the data file (so add new examples at the end)
+//   label     = genus.dimension.letter      e.g. 3.0.a, 3.0.b, 3.1.a
+//   dimension = dimension of the family ("dimension" in the data file); 0 for a single curve
+//   letter    = a, b, c, ... (then aa, ab, ...) among the examples with the same genus and dimension,
+//               in the order of the data file (so add new examples at the end). It is always written,
+//               even for the only example of its kind, so that a label does not change when another is added.
 // An entry may set "label" itself; otherwise it is built as above.
 // ---------------------------------------------------------------------------
-const isQuotient = r => /^quotient/i.test(r.parent?.relation || "");
-function baseLabel(r, examples) {
-  const source = isQuotient(r) ? (examples || []).find(x => x.id === r.parent.id) : r;
-  const gap = source?.gap;
-  // A curve decided by a Shimura-curve criterion, not by its automorphism group, gets S in place of the group.
-  // Modular curves are Shimura curves, so a modular-curve criterion counts too.
-  const group = /shimura|modular/i.test(source?.criterion || "") ? "S" : gap ? `${gap[0]}-${gap[1]}` : "?";
-  return `${r.genus}.${group}.${isQuotient(r) ? 1 : 0}`;
+function letters(n) {   // 1 -> a, 26 -> z, 27 -> aa
+  let s = "";
+  for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(97 + (n - 1) % 26) + s;
+  return s;
 }
 function assignLabels(examples) {
   const seen = {};
   examples.forEach(r => {
-    const b = baseLabel(r, examples);
-    seen[b] = (seen[b] || 0) + 1;
-    r._label = `${b}${seen[b]}`;
+    const base = `${r.genus}.${r.dimension ?? "?"}`;
+    r._rank = seen[base] = (seen[base] || 0) + 1;
+    r._label = `${base}.${letters(r._rank)}`;
   });
 }
-function labelOf(r) { return r.label || r._label || `${baseLabel(r)}1`; }
+function labelOf(r) { return r.label || r._label; }
+const isQuotient = r => /^quotient/i.test(r.parent?.relation || "");
 // Group column: the symbol if there is one (C_n for cyclic groups), otherwise the GAP id.
 function groupHTML(r) {
   if (r.group) return `$${r.group}$`;
@@ -266,43 +264,35 @@ function lmfdbURL(r) {
   if (!r.gap || !(r.signature || []).length) return "";
   return `https://www.lmfdb.org/HigherGenus/C/Aut/${r.genus}.${r.gap[0]}-${r.gap[1]}.${r.orbitGenus || 0}.${r.signature.join("-")}`;
 }
-// Order: genus, then group order, then group number, then signature.
+// Order of the labels: genus, then dimension (not recorded: last), then letter.
 function compareExamples(a, b) {
-  const key = r => [Number(r.genus) || 0, r.gap ? r.gap[0] : Infinity, r.gap ? r.gap[1] : 0];
+  const key = r => [Number(r.genus) || 0, r.dimension ?? Infinity, r._rank];
   const x = key(a), y = key(b);
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
-  return labelOf(a).localeCompare(labelOf(b), undefined, { numeric: true });
+  return 0;
 }
 
 // "Decided by" column. When an example is obtained from another one (a quotient, say),
 // give it  "parent": { "id": "<id of the other example>", "relation": "Quotient of" }
 // and the column shows the relation with a link to that example's label.
-// Gonality over an algebraically closed field: r.gonality = { value, how } if recorded; otherwise
-// it is filled in for non-hyperelliptic curves of genus 3 and 4, where it is always 3.
-function gonalityOf(r) {
-  if (r.gonality) return r.gonality;
-  if (!r.nonhyp?.proved) return null;
-  if (r.genus === 3) return { value: 3, how: "a non-hyperelliptic curve of genus $3$ is a plane quartic, and projection from a point of the curve has degree $3$" };
-  if (r.genus === 4) return { value: 3, how: "the canonical model lies on a quadric in $\\mathbb{P}^3$, and a line of a ruling of the quadric meets the curve in $3$ points" };
-  return null;
-}
-function gonalityHTML(r) {
-  const g = gonalityOf(r);
-  if (!g) return "";
-  return `$${g.value}$${g.how ? "*" : ""}`;
-}
 // Short names of the criteria for the catalogue table (the full name is shown on hover and on the example page).
 const CRITERION_ABBREV = [
   [/^Qiu–Zhang \(Shimura curves\)/, "QZ (Shimura)"], [/^Qiu–Zhang/, "QZ"],
   [/^Qiu \(modular curves\)/, "Q (modular)"], [/^Qiu \(Shimura curves\)/, "Q (Shimura)"],
   [/^Laga–Shnidman, Theorem C/, "LS (C)"], [/^Laga–Shnidman, bielliptic criterion/, "LS (bielliptic)"], [/^Laga–Shnidman/, "LS"],
-  [/^Lilienfeldt–Shnidman/, "LiSh"], [/^Laterveer/, "Lat"],
+  [/^Lilienfeldt–Shnidman/, "LiSh"], [/^Laterveer/, "Lat"], [/^Top-down criterion/, "Top-down"],
 ];
 function abbrevCriterion(c) {
   for (const [re, short] of CRITERION_ABBREV) if (re.test(c)) return c.replace(re, short);
   return c;
 }
 const labelLink = (x, cls = "label") => `<a class="${cls}" href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
+// For an example decided by the top-down criterion (r.topDown): " from " and a link to the curve that covers it.
+// Needs data/useful-curves.js and assets/useful-curves.js on the page; otherwise only the criterion is named.
+function topDownHTML(r) {
+  const c = r.topDown && typeof loadUsefulCurves === "function" && loadUsefulCurves()?.find(x => x.id === r.topDown);
+  return c ? ` from ${usefulLink(c)}` : "";
+}
 // Every criterion deciding r, abbreviated: the main one, then those of r.proofs (in the order of the entry).
 function decidedShortHTML(r, examples) {
   const find = id => examples.find(x => x.id === id);
@@ -313,13 +303,13 @@ function decidedShortHTML(r, examples) {
   };
   const p = r.parent && find(r.parent.id);
   if (p && isQuotient(r)) items.push(`quotient of ${labelLink(p)}`);
-  else if (r.criterion) items.push(one(r.criterion) + (p ? ` (${escapeHTML((r.parent.relation || "from").toLowerCase())} ${labelLink(p)})` : ""));
+  else if (r.criterion) items.push(one(r.criterion) + topDownHTML(r) + (p ? ` (${escapeHTML((r.parent.relation || "from").toLowerCase())} ${labelLink(p)})` : ""));
   (r.proofs || []).forEach(x => items.push(one(x.criterion || "", x.via) + (x.status && x.status !== r.status ? `<sup title="torsion only in the ${escapeAttr(x.status)} sense">*</sup>` : "")));
   return items.join(", ");
 }
 function decidedHTML(r, examples) {
   const p = r.parent && examples.find(x => x.id === r.parent.id);
-  if (!p) return escapeHTML(r.criterion);
+  if (!p) return escapeHTML(r.criterion) + topDownHTML(r);
   const rel = `${escapeHTML(r.parent.relation || "From")} <a class="label" href="example.html?id=${encodeURIComponent(p.id)}">${escapeHTML(labelOf(p))}</a>`;
   // A member of a family is decided by a criterion: show it, with the family in brackets.
   if (!isQuotient(r) && r.criterion) return `${escapeHTML(r.criterion)} (${rel.replace(/^M/, "m")})`;
@@ -337,6 +327,6 @@ function isNew(r, now = new Date()) {
 function newBadgeHTML(r) {
   if (!isNew(r)) return "";
   return `<svg class="new-badge" width="44" height="26" viewBox="0 0 100 60" role="img" aria-label="New"><title>Added ${escapeHTML(r.added)}</title>`
-    + `<polygon fill="#E24B4A" points="98,30 83.4,32.9 94.4,40.7 78.3,38.3 83.9,49.8 68.9,42.5 68.4,55.9 56.6,44.7 50,58 43.4,44.7 31.6,55.9 31.1,42.5 16.1,49.8 21.7,38.3 5.6,40.7 16.6,32.9 2,30 16.6,27.1 5.6,19.3 21.7,21.7 16.1,10.2 31.1,17.5 31.6,4.1 43.4,15.3 50,2 56.6,15.3 68.4,4.1 68.9,17.5 83.9,10.2 78.3,21.7 94.4,19.3 83.4,27.1"/>`
-    + `<text x="50" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="#FAC775" style="font-family: Arial, Helvetica, sans-serif;">NEW</text></svg>`;
+    + `<polygon fill="#C42B2B" points="98,30 83.4,32.9 94.4,40.7 78.3,38.3 83.9,49.8 68.9,42.5 68.4,55.9 56.6,44.7 50,58 43.4,44.7 31.6,55.9 31.1,42.5 16.1,49.8 21.7,38.3 5.6,40.7 16.6,32.9 2,30 16.6,27.1 5.6,19.3 21.7,21.7 16.1,10.2 31.1,17.5 31.6,4.1 43.4,15.3 50,2 56.6,15.3 68.4,4.1 68.9,17.5 83.9,10.2 78.3,21.7 94.4,19.3 83.4,27.1"/>`
+    + `<text x="50" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF" style="font-family: Arial, Helvetica, sans-serif;">NEW</text></svg>`;
 }

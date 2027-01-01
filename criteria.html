@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612240258">
-<link rel="stylesheet" href="assets/style.css?v=202612240258">
-<script src="assets/gate.js?v=202612240258"></script>
-<script defer src="assets/katex/katex.min.js?v=202612240258"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612240258"></script>
-<script defer src="data/examples.js?v=202612240258"></script>
-<script defer src="data/knowls.js?v=202612240258"></script>
-<script defer src="assets/site.js?v=202612240258"></script>
-<script defer src="assets/knowls.js?v=202612240258"></script>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
 <main>
   <h1 class="wide">Vanishing criteria</h1>
   <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, $J$ is its <a class="knowl" data-knowl="jacobian">Jacobian</a>,
-    and $\kappa(C)$ is its <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a>, taken with $\mathbb{Q}$-coefficients. Both criteria are stated in terms of the action of
+    and $\kappa(C)$ is its <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a>, taken with $\mathbb{Q}$-coefficients. The criteria are stated in terms of the action of
     <a class="knowl" data-knowl="automorphism-group">$\mathrm{Aut}(C)$</a> on cohomology.</p>
 
   <h2 id="background">Background</h2>
@@ -69,7 +70,16 @@
     For the canonical base point, if $\kappa(C) = 0$, then $\kappa(D, \pi_*\xi_C) = 0$, so by Theorem 1, $\Delta(D, \pi_*\xi_C) = 0$ and $(2g_D - 2)\,\pi_*\xi_C = K_D$; that is, $\pi_*\xi_C = \xi_D$ in $\mathrm{CH}^1(D)_{\mathbb{Q}}$ and $\kappa(D) = 0$.
     In the catalogue, examples obtained this way are labelled with kind $1$ (see <a href="conventions.html">conventions</a>), for instance the genus $3$ quotient of the Fricke–Macbeath curve and the quotients of the genus $9$ curve.</p>
 
-  <p>Before applying either criterion, <a href="non-hyperelliptic.html">check that the curve is not hyperelliptic</a>. To check the hypotheses in practice, see the <a href="implementation.html">implementation</a>.</p>
+  <h2 id="top-down">Top-down criterion</h2>
+  <p>To show that $\kappa(D) = 0$ using a cover $f \colon C \to D$, it is not necessary that $\kappa(C) = 0$: only the part of $H^3(J_C)$ that reaches $D$ matters.
+    Below, $f_*$ is the map $H^3(J_C) = \bigwedge^3 H^1(C) \to \bigwedge^3 H^1(D) = H^3(J_D)$ induced by $f_* \colon H^1(C) \to H^1(D)$.</p>
+  <div class="thm"><p><span class="thm-head">Top-down criterion.</span> <em>Let $f \colon C \to D$ be a cover. If $f_*\bigl(H^3(J_C)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D) = 0$.</em></p></div>
+  <p>For $D = C$ this is criterion A. As for criterion B, there is a version for the Griffiths group:</p>
+  <div class="thm" id="top-down-griffiths"><p><span class="thm-head">Top-down criterion, Griffiths version.</span> <em>Assume the <a class="knowl" data-knowl="hodge-conjecture">Hodge conjecture</a>. Let $f \colon C \to D$ be a cover.
+    If $f_*\bigl(H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo <a class="knowl" data-knowl="algebraic-equivalence">algebraic equivalence</a>.</em></p></div>
+  <p>The curves $C$ used in this way, with the curves $D$ that they cover, are listed in <a href="useful-curves.html">useful curves</a>.</p>
+
+  <p>Before applying any of these criteria, <a href="non-hyperelliptic.html">check that the curve is not hyperelliptic</a>. To check the hypotheses in practice, see the <a href="implementation.html">implementation</a>.</p>
 </main>
 <footer></footer>
 </body>

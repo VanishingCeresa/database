@@ -7,22 +7,29 @@ in the Chow group, in the Griffiths group, or conditionally on a conjecture.
 
 ```
 index.html        home page: records (number of examples, highest genus) and the full catalogue
-genus3.html       the catalogue, genus 3 only
-chow.html, griffiths.html, conditional.html   the catalogue, one kind of example each
-locus.html        families with a criterion saying which members are torsion
+challenges.html   curves suspected to have torsion Ceresa cycle, without a complete proof yet
+challenge.html    the page of one of these curves (challenge.html?id=<id>)
+useful-curves.html   curves C used in the top-down criterion, with the curves D of the catalogue that they cover
+useful-curve.html    the page of one of these curves (useful-curve.html?id=<id>)
 example.html      the page of one example (example.html?id=<id>)
 non-hyperelliptic.html   how to test that a curve is not hyperelliptic
-criteria.html     the Laga–Shnidman and Qiu–Zhang criteria
+criteria.html     the Laga–Shnidman and Qiu–Zhang criteria, quotients, and the top-down criterion
 implementation.html   the mathematics and code for applying criterion (A)
 code/CharacterOfV.m, code/Wedge3.m   Magma code shown on that page
 code/ceresa_check.py   Python code shown on that page (plain Python 3)
 questions.html, submit.html, about.html, conventions.html, references.html
 data/examples.js  all examples and references: the only file to edit when adding an example
+data/challenges.js   the curves of the Challenges page
+data/useful-curves.js   the curves of the Useful curves page
 data/knowls.js    definitions shown in the gray boxes
 assets/site.js    toolbar and site title (set your repo name here)
 assets/catalogue.js   records and table
+assets/challenges.js   labels and cells shared by the two pages of the challenges
+assets/useful-curves.js   the same for the two pages of the useful curves
+assets/relgraph.js   the views of the catalogue beside the table: three diagrams of the quotients and memberships
 assets/knowls.js  the definition boxes
-assets/style.css  all the styling; colours and roundness are set at the top
+assets/style.css  all the styling; the colours of the light and dark modes and the roundness are set at the top
+assets/theme.js   light or dark mode: that of the computer, or the one chosen with the button of the toolbar
 .github/ISSUE_TEMPLATE/   forms for submissions, corrections, questions
 ```
 
@@ -47,12 +54,12 @@ Open `data/examples.js` and copy an existing entry. The top of that file explain
   "name": "My curve",
   "equation": "y^3 = x^4 + 1",
   "genus": 3,
-  "field": "ℚ",
   "gap": [48, 33],             // GAP id of the automorphism group
   "signature": [2, 3, 12],
   "group": "C_9",              // symbol in TeX; leave out to show the GAP id
   "status": "chow",            // "chow", "griffiths" or "conditional" (then add "conjecture")
   "criterion": "Qiu–Zhang",
+  "jacobian": { "decomposition": "J \\sim E_0 \\times E_1^2", "text": "What the factors are." },   // when known
   "nonhyp": { "proved": true, "how": "Smooth plane quartic." },
   "proof": "How it is proved.",
   "methods": ["Method one", "Method two"],
@@ -64,19 +71,43 @@ Open `data/examples.js` and copy an existing entry. The top of that file explain
 The records on the home page (number of examples, highest genus, counts by kind and by genus) are recounted
 from this file every time the page loads.
 
+A family known only in the Griffiths group (`"griffiths"` or `"conditional"`) has a section "Chow vanishing locus" on its page.
+Write in `chowLocus` what is known about the members that are torsion in the Chow group; a statement deciding every member goes in
+`locus`. The members of the catalogue with status `"chow"` are listed automatically, from their `parent` and `relations`.
+
+## Adding a challenge
+
+A curve whose Ceresa cycle is suspected to be torsion, but without a complete proof, goes in `data/challenges.js`.
+The top of that file explains every field.
+
+```js
+{
+  "id": "my-quartic",          // used in the page address; do not change later
+  "genus": 3,
+  "dimension": 0,
+  "signature": [2, 2, 2, 2, 3],
+  "equations": ["x^3z + 2y^3z + 3x^2y^2 + 3xyz^2 - z^4 = 0"],
+  "group": "S_3",
+  "suspected": "chow",         // the table it appears in: "chow" or "griffiths"
+  "griffithsLocus": "s3-quartic-u13"   // for "chow": id of the family or curve of data/examples.js, known for Griffiths, containing it
+}
+```
+
+Its label is built automatically as `U.genus.dimension.letter`, e.g. `U.3.0.a` (U for unknown), in the order of the file.
+
+## Adding a useful curve
+
+A curve C whose automorphisms show, by the top-down criterion, that a curve D covered by C has torsion Ceresa cycle goes in
+`data/useful-curves.js`. The top of that file explains every field. The curves D are given in `covers` by their `id` in
+`data/examples.js`; the page shows their labels. In the entry of D, set `"criterion": "Top-down criterion"` and `"topDown": "<id of C>"`. The label of C is built automatically as `T.genus.dimension.letter`.
+
 ## Labels
 
-The label is built automatically as `genus.groupidentifier.` followed by a kind digit and a number,
-for example `3.48-33.01` (genus 3, GAP id [48,33], direct application, first such example).
-The kind is `0` for a direct application of a criterion and `1` for a quotient of another example
-(an example whose `parent` has relation `"Quotient of"`); for a quotient the group identifier is the
-GAP id of the curve it is a quotient of, e.g. `3.504-156.11` for the genus 3 quotient of the
-Fricke–Macbeath curve. The numbers 1, 2, 3, ... count examples with the same genus, group and kind in the
-order of the data file, so add new examples at the end to keep existing labels unchanged.
-When the criterion is one for Shimura curves (its name contains "Shimura" or "modular": modular
-curves are Shimura curves), the group identifier is
-`S` instead of a GAP id, e.g. `3.S.01`.
-The rule is `assignLabels` in `assets/site.js`.
+The label is built automatically as `genus.dimension.letter`, for example `3.0.a`. The dimension is the
+`dimension` field: the dimension of the family, and `0` for a single curve. The letters `a, b, c, ...`
+distinguish the examples with the same genus and dimension, in the order of the data file, so add new
+examples at the end to keep existing labels unchanged. The letter is always written, even when there is
+only one such example. The rule is `assignLabels` in `assets/site.js`.
 To give one example a different label, add `"label": "..."` to it.
 
 ## Toolbar and drop-down lists
@@ -84,12 +115,29 @@ To give one example a different label, add `"label": "..."` to it.
 The toolbar is `NAV` at the top of `assets/site.js`. Every line of a drop-down list opens its own page.
 
 - New criterion: add a section to `criteria.html`.
-- New genus page: copy `genus3.html`, change the 3s, add it to `NAV` and to `GENUS_PAGE` in `assets/catalogue.js`.
+- New page: copy an existing one, e.g. `questions.html`, and add it to `NAV`.
 
 ## Definitions
 
 Underlined terms open a gray box with a definition. Definitions are in `data/knowls.js`.
 In a page: `<a class="knowl" data-knowl="jacobian">Jacobian</a>`. In the data: `{{jacobian|Jacobian}}`.
+
+## The catalogue page
+
+From top to bottom: the filters, which choose the examples and apply to every view; the views (table, graph, nested
+families, list); and the view itself, with the settings that concern only it (the columns, for the table). The diagrams
+keep the examples that do not satisfy the filters, but faded. The filters are `SEARCH_FIELDS` in `assets/catalogue.js`;
+those with `main: true` are always visible. An address can set them, and the view: `index.html?genus=4&view=nested`.
+
+## Relations between examples
+
+Beside the table, the catalogue shows the `parent` and `relations` fields of the data in three views:
+a graph, families as boxes containing their members, and a list. They are laid out by the program
+each time, so a new example needs only its `parent` or `relations`. To add or remove a view, edit `RELATION_VIEWS`
+in `assets/relgraph.js`.
+
+The arrow of a quotient points from the curve to its quotient. It always goes from the larger genus to the smaller one,
+even if the data has it the other way round.
 
 ## Before going live
 

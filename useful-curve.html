@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useful curve | Vanishing locus of the Ceresa cycle</title>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/useful-curves.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/challenges.js?v=202612311544"></script>
+<script defer src="assets/useful-curves.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
+</head>
+<body data-section="catalogue">
+<header class="site"></header>
+<main>
+  <div id="useful-curve"></div>
+</main>
+<footer></footer>
+<script>
+// The page of one curve of data/useful-curves.js: useful-curve.html?id=<id>, or ?id=<label>.
+// Runs before the listener of assets/site.js, which then typesets the formulas and links the citations.
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.getElementById("useful-curve");
+  const id = new URLSearchParams(location.search).get("id");
+  const list = loadUsefulCurves();
+  if (!list) { box.innerHTML = '<p class="notice">Could not load data/useful-curves.js. Check the file for a typo (a missing comma or quote).</p>'; return; }
+  const c = list.find(x => x.id === id || labelOf(x) === id);
+  if (!c) { box.innerHTML = `<h1>No such curve</h1><p>There is no useful curve called <code>${escapeHTML(id)}</code>. <a href="useful-curves.html">Back to the useful curves</a></p>`; return; }
+
+  const label = escapeHTML(labelOf(c));
+  document.title = `${labelOf(c)} | ${SITE.title}`;
+  // Rows "name: value"; rows with no value are left out.
+  const rows = list => `<table class="lm-rows">${list.filter(([, v]) => v !== "" && v != null)
+    .map(([k, v]) => `<tr><td class="lm-key">${k}:</td><td>${v}</td></tr>`).join("")}</table>`;
+  box.innerHTML = `
+  <div class="lm">
+    <div class="lm-crumbs"><a href="useful-curves.html">Useful curves</a> → ${label}</div>
+    <h1 class="lm-title">Genus ${escapeHTML(c.genus)} curve ${label}${c.name ? ` (${escapeHTML(c.name)})` : ""}</h1>
+    <div class="lm-body">
+      <h2>${c.equations.length > 1 ? "Equations" : "Equation"}</h2>
+      <div class="lm-eq">$$${c.equations.length > 1 ? `\\begin{cases} ${c.equations.map(escapeHTML).join(" \\\\[4pt] ")} \\end{cases}` : escapeHTML(c.equations[0])}$$</div>
+
+      <h2>Invariants</h2>
+      ${rows([
+        ["Genus", `$${escapeHTML(c.genus)}$`],
+        ["Dimension of the locus", c.dimension != null ? `$${c.dimension}$` : ""],
+      ])}
+
+      <h2>Automorphism group</h2>
+      ${rows([
+        ["$\\mathrm{Aut}(C)$", c.group ? `$${escapeHTML(c.group)}$` : ""],
+        ["Order", c.order ? `$${c.order}$` : ""],
+        ["Signature", c.signature ? challengeSignature(c) : ""],
+      ])}
+      ${c.automorphisms ? `<p>${linkKnowls(c.automorphisms)}</p>` : ""}
+
+      <h2>Curves covered</h2>
+      ${rows(c.covers.map(d => [catalogueLink(d.id) || escapeHTML(d.id),
+        `${d.degree ? `cover of degree $${d.degree}$; ` : ""}Ceresa cycle torsion in: ${statusHTML(d.status)}`]))}
+      ${c.map ? `<p>${linkKnowls(c.map)}</p>` : ""}
+
+      <h2><a href="criteria.html#top-down">Top-down criterion</a></h2>
+      <p>${c.criterion ? linkKnowls(c.criterion) : '<span class="muted">Not recorded yet.</span>'}</p>
+      ${c.notes || c.verified ? `<h2>Additional information</h2>
+        ${c.notes ? `<p>${linkKnowls(c.notes)}</p>` : ""}
+        ${c.verified ? `<p><b>Checked on this site.</b> ${linkKnowls(c.verified)}</p>` : ""}` : ""}
+      <p><a href="conventions.html">Labels and conventions</a> · <a data-issue="" data-title="Useful curve ${label}: ">Suggest a correction to this page</a></p>
+    </div>
+  </div>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenges | Vanishing locus of the Ceresa cycle</title>
+<script src="assets/theme.js?v=202612311544"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
+<link rel="stylesheet" href="assets/style.css?v=202612311544">
+<script src="assets/gate.js?v=202612311544"></script>
+<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
+<script defer src="data/examples.js?v=202612311544"></script>
+<script defer src="data/challenges.js?v=202612311544"></script>
+<script defer src="data/knowls.js?v=202612311544"></script>
+<script defer src="assets/site.js?v=202612311544"></script>
+<script defer src="assets/challenges.js?v=202612311544"></script>
+<script defer src="assets/knowls.js?v=202612311544"></script>
+</head>
+<body data-section="catalogue">
+<header class="site"></header>
+<main>
+  <h1>Challenges</h1>
+  <p class="lede">Non-<a class="knowl" data-knowl="hyperelliptic">hyperelliptic</a> curves whose <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> is suspected to be <a class="knowl" data-knowl="torsion">torsion</a>, without a complete proof yet.</p>
+  <!-- Both tables are filled in from data/challenges.js -->
+  <h2 id="chow">Chow group</h2>
+  <p>Suspected to be torsion modulo <a class="knowl" data-knowl="rational-equivalence">rational equivalence</a>. The last column gives the locus of the catalogue, known to be torsion in the Griffiths group, that contains the curve.</p>
+  <div data-challenges="chow"></div>
+  <h2 id="griffiths">Griffiths group</h2>
+  <p>Suspected to be torsion modulo <a class="knowl" data-knowl="algebraic-equivalence">algebraic equivalence</a>.</p>
+  <div data-challenges="griffiths"></div>
+  <p>Can you prove one of these, or do you suspect another curve? Suggest it on GitHub, or write to <a href="mailto:vanishing_ceresa@proton.me">vanishing_ceresa@proton.me</a>.</p>
+  <p><a class="button" data-issue="" data-title="Challenge: ">Suggest a curve</a></p>
+</main>
+<footer></footer>
+<script>
+// Runs before the listener of assets/site.js, which then typesets the formulas and links the citations.
+document.addEventListener("DOMContentLoaded", () => {
+  const boxes = document.querySelectorAll("[data-challenges]");
+  const list = loadChallenges();
+  if (!list) { boxes[0].innerHTML = '<p class="notice">Could not load data/challenges.js. Check the file for a typo (a missing comma or quote).</p>'; return; }
+  const columns = [
+    ["Label", challengeLink],
+    ["Genus", c => c.genus],
+    ["$\\mathrm{Aut}(C)$", challengeGroup],
+    ["Signature", challengeSignature],
+    ["Equations", c => c.equations.map(e => `<div>$${escapeHTML(e)}$</div>`).join("")],
+  ];
+  boxes.forEach(box => {
+    const kind = box.dataset.challenges;
+    const rows = list.filter(c => c.suspected === kind);
+    const cols = kind === "chow" ? [...columns, ["Griffiths locus", c => catalogueLink(c.griffithsLocus) || CHALLENGE_NONE]] : columns;
+    box.innerHTML = `<div class="table-wrap"><table class="plain challenges">
+      <thead><tr>${cols.map(([head]) => `<th>${head}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(c => `<tr id="${escapeAttr(c.id)}">${cols.map(([, cell]) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")
+        || `<tr><td colspan="${cols.length}" class="muted">No curves recorded yet.</td></tr>`}</tbody>
+    </table></div>`;
+  });
+});
+</script>
+</body>
+</html>
