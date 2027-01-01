@@ -30,6 +30,8 @@
 //   limits      for a family: the smooth curves (or families) that its closure in the moduli space M_g adds, that is, the limits
 //               of its members that are not members: [{ "id": "...", "how": "..." }]. "how" is kept in this file only.
 //               [] means that the family is closed in M_g. Leave it out when the closure is not known
+//   criterionUrl  optional link for "Decided by", e.g. "criteria.html#qiu-zhang"
+//   provedBy    optional references shown in "Proved by" instead of credit and year, e.g. "[QZ24], [BLLS]"
 //   proofs      optional further proofs of vanishing, besides proof/criterion/credit/year:
 //               [{ "criterion", "status", "credit", "year", "text" }]. List every genuinely different proof,
 //               but not one that obviously follows from another (e.g. Qiu–Zhang implies Laga–Shnidman (A)).
@@ -762,12 +764,12 @@ window.CERESA_EXAMPLES = {
       "dimension": 0,
       "name": "The Fricke–Macbeath curve",
       "description": "The unique Hurwitz curve of genus 7",
-      "intro": "The Fricke–Macbeath curve is the unique {{hurwitz-curve|Hurwitz curve}} of genus $7$: its {{automorphism-group|automorphism group}} $\\mathrm{PSL}_2(\\mathbb{F}_8)$, of order $504 = 84(g-1)$, attains the Hurwitz bound. It was found by Fricke and studied by Macbeath [Mac65].",
+      "intro": "The Fricke–Macbeath curve is the unique {{hurwitz-curve|Hurwitz curve}} of genus $7$. It was discovered by Fricke and studied by Macbeath [Mac65].",
       "equation": "1 + 7xy + 21x^2y^2 + 35x^3y^3 + 28x^4y^4 + 2x^7 + 2y^7 = 0",
-      "model": "Affine plane model of degree $8$, attributed to Bradley Brock in [TV18, p. 119]. Checked on this site: the curve is irreducible over $\\mathbb{Q}$, its only singular points are $14$ ordinary double points (all affine; the two points at infinity are smooth), so its genus is $21 - 14 = 7$; it is invariant under $(x,y)\\mapsto(\\zeta_7 x, \\zeta_7^{-1}y)$ and $(x,y)\\mapsto(y,x)$.",
+      "model": "Model attributed to Brock in [TV18, p. 119].",
       "jacobian": {
         "decomposition": "J \\sim E^7",
-        "text": "Here $E : y^2 = x^3 - x^2 - 2x + 1$, with $j = 1792$, conductor $196$ and no complex multiplication. $H^0(C,\\Omega^1)$ is an irreducible representation of $\\mathrm{Aut}(C)$ defined over $\\mathbb{Q}$, which gives a seventh power, and $E$ is found from the <a href=\"example.html?id=fm-quotient\">quotient of genus $3$</a>. Checked on this site by counting points modulo $9$ primes $p \\equiv 1 \\pmod 7$."
+        "text": "$E : y^2 = x^3 - x^2 - 2x + 1$, with no complex multiplication."
       },
       "genus": 7,
       "gap": [
@@ -782,9 +784,10 @@ window.CERESA_EXAMPLES = {
       "group": "\\mathrm{PSL}_2(\\mathbb{F}_8)",
       "status": "chow",
       "criterion": "Qiu–Zhang",
+      "criterionUrl": "criteria.html#qiu-zhang",
       "nonhyp": {
         "proved": true,
-        "how": "The Fricke–Macbeath curve is a {{hurwitz-curve|Hurwitz curve}}, so it is not hyperelliptic by <a href=\"non-hyperelliptic.html#qz-cor-3-1-2\">[QZ24, Cor. 3.1.2]</a>."
+        "how": "The Fricke–Macbeath curve is a {{hurwitz-curve|Hurwitz curve}}, so it is not hyperelliptic by <a href=\"non-hyperelliptic.html#qz-cor-3-1-2\">Corollary 2</a>."
       },
       "proof": "$H^1(C)$ is twice a cuspidal representation of $\\mathrm{PGL}_2(\\mathbb{F}_8)$, and its triple tensor power has no invariants (also found by Bisogno–Li–Litt–Srinivasan). The Qiu–Zhang criterion gives vanishing of the Ceresa cycle.",
       "methods": [
@@ -792,6 +795,7 @@ window.CERESA_EXAMPLES = {
         "Representations of $\\mathrm{PGL}_2(\\mathbb{F}_q)$"
       ],
       "credit": "C. Qiu and W. Zhang; D. Bisogno, W. Li, D. Litt and P. Srinivasan",
+      "provedBy": "[QZ24], [BLLS]",
       "year": "2020–2022",
       "notes": "Among Hurwitz curves with automorphism group $\\mathrm{PSL}_2(\\mathbb{F}_q)$, this is the only one satisfying the criterion. [QZ24, Thm 3.4.1]",
       "references": [

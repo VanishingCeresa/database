@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011311"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011311">
-<link rel="stylesheet" href="assets/style.css?v=202701011311">
-<script src="assets/gate.js?v=202701011311"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011311"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011311"></script>
-<script defer src="data/examples.js?v=202701011311"></script>
-<script defer src="data/useful-curves.js?v=202701011311"></script>
-<script defer src="data/knowls.js?v=202701011311"></script>
-<script defer src="assets/site.js?v=202701011311"></script>
-<script defer src="assets/useful-curves.js?v=202701011311"></script>
-<script defer src="assets/knowls.js?v=202701011311"></script>
+<script src="assets/theme.js?v=202701011852"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011852">
+<link rel="stylesheet" href="assets/style.css?v=202701011852">
+<script src="assets/gate.js?v=202701011852"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011852"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011852"></script>
+<script defer src="data/examples.js?v=202701011852"></script>
+<script defer src="data/useful-curves.js?v=202701011852"></script>
+<script defer src="data/knowls.js?v=202701011852"></script>
+<script defer src="assets/site.js?v=202701011852"></script>
+<script defer src="assets/useful-curves.js?v=202701011852"></script>
+<script defer src="assets/knowls.js?v=202701011852"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -75,7 +75,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const autMark = text => { autNotes.push(text); return "*".repeat(autNotes.length); };
   const hurwitz = r.gap && r.gap[0] === 84 * (g - 1)
     ? autMark(`$${r.gap[0]} = 84(g-1)$, the ${knowlHead("hurwitz-curve", "Hurwitz bound")}.`) : "";
-  const sigMark = sigMath ? autMark("Quotient genus, then the orders of the branch points of $C\\to C/\\mathrm{Aut}(C)$.") : "";
   const autFootnotes = () => autNotes.map((t, i) => `<p class="footnote">${"*".repeat(i + 1)} ${t}</p>`).join("");
   const lmfdb = lmfdbURL(r);
   // Several equations "E1, \quad E2, \quad E3 \quad \subset P^n" are shown as a system: a brace on the left, one equation per line.
@@ -121,13 +120,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         ["$\\mathrm{Aut}(C)$", groupMath],
         ["GAP identifier", r.gap ? `$[${r.gap[0]},${r.gap[1]}]$` : ""],
         ["Order", r.gap ? `$${r.gap[0]}$${hurwitz}` : ""],
-        [knowlHead("signature", "Signature"), sigMath ? `${sigMath}${sigMark}` : ""],
+        [knowlHead("signature", "Signature"), sigMath || ""],
         ["LMFDB", lmfdb ? `<a href="${lmfdb}">family ${escapeHTML(lmfdb.split("/").pop())}</a>` : ""],
       ]) + autFootnotes() + (isFamily ? '<p>For a family, the group and signature are those of the general member.</p>' : "")
         : `<p>${NONE}${parent ? ` This curve is ${escapeHTML((r.parent.relation || "from").toLowerCase())} ${link(parent)}.` : ""}</p>`}
 
       ${r.jacobian ? `<h2>${knowlHead("jacobian", "Jacobian")}</h2>
-      ${r.jacobian.decomposition ? `${rows([["Decomposition", `$${r.jacobian.decomposition}$*`]])}<p class="footnote">* Up to isogeny over $\\overline{\\mathbb{Q}}$${isFamily ? ", for the general member" : ""}.</p>` : ""}
+      ${r.jacobian.decomposition ? `${rows([["Decomposition", `$${r.jacobian.decomposition}$`]])}` : ""}
       ${r.jacobian.text ? `<p>${linkKnowls(r.jacobian.text)}</p>` : ""}` : ""}
 
       <h2>${knowlHead("hyperelliptic", "Non-hyperellipticity")} proof</h2>
@@ -136,8 +135,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       <h2>Proof of vanishing</h2>
       ${rows([
         ["Torsion in", statusHTML(r.status) + (r.conjecture ? ` assuming the ${escapeHTML(r.conjecture)}` : "")],
-        ["Decided by", decidedHTML(r, data.examples).replace(/class="label" /g, "")],
-        ["Proved by", r.credit ? escapeHTML(r.credit) + (r.year ? ` (${escapeHTML(r.year)})` : "") : ""],
+        ["Decided by", r.criterionUrl ? `<a href="${escapeAttr(r.criterionUrl)}">${escapeHTML(r.criterion)}</a>` : decidedHTML(r, data.examples).replace(/class="label" /g, "")],
+        ["Proved by", r.provedBy ? linkKnowls(r.provedBy) : r.credit ? escapeHTML(r.credit) + (r.year ? ` (${escapeHTML(r.year)})` : "") : ""],
       ])}
       ${(() => {
         // r.proofs lists further, independent proofs: { criterion, status, conjecture, credit, year, text }.
