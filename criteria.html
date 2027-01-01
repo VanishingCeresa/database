@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011916"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011916">
-<link rel="stylesheet" href="assets/style.css?v=202701011916">
-<script src="assets/gate.js?v=202701011916"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011916"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011916"></script>
-<script defer src="data/examples.js?v=202701011916"></script>
-<script defer src="data/knowls.js?v=202701011916"></script>
-<script defer src="assets/site.js?v=202701011916"></script>
-<script defer src="assets/knowls.js?v=202701011916"></script>
+<script src="assets/theme.js?v=202701011918"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011918">
+<link rel="stylesheet" href="assets/style.css?v=202701011918">
+<script src="assets/gate.js?v=202701011918"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011918"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011918"></script>
+<script defer src="data/examples.js?v=202701011918"></script>
+<script defer src="data/knowls.js?v=202701011918"></script>
+<script defer src="assets/site.js?v=202701011918"></script>
+<script defer src="assets/knowls.js?v=202701011918"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -37,25 +37,6 @@
     throughout this site, $\kappa(C) = \kappa(C, \xi)$ and &ldquo;the Ceresa cycle vanishes&rdquo; means that $\kappa(C)$ is torsion, equivalently that $\Delta(C, \xi)$ is.
     The criteria below are stated for one or the other, depending on the source; by Theorem 1 they say the same.</p>
 
-  <h2 id="laga-shnidman">Laga–Shnidman</h2>
-  <div class="thm"><p><span class="thm-head">Criterion A (Laga–Shnidman).</span> <em>If $H^3(J_C)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo rational equivalence.</em> [LS24, Theorem A]</p></div>
-  <div class="thm"><p><span class="thm-head">Criterion B (Laga–Shnidman).</span> <em>Assume the Hodge conjecture. If $H^0(J_C, \Omega^3_{J_C})^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo algebraic equivalence.</em> [LS24, Theorem B]</p></div>
-  <p id="a-versus-b"><b>Criterion B without criterion A.</b> Write $V = H^0(C, \Omega^1)$ and $G = \mathrm{Aut}(C)$. Then $H^1(C) = V \oplus \overline{V}$ with
-    $\overline{V} \cong V^\vee$, and $H^3(J_C) = \bigwedge^3 H^1(C)$ splits by Hodge type as
-    $\bigwedge^3 V \oplus \bigl(\bigwedge^2 V \otimes \overline{V}\bigr) \oplus \bigl(V \otimes \bigwedge^2 \overline{V}\bigr) \oplus \bigwedge^3 \overline{V}$.
-    Criterion B asks that $B = \dim\bigl(\bigwedge^3 V\bigr)^G$ vanish, which removes the outer terms. What is left is
-    $A = \dim H^3(J_C)^G = 2 \dim \mathrm{Hom}_G\bigl(V, \bigwedge^2 V\bigr)$. So when criterion B holds, criterion A fails exactly when
-    some irreducible constituent of $V$ also occurs in $\bigwedge^2 V$: these give $G$-invariant classes of Hodge type $(2,1)$ and $(1,2)$ in $H^3(J_C)$.
-    For a cyclic group this means three eigenvalues $\lambda, \mu, \nu$ of a generator on $V$ (the first two on independent forms) with $\lambda\mu = \nu$.
-    For the dihedral group $D_n$, with $\rho_k$ the $2$-dimensional representation in which a rotation acts by $\zeta_n^{\pm k}$, it comes from
-    $\rho_a \otimes \rho_b = \rho_{a+b} \oplus \rho_{a-b}$ (and $\rho_k \cong \rho_{-k} \cong \rho_{n-k}$). Each example decided by criterion B
-    explains, where known, which constituents these are.</p>
-  <p class="todo">Add details here.</p>
-
-  <h2 id="qiu-zhang">Qiu–Zhang</h2>
-  <div class="thm"><p><span class="thm-head">Criterion (Qiu–Zhang).</span> <em>If $\bigl(H^1(C)^{\otimes 3}\bigr)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C) = 0$ in the Chow group.</em> [QZ24]</p></div>
-  <p class="todo">Add details here.</p>
-
   <h2 id="quotients">Quotients</h2>
   <p>A vanishing result passes from a curve to all of its quotients, and more generally to every curve it covers.</p>
   <div class="thm" id="quotient-prop"><p><span class="thm-head">Proposition 2</span> [LR25, Proposition 6.1]. <em>Let $\pi \colon C \to D$ be a finite morphism of curves of genus at least $2$, and let $e$ be a divisor of degree $1$ on $C$.
@@ -66,6 +47,17 @@
     $\alpha_*[\iota_e(C)] = \deg(\pi)\,[\iota_{\pi_* e}(D)]$. As $\alpha$ is a homomorphism, it commutes with $[-1]$, hence
     $$\alpha_*\,\kappa(C, e) = \deg(\pi)\, \kappa(D, \pi_* e).$$
     If $\kappa(C, e) = 0$, the right-hand side vanishes, and since $\deg \pi \neq 0$ and the coefficients are rational, $\kappa(D, \pi_* e) = 0$. $\square$</p></div>
+  <div class="thm remark" id="canonical-base-point"><p><span class="thm-head">Remark.</span> For the canonical base points $\xi_C = K_C/(2g_C-2)$ and $\xi_D = K_D/(2g_D-2)$, if $\kappa(C) = 0$, one gets $\pi_*\xi_C = \xi_D$ in $\mathrm{CH}^1(D)_{\mathbb{Q}}$ for free:
+    Proposition 2 gives $\kappa(D, \pi_*\xi_C) = 0$, and then $(2g_D-2)\,\pi_*\xi_C = K_D$ by Zhang's theorem (Theorem 1). Hence $\kappa(D) = 0$.</p></div>
+
+  <h2 id="qiu-zhang">Qiu–Zhang</h2>
+  <div class="thm"><p><span class="thm-head">Criterion (Qiu–Zhang).</span> <em>If $\bigl(H^1(C)^{\otimes 3}\bigr)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C) = 0$ in the Chow group.</em> [QZ24]</p></div>
+  <p class="todo">Add details here.</p>
+
+  <h2 id="laga-shnidman">Laga–Shnidman</h2>
+  <div class="thm"><p><span class="thm-head">Criterion A (Laga–Shnidman).</span> <em>If $H^3(J_C)^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo rational equivalence.</em> [LS24, Theorem A]</p></div>
+  <div class="thm"><p><span class="thm-head">Criterion B (Laga–Shnidman).</span> <em>Assume the Hodge conjecture. If $H^0(J_C, \Omega^3_{J_C})^{\mathrm{Aut}(C)} = 0$, then $\kappa(C)$ is torsion modulo algebraic equivalence.</em> [LS24, Theorem B]</p></div>
+  <p class="todo">Add details here.</p>
 
   <h2 id="top-down">Top-down criterion</h2>
   <p>One can refine the criteria of Laga–Shnidman by considering covers. For a cover $f \colon C \to D$, let $f_*$ be the map $H^3(J_C) = \bigwedge^3 H^1(C) \to \bigwedge^3 H^1(D) = H^3(J_D)$ induced by $f_* \colon H^1(C) \to H^1(D)$.
