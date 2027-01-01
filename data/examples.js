@@ -2196,7 +2196,8 @@ window.CERESA_EXAMPLES = {
       ],
       "group": "C_2^2",
       "status": "chow",
-      "criterion": "See notes",
+      "criterion": "Top-down criterion",
+      "topDown": "g9-sg96-227",
       "parameters": [
         "t"
       ],
@@ -2204,12 +2205,15 @@ window.CERESA_EXAMPLES = {
         "proved": true,
         "how": "Every member is a smooth plane quartic, so it is canonically embedded and not hyperelliptic. Indeed, the equation is $Q(x^2,y^2,z^2) = 0$ for a quadratic form $Q$, and such a quartic is smooth exactly when the conic $Q = 0$ is smooth, is not tangent to a coordinate line and does not pass through a coordinate point. The determinant of $Q$ is $8(t^2-1)$, its three principal $2 \\times 2$ minors are all $-(t^2+3)$, and its diagonal entries are $2$, $-(t+1)$, $t-1$; none of them is zero when $(t^2-1)(t^2+3) \\ne 0$."
       },
-      "proof": "Recorded in the model index of curve models (label C.3.c). The proof of torsion is not reproduced here.",
-      "methods": [],
+      "proof": "The member $t$ is the quotient of a <a href=\"useful-curve.html?id=g9-sg96-227\">curve $\\widetilde{C}$ of genus $9$</a> with automorphism group $[96,227]$ by an involution. The image of $H^3(J_{\\widetilde{C}})^{\\mathrm{Aut}(\\widetilde{C})}$ in $H^3(J_C)$ is $0$, so the Ceresa cycle of $C$ is torsion in the Chow group by the <a href=\"criteria.html#top-down-chow\">top-down criterion</a>. This holds for every member.",
+      "methods": [
+        "Top-down criterion",
+        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$"
+      ],
       "credit": "",
       "year": "",
       "verified": "Computed on this site: The general member has $\\mathrm{Aut}(C) = C_2^2$, the sign changes of the coordinates: for $t = 7/3$ and $t = -13/5$ there are no other automorphisms (all projective symmetries of the quartic, found numerically from its $24$ flexes). Special members may have more.",
-      "notes": "Added from the catalogue of recorded curve models, label C.3.c. Parameter restriction: $(t^2-1)(t^2+3) \\ne 0$. It is called the Chow-torsion Ciani pencil in the model index. The criterion is left blank until checked.",
+      "notes": "Added from the catalogue of recorded curve models, label C.3.c. Parameter restriction: $(t^2-1)(t^2+3) \\ne 0$. It is called the Chow-torsion Ciani pencil in the model index.",
       "references": [],
       "seed": true,
       "relations": [

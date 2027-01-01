@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Useful curve | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701012011"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012011">
-<link rel="stylesheet" href="assets/style.css?v=202701012011">
-<script src="assets/gate.js?v=202701012011"></script>
-<script defer src="assets/katex/katex.min.js?v=202701012011"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012011"></script>
-<script defer src="data/examples.js?v=202701012011"></script>
-<script defer src="data/useful-curves.js?v=202701012011"></script>
-<script defer src="data/knowls.js?v=202701012011"></script>
-<script defer src="assets/site.js?v=202701012011"></script>
-<script defer src="assets/challenges.js?v=202701012011"></script>
-<script defer src="assets/useful-curves.js?v=202701012011"></script>
-<script defer src="assets/knowls.js?v=202701012011"></script>
+<script src="assets/theme.js?v=202701012021"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012021">
+<link rel="stylesheet" href="assets/style.css?v=202701012021">
+<script src="assets/gate.js?v=202701012021"></script>
+<script defer src="assets/katex/katex.min.js?v=202701012021"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012021"></script>
+<script defer src="data/examples.js?v=202701012021"></script>
+<script defer src="data/useful-curves.js?v=202701012021"></script>
+<script defer src="data/knowls.js?v=202701012021"></script>
+<script defer src="assets/site.js?v=202701012021"></script>
+<script defer src="assets/challenges.js?v=202701012021"></script>
+<script defer src="assets/useful-curves.js?v=202701012021"></script>
+<script defer src="assets/knowls.js?v=202701012021"></script>
 </head>
 <body data-section="catalogue">
 <header class="site"></header>
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
   box.innerHTML = `
   <div class="lm">
     <div class="lm-crumbs"><a href="useful-curves.html">Useful curves</a> → ${label}</div>
-    <h1 class="lm-title">Genus ${escapeHTML(c.genus)} curve ${label}${c.name ? ` (${escapeHTML(c.name)})` : ""}</h1>
+    <h1 class="lm-title">${c.dimension ? `Family of genus ${escapeHTML(c.genus)} curves` : `Genus ${escapeHTML(c.genus)} curve`} ${label}${c.name ? ` (${escapeHTML(c.name)})` : ""}</h1>
     <div class="lm-body">
       <h2>${c.equations.length > 1 ? "Equations" : "Equation"}</h2>
       <div class="lm-eq">$$${c.equations.length > 1 ? `\\begin{cases} ${c.equations.map(escapeHTML).join(" \\\\[4pt] ")} \\end{cases}` : escapeHTML(c.equations[0])}$$</div>
