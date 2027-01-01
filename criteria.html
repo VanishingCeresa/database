@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011922"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011922">
-<link rel="stylesheet" href="assets/style.css?v=202701011922">
-<script src="assets/gate.js?v=202701011922"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011922"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011922"></script>
-<script defer src="data/examples.js?v=202701011922"></script>
-<script defer src="data/knowls.js?v=202701011922"></script>
-<script defer src="assets/site.js?v=202701011922"></script>
-<script defer src="assets/knowls.js?v=202701011922"></script>
+<script src="assets/theme.js?v=202701011926"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011926">
+<link rel="stylesheet" href="assets/style.css?v=202701011926">
+<script src="assets/gate.js?v=202701011926"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011926"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011926"></script>
+<script defer src="data/examples.js?v=202701011926"></script>
+<script defer src="data/knowls.js?v=202701011926"></script>
+<script defer src="assets/site.js?v=202701011926"></script>
+<script defer src="assets/knowls.js?v=202701011926"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -24,17 +24,17 @@
     $\mathrm{Aut}(C)$ on cohomology.</p>
 
   <h2 id="background">Background</h2>
-  <p>Fix a divisor $e$ of degree $1$ on $C$, with $\mathbb{Q}$-coefficients, and let $\iota_e \colon C \to J_C$, $P \mapsto [P - e]$, be the Abel–Jacobi map.
+  <p>Chow groups are taken with $\mathbb{Q}$-coefficients, so &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients. Let $e$ be a divisor of degree $1$ on $C$, and let $\iota_e \colon C \to J_C$, $P \mapsto [P - e]$, be the Abel–Jacobi map.
     The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> is
-    $$\kappa(C, e) = [\iota_e(C)] - [-1]^*[\iota_e(C)] \in \mathrm{CH}_1(J_C)_{\mathbb{Q}},$$
-    and the Gross–Kudla–Schoen modified diagonal cycle is
-    $$\Delta(C, e) = \Delta_{123} - \Delta_{12} - \Delta_{13} - \Delta_{23} + \Delta_1 + \Delta_2 + \Delta_3 \in \mathrm{CH}_1(C^3)_{\mathbb{Q}},$$
-    where $\Delta_{123} = \{(x,x,x)\}$ is the small diagonal, $\Delta_{12} = \{(x,x,e)\}$ and so on, and $\Delta_1 = \{(x,e,e)\}$ and so on.
-    Both are homologically trivial. With $\mathbb{Q}$-coefficients, &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients.</p>
-  <div class="thm" id="zhang"><p><span class="thm-head">Theorem 1</span> <span class="thm-note">[Zha10, Theorem 1.5.5]</span>. <em>If $\Delta(C, e) = 0$, then $(2g-2)\,e = K_C$ in $\mathrm{CH}^1(C)_{\mathbb{Q}}$ and $\kappa(C, e) = 0$.
-    Conversely, if $\kappa(C, e) = 0$, then $\Delta(C, e) = 0$.</em></p></div>
-  <p>So the vanishing of the modified diagonal cycle is equivalent to the vanishing of the Ceresa cycle, and the natural base point is the canonical one, $\xi = K_C/(2g-2)$:
-    throughout this site, $\kappa(C) = \kappa(C, \xi)$ and &ldquo;the Ceresa cycle vanishes&rdquo; means that $\kappa(C)$ is torsion, equivalently that $\Delta(C, \xi)$ is.
+    $$\kappa(C, e) = [\iota_e(C)] - [-1]^*[\iota_e(C)] \in \mathrm{CH}_1(J_C)_{\mathbb{Q}}.$$</p>
+  <div class="thm" id="modified-diagonal"><p><span class="thm-head">Definition.</span> Write $\Delta_C^{(m)}$ for the small diagonal in $C^m$, and $\mathrm{pr}_2$, $\mathrm{pr}_{13}$ for the projections of $C^3$ to the second factor and to the product of the first and the third. The <em>modified diagonal cycle</em> of Gross–Kudla–Schoen is
+    $$\begin{aligned} \Gamma_3(C, e) = \Delta_C^{(3)} &- \Delta_C^{(2)} \times e - e \times \Delta_C^{(2)} - \mathrm{pr}_{13}^*\Delta_C^{(2)} \cdot \mathrm{pr}_2^*e \\ &+ e \times e \times C + e \times C \times e + C \times e \times e \;\in\; \mathrm{CH}_1(C^3)_{\mathbb{Q}}. \end{aligned}$$</p></div>
+  <p>Both cycles are homologically trivial.</p>
+  <div class="thm" id="zhang"><p><span class="thm-head">Theorem 1</span> <span class="thm-note">(Zhang [Zha10, Theorem 1.5.5])</span>. <em>Let $e$ be a divisor of degree $1$ on $C$. Then
+    $$\kappa(C, e) = 0 \iff \Gamma_3(C, e) = 0,$$
+    and this can happen only if $e = K_C/(2g-2)$ in $\mathrm{CH}^1(C)_{\mathbb{Q}}$.</em></p></div>
+  <p>So the natural choice of $e$ is the canonical one, $\xi = K_C/(2g-2)$:
+    throughout this site, $\kappa(C) = \kappa(C, \xi)$ and &ldquo;the Ceresa cycle vanishes&rdquo; means that $\kappa(C)$ is torsion, equivalently that $\Gamma_3(C, \xi)$ is.
     The criteria below are stated for one or the other, depending on the source; by Theorem 1 they say the same.</p>
 
   <h2 id="quotients">Quotients</h2>
