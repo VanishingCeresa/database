@@ -98,6 +98,10 @@ window.CERESA_KNOWLS = {
     "title": "Moduli space $\\mathcal{M}_g$",
     "content": "The coarse moduli space of smooth projective curves of genus $g$, of dimension $3g - 3$ for $g \\ge 2$. The vanishing loci $V^{\\mathrm{rat}}_g \\subseteq V^{\\mathrm{alg}}_g$ are subsets of $\\mathcal{M}_g$."
   },
+  "limit-curve": {
+    "title": "Limit of a family",
+    "content": "Let $F$ be a family of curves in the {{moduli-space|moduli space}} $\\mathcal{M}_g$, and $\\overline{F}$ its closure in $\\mathcal{M}_g$. A limit of $F$ is a smooth curve in $\\overline{F}$ that is not a member of $F$: the members of the family tend to it when the parameters tend to an excluded value. The family is closed when there is none. Singular limits are not counted."
+  },
   "shimura-curve": {
     "title": "Shimura curve",
     "content": "A curve uniformised by the upper half-plane modulo an arithmetic group coming from a quaternion algebra over a totally real field. Modular curves are the split case."

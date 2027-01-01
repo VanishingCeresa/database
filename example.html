@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202612311544"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202612311544">
-<link rel="stylesheet" href="assets/style.css?v=202612311544">
-<script src="assets/gate.js?v=202612311544"></script>
-<script defer src="assets/katex/katex.min.js?v=202612311544"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202612311544"></script>
-<script defer src="data/examples.js?v=202612311544"></script>
-<script defer src="data/useful-curves.js?v=202612311544"></script>
-<script defer src="data/knowls.js?v=202612311544"></script>
-<script defer src="assets/site.js?v=202612311544"></script>
-<script defer src="assets/useful-curves.js?v=202612311544"></script>
-<script defer src="assets/knowls.js?v=202612311544"></script>
+<script src="assets/theme.js?v=202701011250"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011250">
+<link rel="stylesheet" href="assets/style.css?v=202701011250">
+<script src="assets/gate.js?v=202701011250"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011250"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011250"></script>
+<script defer src="data/examples.js?v=202701011250"></script>
+<script defer src="data/useful-curves.js?v=202701011250"></script>
+<script defer src="data/knowls.js?v=202701011250"></script>
+<script defer src="assets/site.js?v=202701011250"></script>
+<script defer src="assets/useful-curves.js?v=202701011250"></script>
+<script defer src="assets/knowls.js?v=202701011250"></script>
 </head>
 <body data-section="catalogue" data-defer-math="1" data-no-refs>
 <header class="site"></header>
@@ -199,6 +199,22 @@ document.addEventListener("DOMContentLoaded", async () => {
           }
           out.push(rows([[`${k} of this ${isFamily ? "family" : "curve"} in the catalogue`, items.join("<br>")]]));
         });
+        // Limits: one line saying what the closure of a family adds, and one on the page of each limit.
+        const kind = x => x.type === "family" ? "family" : "curve";
+        const limitWord = text => knowlHead("limit-curve", text);
+        const limitsOf = x => (x.limits || []).map(l => byId(l.id)).filter(Boolean);
+        // what follows by taking limits again: the limits of the limits
+        const further = (x, next, seen = new Set()) => { next(x).forEach(y => { if (!seen.has(y)) { seen.add(y); further(y, next, seen); } }); return seen; };
+        const line = (next, of = "") => {
+          const direct = next(r), rest = [...new Set(direct.flatMap(x => [...further(x, next)]))].filter(x => !direct.includes(x));
+          const names = list => list.map(x => `the ${kind(x)} ${link(x)}`).join(" and ");
+          return direct.length ? names(direct) + (rest.length ? `, hence also ${of}${names(rest)}` : "") : "";
+        };
+        if (r.limits) out.push(r.limits.length
+          ? `<p>The closure of this family in $\\mathcal{M}_{${g}}$ adds its ${limitWord(r.limits.length > 1 ? "limits" : "limit")}: ${line(limitsOf)}.</p>`
+          : `<p>This family is closed in $\\mathcal{M}_{${g}}$: it has no ${limitWord("limits")} outside itself.</p>`);
+        const limitOf = line(x => data.examples.filter(y => limitsOf(y).includes(x)), "of ");
+        if (limitOf) out.push(`<p>This ${kind(r)} is a ${limitWord("limit")} of ${limitOf}, without being a ${isFamily ? "subfamily" : "member"}.</p>`);
         return out.join("") || '<p class="muted">None in the catalogue.</p>';
       })()}
 

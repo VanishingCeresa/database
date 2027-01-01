@@ -27,6 +27,9 @@
 //   relations   optional further relations, same form as parent plus "how", e.g. a curve that is also a quotient
 //               of another example: [{ "id": "...", "relation": "Quotient of", "how": "..." }]. "how" is a short
 //               justification kept in this file only: the page just says "This curve is a quotient of ..."
+//   limits      for a family: the smooth curves (or families) that its closure in the moduli space M_g adds, that is, the limits
+//               of its members that are not members: [{ "id": "...", "how": "..." }]. "how" is kept in this file only.
+//               [] means that the family is closed in M_g. Leave it out when the closure is not known
 //   proofs      optional further proofs of vanishing, besides proof/criterion/credit/year:
 //               [{ "criterion", "status", "credit", "year", "text" }]. List every genuinely different proof,
 //               but not one that obviously follows from another (e.g. Qiu–Zhang implies Laga–Shnidman (A)).
@@ -58,7 +61,7 @@
 // {{id|text}} makes "text" open the definition "id" from data/knowls.js.
 
 window.CERESA_EXAMPLES = {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "examples": [
     {
       "id": "beauville-picard",
@@ -265,6 +268,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "picard-family",
+      "limits": [],
       "type": "family",
       "dimension": 2,
       "name": "{{picard-curve|Picard curves}}",
@@ -493,6 +497,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "family-g4",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "A one-parameter family with $S_3 \\times S_3$ symmetry",
@@ -930,6 +935,12 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-trivial-aut",
+      "limits": [
+        {
+          "id": "beauville-picard",
+          "how": "For u -> 0 and u -> infinity (formulas in chowLocus)."
+        }
+      ],
       "type": "family",
       "dimension": 1,
       "name": "A family of plane quartics with trivial automorphism group",
@@ -1019,6 +1030,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-trigonal-g4",
+      "limits": [],
       "type": "family",
       "dimension": 3,
       "name": "A three-parameter family of cyclic trigonal curves",
@@ -1069,6 +1081,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d5",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "A one-parameter family with $D_5$ symmetry",
@@ -1115,6 +1128,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "humbert",
+      "limits": [],
       "type": "family",
       "dimension": 2,
       "name": "Humbert curves",
@@ -1176,6 +1190,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d12",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "A one-parameter family with $D_{12}$ symmetry",
@@ -1230,6 +1245,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d9",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "A one-parameter family with $D_9$ symmetry",
@@ -1277,6 +1293,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d15",
+      "limits": [],
       "type": "family",
       "dimension": 1,
       "name": "A one-parameter family with $D_{15}$ symmetry",
@@ -2137,6 +2154,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ciani-chow",
+      "limits": [],
       "added": "2026-12-19",
       "type": "family",
       "dimension": 1,
@@ -2187,6 +2205,7 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ciani-etale-g5",
+      "limits": [],
       "added": "2026-12-19",
       "type": "family",
       "dimension": 1,
@@ -2365,6 +2384,12 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d15-reflection-g4",
+      "limits": [
+        {
+          "id": "lefschetz-15",
+          "how": "For t -> 1 and t -> -1 (see chowLocus)."
+        }
+      ],
       "added": "2026-12-19",
       "type": "family",
       "dimension": 1,
@@ -2408,6 +2433,12 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "ls-d12-reflection-g3",
+      "limits": [
+        {
+          "id": "picard-48",
+          "how": "For t -> 1 and t -> -1 (see chowLocus); it is the curve y^3 = x^4 + 1."
+        }
+      ],
       "added": "2026-12-19",
       "type": "family",
       "dimension": 1,
@@ -2458,6 +2489,12 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "dihedral-quotient-g3",
+      "limits": [
+        {
+          "id": "ls-trivial-aut",
+          "how": "Every member of that family is a limit: with E : y^2 + (r+s-1)xy - rsy = x^3, T = (0,0), Q = (s,s), let r -> 0 along s = ur^2. Note on the closures of the catalogue families, Theorem 4.1; not recomputed on this site."
+        }
+      ],
       "added": "2026-12-19",
       "type": "family",
       "dimension": 2,
@@ -2492,6 +2529,12 @@ window.CERESA_EXAMPLES = {
     },
     {
       "id": "sg162-19-quotient",
+      "limits": [
+        {
+          "id": "picard-t0",
+          "how": "For t -> 0 and t -> infinity (see chowLocus)."
+        }
+      ],
       "added": "2026-12-19",
       "type": "family",
       "dimension": 1,
@@ -2514,7 +2557,7 @@ window.CERESA_EXAMPLES = {
         "how": "Not yet checked on this site."
       },
       "proof": "Recorded in the model index of curve models (label G.3.e). The proof of torsion is not reproduced here.",
-      "chowLocus": "No member is known to be in the locus, and no criterion is known. The closure of the family in $\\mathcal{M}_3$ contains one curve that is: for $t \\to 0$ and for $t \\to \\infty$ the members tend to the Picard curve $y^3 = x^4 + x^3 - 9x^2 - 18x - 9$. For this curve the point $P_f$ of <a href=\"example.html?id=picard-family\">the criterion for Picard curves</a> has order $3$, so its Ceresa cycle is torsion in the Chow group [LS24, Theorem C]. For $t \\to 0$ the limit is found by replacing $y$ by $t^{-1/3}y$ in the equation, which gives $x^4 - 2x^3z - 3x^2z^2 + xz^3 + z^4 = 3(x-2z)y^3$ (computed on this site). The member <a href=\"challenge.html?id=quartic-2\">U.3.0.b</a> is suspected to be in the locus.",
+      "chowLocus": "No member is known to be in the locus, and no criterion is known. The closure of the family in $\\mathcal{M}_3$ contains one curve that is: for $t \\to 0$ and for $t \\to \\infty$ the members tend to <a href=\"example.html?id=picard-t0\">the Picard curve $T_0 : y^3 = x^4 - 150x^2 - 856x - 1299$</a>, whose Ceresa cycle is torsion in the Chow group [LS24, Theorem C]. For $t \\to 0$ the limit is found by replacing $y$ by $t^{-1/3}y$ in the equation, which gives $x^4 - 2x^3z - 3x^2z^2 + xz^3 + z^4 = 3(x-2z)y^3$ (computed on this site). The member <a href=\"challenge.html?id=quartic-2\">U.3.0.b</a> is suspected to be in the locus.",
       "methods": [],
       "credit": "",
       "year": "",
@@ -2675,6 +2718,50 @@ window.CERESA_EXAMPLES = {
       "verified": "Recomputed on this site: the factored equation above expands to this quartic; the quartic is smooth over $\\overline{\\mathbb{Q}}$ (Gröbner basis of the Jacobian ideal). Not in the catalogue already: its numbers of points over $\\mathbb{F}_p$ for the primes $5 \\le p \\le 97$ differ from those of every other genus 3 plane quartic over $\\mathbb{Q}$ listed here (the plane quartics with <a href=\"example.html?id=s3-quartic-u13\">$S_3$ symmetry</a>, with <a href=\"example.html?id=u14\">trivial automorphism group</a> and with <a href=\"example.html?id=els-surviving-g3\">$C_2$ symmetry</a>, the Fricke–Macbeath quotient and the genus 3 quotient of the $[72,15]$ curve), and no member with parameter $t$ or $u$ a rational number of height at most 40 of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> or of the family with trivial automorphism group has the same point counts for $p \\le 23$ (this does not exclude members with other parameters).",
       "notes": "Added on 2026-12-24 from a submission with the label G.6.c quotient. The submitter states that $\\mathrm{Aut}(C)$ is trivial and that $C$ is a smooth genus 3 curve over $\\mathbb{Q}$; both were recomputed here. The equations in $(x_0,x_1,x_2)$ were not recomputed here. The Ceresa status is inherited from the parent entry, which is itself unchecked.",
       "references": [],
+      "seed": true
+    },
+    {
+      "id": "picard-t0",
+      "added": "2027-01-01",
+      "type": "curve",
+      "dimension": 0,
+      "name": "The {{picard-curve|Picard curve}} $T_0$, a limit of the family from the group $[162,19]$",
+      "equation": "y^3 = x^4 - 150x^2 - 856x - 1299",
+      "model": "The polynomial on the right is $(x+3)(x^3-3x^2-141x-433)$, with discriminant $2^{24}\\cdot 3^6$. Replacing $x$ by $4x+1$ and rescaling $y$ gives the smaller model $y^3 = x^4 + x^3 - 9x^2 - 18x - 9$, isomorphic to it over $\\mathbb{Q}(\\sqrt[3]{2})$. As a limit of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> the curve appears as the plane quartic $3y^3(x-2z) = (x+z)(x^3-3x^2z+z^3)$.",
+      "genus": 3,
+      "gap": [
+        3,
+        1
+      ],
+      "signature": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "group": "C_3",
+      "status": "chow",
+      "criterion": "Laga–Shnidman, Theorem C",
+      "parent": {
+        "id": "picard-family",
+        "relation": "Member of"
+      },
+      "nonhyp": {
+        "proved": true,
+        "how": "A smooth plane quartic is canonically embedded, so it is not hyperelliptic."
+      },
+      "proof": "By Theorem C of Laga–Shnidman, the Ceresa cycle of a Picard curve is torsion exactly when the point $P_f$ is torsion on $E_f$. Here $(a,b,c) = (-150,-856,-1299)$, so $P_f = (6912,\\ 995328)$, which is a point of order $3$ on $E_f : y^2 = 4x^3 - 27\\cdot 2^{24}\\cdot 3^6$.",
+      "methods": [
+        "Points on an elliptic curve"
+      ],
+      "credit": "J. Laga and A. Shnidman",
+      "year": "2024",
+      "verified": "Checked on this site by exact computation: the discriminant, $P_f \\in E_f$ and $2P_f = -P_f$; and that the limits of the <a href=\"example.html?id=sg162-19-quotient\">family from the group $[162,19]$</a> for $t \\to 0$ and $t \\to \\infty$ are two Picard curves with the same invariants $b^2/a^3 = -\\frac{91592}{421875}$ and $c/a^2 = -\\frac{433}{7500}$ as this one, so that all three are isomorphic over $\\overline{\\mathbb{Q}}$.",
+      "notes": "Since $a$, $b$ and $c$ are all non-zero, the only automorphisms are the powers of $y \\mapsto \\zeta_3y$: a larger group would require $b = 0$ or $a = c = 0$. Added from the note on the closures of the catalogue families (1 January 2027), where the curve is called $T_0$.",
+      "references": [
+        "LS24"
+      ],
       "seed": true
     }
   ],

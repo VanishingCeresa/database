@@ -136,6 +136,15 @@ a graph, families as boxes containing their members, and a list. They are laid o
 each time, so a new example needs only its `parent` or `relations`. To add or remove a view, edit `RELATION_VIEWS`
 in `assets/relgraph.js`.
 
+A family can also have `limits`: the curves, or families, that its closure in the moduli space adds without being members of it.
+
+```js
+"limits": [{ "id": "picard-t0", "how": "Why, kept in the data file only." }]
+```
+
+Use `"limits": []` for a family that is closed, and leave the field out when the closure is not known. The pages of the family and
+of the limit each get a line in "Quotients and families", and the diagrams an arrow with an open head, dashed in the nested families.
+
 The arrow of a quotient points from the curve to its quotient. It always goes from the larger genus to the smaller one,
 even if the data has it the other way round.
 

@@ -1,10 +1,12 @@
 // Relations between examples (quotients and family memberships), shown in the catalogue as views beside the table
 // (assets/catalogue.js). There are three views of the same relations (RELATION_VIEWS, at the end of this file):
 //   Graph            one drawing per group of related examples; the nodes can be dragged
-//   Nested families  a family is a box containing its members; only the quotients are arrows
+//   Nested families  a family is a box containing its members; the quotients are arrows, the limits dashed arrows
 //   List             the same relations written out, with the names of the examples
 // A blue arrow points from a curve (or family) to its quotient, a green one from a curve to the family it is a member of.
-// In the program both are { from, to } as in the data, "from is a quotient of to" and "from is a member of to"; only
+// An orange dashed arrow with an open head points from a family to a limit of its members (the field "limits" of the data):
+// a curve, or a family, that is in the closure of the family without belonging to it.
+// In the program the first two are { from, to } as in the data, "from is a quotient of to" and "from is a member of to"; only
 // the head of the arrow is at the other end for a quotient (HEAD_AT_START).
 // A membership implied by a chain of memberships is not drawn. The examples without relations are shown apart.
 // The layouts are computed from data/examples.js: nothing has to be placed by hand when an example is added.
@@ -25,6 +27,7 @@ function relationEdges(rows) {
     if (kind === "quotient" && Number(r.genus) > Number(byId.get(rel.id).genus)) [from, to] = [to, from];
     if (!edges.some(e => e.from === from && e.to === to && e.kind === kind)) edges.push({ from, to, kind, label: rel.relation || "" });
   }));
+  rows.forEach(r => (r.limits || []).forEach(l => { if (byId.has(l.id)) edges.push({ from: r.id, to: l.id, kind: "limit", label: "Limit" }); }));
   return withoutImplied(edges, "member");
 }
 // Leaves out the edges of one kind that follow from a chain of edges of that kind.
@@ -106,6 +109,8 @@ function layoutRows(rows, links, { left, right, gap, random, tries }) {
     let sum = 0, total = 0;
     if (above) it.above.forEach(s => { sum += s.weight * (s.p.x + s.po - s.qo); total += s.weight; });
     if (below) it.below.forEach(s => { sum += s.weight * (s.q.x + s.qo - s.po); total += s.weight; });
+    // an item without links stays beside those it is a limit of, or that are its limits
+    if (!total && it.mates?.length) return { x: it.mates.reduce((s, m) => s + m.x, 0) / it.mates.length + 1, weight: 0.05 };
     return total ? { x: sum / total, weight: total } : { x: it.x, weight: 0.05 };
   };
   // the positions closest to the wishes (weighted least squares) that keep the order and the distances
@@ -166,6 +171,12 @@ function layoutRows(rows, links, { left, right, gap, random, tries }) {
     }
     const n = crossings();
     if (best && n > best.n) continue;
+    // an item without links crosses nothing: it goes beside the first item it is a limit of, or that is its limit
+    rows.forEach(row => row.filter(it => it.mates?.length && !it.above.length && !it.below.length).forEach(it => {
+      row.splice(row.indexOf(it), 1);
+      row.splice(row.indexOf(it.mates[0]) + 1, 0, it);
+      pack(row);
+    }));
     relax(60);
     const length = segs.flat().reduce((s, e) => s + Math.abs(e.p.x + e.po - e.q.x - e.qo), 0);
     if (!best || n < best.n || length < best.length) best = { n, length, order: rows, at: rows.map(row => row.map(it => [it, it.x])) };
@@ -290,6 +301,8 @@ function newDrawing(stage, w, h, title, arrow = 9) {
     const m = svgEl("marker", { id: `rg-arrow-${k}`, viewBox: "0 0 10 10", refX: 7, refY: 5, markerWidth: arrow, markerHeight: arrow, markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
     svgEl("path", { d: "M0,1 L10,5 L0,9 z", class: `rg-head rg-${k}` }, m);
   });
+  const open = svgEl("marker", { id: "rg-arrow-limit", viewBox: "0 0 12 12", refX: 10, refY: 6, markerWidth: arrow + 1, markerHeight: arrow + 1, markerUnits: "userSpaceOnUse", orient: "auto" }, defs);
+  svgEl("path", { d: "M2,1.5 L10.5,6 L2,10.5", class: "rg-open rg-limit" }, open);
   const layer = name => svgEl("g", { class: name }, svg);
   return { svg, back: layer("rg-back"), boxes: layer("rg-boxes"), links: layer("rg-links"), nodes: layer("rg-nodes") };
 }
@@ -311,7 +324,7 @@ const range = (list, f) => [Math.min(...list.map(f)), Math.max(...list.map(f))];
 // ---------------------------------------------------------------------------
 function layoutGroup(nodes, links, random) {
   const n = nodes.length, at = new Map(nodes.map((v, i) => [v.id, i]));
-  const es = links.map(l => [at.get(l.from), at.get(l.to)]);
+  const es = links.map(l => l.kind === "limit" ? [at.get(l.to), at.get(l.from)] : [at.get(l.from), at.get(l.to)]);   // a family is above its limits, as above its members
   const FLAT = 0.62;                                     // nodes are wider than high: horizontal distances count less
   let best = null;
   for (let t = 0; t < (n < 3 ? 1 : 60); t++) {
@@ -448,16 +461,16 @@ function drawGraphView(stage, model, width) {
 
 // ---------------------------------------------------------------------------
 // View 2: Nested families. A family is a box that contains its members (curves and smaller families), so only
-// the quotients need arrows. One band per genus, the highest at the top. The examples without relations are in a
+// the quotients need arrows, and the limits dashed ones, drawn under the band. One band per genus, the highest at the top. The examples without relations are in a
 // column of their own at the right.
 // ---------------------------------------------------------------------------
 function drawNestedView(stage, model, width) {
   const { nodes, edges } = model;
   const AXIS = 88, PAD = 9, GAP = 8, BETWEEN = 66, STACK = 3;
-  const members = new Map(nodes.map(n => [n.id, []])), box = new Map(), arrows = [];
+  const members = new Map(nodes.map(n => [n.id, []])), box = new Map(), arrows = [], limits = edges.filter(e => e.kind === "limit");
   const inside = (id, other) => { for (let p = id; p; p = box.get(p)) if (p === other) return true; return false; };
   // An example is drawn once: a second family containing it (or a family of another genus) gets an arrow instead.
-  edges.forEach(e => {
+  edges.filter(e => e.kind !== "limit").forEach(e => {
     const s = model.byId.get(e.from), t = model.byId.get(e.to);
     if (e.kind === "member" && !box.has(e.from) && genusOf(s.r) === genusOf(t.r) && !inside(e.to, e.from)) { box.set(e.from, e.to); members.get(e.to).push(s); }
     else arrows.push(e);
@@ -491,16 +504,22 @@ function drawNestedView(stage, model, width) {
       const a = spot.get(e.from), b = spot.get(e.to);
       return { e, a: a.root, b: b.root, aId: e.from, bId: e.to, ao: a.dx + a.b.port, bo: b.dx + b.b.port, aShift: 0, bShift: 0 };
     });
+    limits.forEach(e => {
+      const a = spot.get(e.from).root, b = spot.get(e.to).root;
+      if (a !== b) { (a.mates = a.mates || []).push(b); (b.mates = b.mates || []).push(a); }
+    });
     const end = W - 20 - ASIDE;
     const crossings = layoutRows(rows, links, { left: AXIS, right: end, gap: Math.min(44, 10 + (end - AXIS - need) / 24), random, tries: 4 });
     if (best && crossings > best.crossings) continue;
     spreadEnds(links, ([it, o]) => it.x + o);
     const slack = (id, l) => links.some(o => o !== l && (o.aId === id || o.bId === id)) ? 3 : 14;   // less beside another arrow
     const lines = links.map(l => ({ l, a: l.a, ao: l.ao + l.aShift, as: slack(l.aId, l), b: l.b, bo: l.bo + l.bShift, bs: slack(l.bId, l), passes: l.chain.slice(1, -1).map(c => c[0]) }));
-    const cost = straighten(lines, rows, AXIS, Math.max(end, ...rows.flat().map(b => b.x + b.w / 2)));
+    const right = Math.max(end, ...rows.flat().map(b => b.x + b.w / 2));
+    const cost = straighten(lines, rows, AXIS, right) + limitCost(limits, spot);
     if (!best || crossings < best.crossings || cost < best.cost) best = { crossings, cost, rows, lines, spot };
   }
   const { rows, lines, spot } = best;
+  const under = limitArcs(limits, spot, rows.length), LANE = 12;   // the limits, and the room they need under each band
   W = Math.max(W, ...rows.flat().map(b => b.x + b.w / 2 + 20 + ASIDE));
   // the sideways pieces, by the row above them, and the tracks they need there
   const pieces = rows.map(() => []);
@@ -515,15 +534,15 @@ function drawNestedView(stage, model, width) {
       return [piece];
     });
   });
-  const TRACK = 12, tracks = pieces.map(assignTracks), between = tracks.map(n => Math.max(BETWEEN, 46 + n * TRACK));
+  const TRACK = 12, tracks = pieces.map(assignTracks), lane = under.map(n => n ? 14 + n * LANE : 0), between = tracks.map((n, i) => Math.max(BETWEEN, 46 + n * TRACK) + lane[i]);
   let y = columns ? 46 : 16;
   const bands = rows.map((row, i) => { const stack = Math.min(STACK, alone[i].length), h = Math.max(RG_H, stack * (RG_H + 6) - 6, ...row.map(b => b.h)), band = { top: y, mid: y + h / 2, bottom: y + h }; y += h + (i < rows.length - 1 ? between[i] : 0); return band; });
-  const H = y + 16;
+  const H = y + 16 + lane[rows.length - 1];
 
-  const d = newDrawing(stage, W, H, "Families drawn as boxes containing their members, with arrows for the quotients", 13);
+  const d = newDrawing(stage, W, H, "Families drawn as boxes containing their members, with arrows for the quotients and dashed arrows for the limits", 13);
   bands.forEach((b, i) => {
     svgEl("text", { class: "rg-genus", x: 16, y: b.mid + 5 }, d.back).textContent = `genus ${genera[i]}`;
-    if (i) svgEl("line", { class: "rg-rule", x1: 16, x2: W - 16, y1: b.top - between[i - 1] / 2, y2: b.top - between[i - 1] / 2 }, d.back);
+    if (i) svgEl("line", { class: "rg-rule", x1: 16, x2: W - 16, y1: b.top - (between[i - 1] - lane[i - 1]) / 2, y2: b.top - (between[i - 1] - lane[i - 1]) / 2 }, d.back);
   });
   if (columns) {
     const x = W - ASIDE;
@@ -554,12 +573,46 @@ function drawNestedView(stage, model, width) {
       return;
     }
     const path = line.pieces.map(p => {
-      const ty = (bands[p.above].bottom + bands[p.above + 1].top) / 2 + ((tracks[p.above] - 1) / 2 - p.track) * TRACK - 3;
+      const ty = (bands[p.above].bottom + lane[p.above] + bands[p.above + 1].top) / 2 + ((tracks[p.above] - 1) / 2 - p.track) * TRACK - 3;
       const side = Math.sign(p.to - p.from), c = Math.min(11, Math.abs(p.to - p.from) / 2);
       return ` V${f(ty - dir * c)} Q${f(p.from)},${f(ty)} ${f(p.from + side * c)},${f(ty)} H${f(p.to - side * c)} Q${f(p.to)},${f(ty)} ${f(p.to)},${f(ty + dir * c)}`;
     }).join("");
     drawEdge(d.links, l.e, `M${f(from)},${f(a.cy + dir * (a.h / 2 + ga))}${path} V${f(b.cy - dir * (b.h / 2 + gb))}`);
   });
+  // The limits: down from the family, along under the band, and up to the limit.
+  limits.forEach(e => {
+    const { row, from, to, track } = e.arc, a = spot.get(e.from).b, b = spot.get(e.to).b, f = v => v.toFixed(1);
+    const ty = bands[row].bottom + 12 + track * LANE, side = Math.sign(to - from) || 1, c = Math.min(9, Math.abs(to - from) / 2);
+    drawEdge(d.links, e, `M${f(from)},${f(a.cy + a.h / 2 + 1)} V${f(ty - c)} Q${f(from)},${f(ty)} ${f(from + side * c)},${f(ty)} H${f(to - side * c)} Q${f(to)},${f(ty)} ${f(to)},${f(ty - c)} V${f(b.cy + b.h / 2 + 3)}`);
+  });
+}
+const limitEnds = (e, spot) => [e.from, e.to].map(id => { const s = spot.get(id); return s.root.x + s.dx + s.b.port; });
+// For the choice of the arrangement: short dashed arrows, which do not cross each other.
+function limitCost(limits, spot) {
+  const spans = limits.map(e => ({ row: spot.get(e.from).root.row, x: limitEnds(e, spot).sort((a, b) => a - b) }));
+  let cost = spans.reduce((s, { x }) => s + x[1] - x[0], 0);
+  spans.forEach((p, i) => spans.slice(0, i).forEach(q => {
+    const [a, b] = p.x[0] < q.x[0] ? [p.x, q.x] : [q.x, p.x];
+    if (p.row === q.row && b[0] < a[1] - 1 && a[1] < b[1] - 1 && b[0] > a[0] + 1) cost += 400;
+  }));
+  return cost;
+}
+// Sets e.arc = { row, from, to, track } for every limit (track 0 is the nearest to the band); returns the number of tracks under each row.
+function limitArcs(limits, spot, count) {
+  const ends = new Map();
+  limits.forEach(e => {
+    const [from, to] = limitEnds(e, spot);
+    e.arc = { row: spot.get(e.from).root.row, from, to, track: 0 };
+    [["from", e.from, to - from], ["to", e.to, from - to]].forEach(([end, id, way]) => { if (!ends.has(id)) ends.set(id, []); ends.get(id).push({ e, end, way }); });
+  });
+  ends.forEach(list => list.sort((p, q) => Math.sign(p.way) - Math.sign(q.way) || q.way - p.way).forEach(({ e, end }, i) => { e.arc[end] += (i - (list.length - 1) / 2) * 16; }));
+  const done = [], tracks = Array(count).fill(0), span = a => [Math.min(a.from, a.to) - 8, Math.max(a.from, a.to) + 8];
+  limits.map(e => e.arc).sort((a, b) => Math.abs(a.to - a.from) - Math.abs(b.to - b.from)).forEach(a => {
+    while (done.some(o => o.row === a.row && o.track >= a.track && span(a)[0] < span(o)[1] && span(o)[0] < span(a)[1])) a.track++;
+    tracks[a.row] = Math.max(tracks[a.row], a.track + 1);
+    done.push(a);
+  });
+  return tracks;
 }
 
 // ---------------------------------------------------------------------------
@@ -570,7 +623,8 @@ function drawListView(stage, model) {
   const line = n => `<div class="rg-line"><a class="label" href="${examplePage(n.id)}" data-id="${escapeAttr(n.id)}">${escapeHTML(n.label)}</a>${n.family ? '<span class="tag">family</span>' : ""} <span class="rg-name">${stripKnowls(n.r.name)}</span>${model.torsion ? statusHTML(n.r.status, n.r.conjecture) : ""}</div>`;
   // from the top of each chain down: the examples that others are related to, and under each of them those others
   const tree = kind => {
-    const own = withoutImplied(edges.filter(e => e.kind === kind), kind);
+    // a limit is listed under its family, so its edge is read the other way round
+    const own = kind === "limit" ? edges.filter(e => e.kind === kind).map(e => ({ from: e.to, to: e.from })) : withoutImplied(edges.filter(e => e.kind === kind), kind);
     const below = id => own.filter(e => e.to === id).map(e => model.byId.get(e.from)).sort((a, b) => compareExamples(a.r, b.r));
     const item = (n, path) => {
       const kids = path.includes(n.id) ? [] : below(n.id);
@@ -584,6 +638,7 @@ function drawListView(stage, model) {
   stage.innerHTML = `<div class="rg-list">
     <section class="rg-list-member"><h3>Families and their members</h3>${tree("member")}</section>
     <section class="rg-list-quotient"><h3>Curves and families, and their quotients</h3>${tree("quotient")}</section>
+    <section class="rg-list-limit"><h3>Families and the limits of their members</h3>${tree("limit")}</section>
     ${others.length ? `<section><h3>Other relations</h3><ul>${others.join("")}</ul></section>` : ""}
     ${alone.length ? `<section><h3>Without relations</h3><ul>${alone.map(n => `<li>${line(n)}</li>`).join("")}</ul></section>` : ""}
   </div>`;
@@ -594,14 +649,15 @@ function drawListView(stage, model) {
 // The box: options, legend, description of the example under the pointer
 // ---------------------------------------------------------------------------
 const RELATION_VIEWS = [
-  { id: "graph",  name: "Graph",           draw: drawGraphView,  keys: ["quotient", "member", "nodes"], hint: "Drag a node to move it; click it to open the example." },
-  { id: "nested", name: "Nested families", draw: drawNestedView, keys: ["strong", "nested", "nodes"], hint: "Click a node or a box to open the example." },
-  { id: "list",   name: "List",            draw: drawListView,   keys: [],                              hint: "Indented under each example: its members, or its quotients." },
+  { id: "graph",  name: "Graph",           draw: drawGraphView,  keys: ["quotient", "member", "limit", "nodes"], hint: "Drag a node to move it; click it to open the example." },
+  { id: "nested", name: "Nested families", draw: drawNestedView, keys: ["strong", "limit", "nested", "nodes"], hint: "Click a node or a box to open the example." },
+  { id: "list",   name: "List",            draw: drawListView,   keys: [],                              hint: "Indented under each example: its members, its quotients, or its limits." },
 ];
 const RELATION_KEYS = {
   quotient: '<span class="relgraph-key"><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" class="rg-edge rg-quotient"/></svg> A ⇢ B: B is a quotient of A</span>',
   member: '<span class="relgraph-key"><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" class="rg-edge rg-member"/></svg> A → B: A is a member of the family B</span>',
   strong: '<span class="relgraph-key"><svg width="34" height="12" class="rg-strong"><line x1="1" y1="6" x2="26" y2="6" class="rg-edge rg-quotient"/><path d="M24,1.5 L33,6 L24,10.5 z" class="rg-head rg-quotient"/></svg> A → B: B is a quotient of A</span>',
+  limit: '<span class="relgraph-key"><svg width="34" height="12"><line x1="1" y1="6" x2="31" y2="6" class="rg-edge rg-limit"/><path d="M25,1.5 L32,6 L25,10.5" class="rg-open rg-limit"/></svg> A ⇢ B: B is a limit of the family A, not a member</span>',
   nested: '<span class="relgraph-key"><svg width="34" height="18"><g class="rg-node rg-box"><rect x="1" y="1" width="32" height="16" rx="5"/></g><g class="rg-node"><rect x="13" y="5" width="16" height="8" rx="4"/></g></svg> A inside B: A is a member of the family B</span>',
   nodes: '<span class="relgraph-key"><svg width="24" height="14"><g class="rg-node rg-family"><rect x="1" y="1" width="22" height="12" rx="3"/></g></svg> family</span><span class="relgraph-key"><svg width="24" height="14"><g class="rg-node"><rect x="1" y="1" width="22" height="12" rx="6"/></g></svg> curve</span>',
 };
@@ -678,6 +734,8 @@ function renderRelationGraph(box, rows) {
       ["Quotients", labels(e => e.kind === "quotient" && e.to === n.id && e.from)],
       ["Member of", labels(e => e.kind === "member" && e.from === n.id && e.to)],
       ["Members", labels(e => e.kind === "member" && e.to === n.id && e.from)],
+      ["Limit of", labels(e => e.kind === "limit" && e.to === n.id && e.from)],
+      ["Limits", labels(e => e.kind === "limit" && e.from === n.id && e.to)],
     ].filter(f => f[1]);
     tip.innerHTML = `<p><b class="rg-tip-label">${escapeHTML(n.label)}</b> ${stripKnowls(n.r.name)}</p>
       <p class="muted">${n.family ? `Family of dimension ${n.r.dimension ?? "not recorded"}` : "Curve"}, genus ${escapeHTML(n.r.genus)}. ${STATUS[n.r.status]?.long || ""}.</p>

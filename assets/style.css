@@ -472,10 +472,14 @@ main h3 { font-size: 17.5px; }
 .rg-edge { stroke-width: 1.6; fill: none; }
 .rg-member { --e: var(--leaf); }
 .rg-quotient { --e: var(--blue); }
+.rg-limit { --e: var(--amber); }
 .rg-other { --e: var(--muted); }
 .rg-edge { stroke: var(--e); }
 .rg-edge.rg-quotient { stroke-dasharray: 5 4; }
-.rg-strong .rg-edge { stroke-width: 2.4; stroke-dasharray: none; stroke-linejoin: round; }   /* nested families: only quotients have arrows */
+.rg-strong .rg-edge { stroke-width: 2.4; stroke-dasharray: none; stroke-linejoin: round; }   /* nested families: only quotients and limits have arrows */
+.rg-edge.rg-limit, .rg-strong .rg-edge.rg-limit { stroke-width: 1.9; stroke-dasharray: 7 4; }
+.relgraph-stage:not(.rg-strong) .rg-edge.rg-limit { stroke-dasharray: 2 4; stroke-linecap: round; }   /* dotted in the graph, where the quotients are dashed */
+.rg-open { fill: none; stroke: var(--e); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .rg-head { fill: var(--e); stroke: none; }
 
 /* --c and --s: the strong and the soft colour of a node; by default lavender, or that of its kind of torsion */
@@ -483,7 +487,7 @@ main h3 { font-size: 17.5px; }
 .rg-by-torsion .st-chow { --c: var(--green); --s: var(--green-box); }
 .rg-by-torsion .st-griffiths { --c: var(--pink); --s: var(--pink-soft); }
 .rg-by-torsion .st-conditional { --c: var(--amber); --s: var(--amber-soft); }
-.rg-by-torsion .rg-member { --e: var(--ink); }           /* green now means the Chow group */
+.rg-by-torsion .rg-member, .rg-by-torsion .rg-limit { --e: var(--ink); }           /* green now means the Chow group */
 a.rg-node { cursor: pointer; }
 a.rg-node:hover { text-decoration: none; }
 .rg-node rect { fill: var(--panel); stroke: var(--c); stroke-width: 1.7; }
@@ -522,6 +526,7 @@ a.rg-node:focus-visible rect { stroke: var(--blue); stroke-width: 3.5; }
 .rg-list ul ul { margin: .3rem 0 .3rem .5rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
 .rg-list-member ul ul { border-left-color: var(--green-edge); }
 .rg-list-quotient ul ul { border-left: 2px dashed var(--blue); }
+.rg-list-limit ul ul { border-left: 2px dashed var(--amber); }
 .rg-line { display: flex; align-items: baseline; gap: .5rem; }
 .rg-line > :not(.rg-name) { flex: none; }
 .rg-line .tag { margin: 0; }
