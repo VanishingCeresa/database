@@ -4,7 +4,7 @@
 window.CERESA_KNOWLS = {
   "ceresa-cycle": {
     "title": "Ceresa cycle",
-    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J$ and {{abel-jacobi|Abel–Jacobi map}} $\\iota_e\\colon C \\to J$, the Ceresa cycle is $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J).$$ It is {{homologically-trivial|homologically trivial}}. With $\\mathbb{Q}$-coefficients and $e$ a {{canonical-divisor|canonical}} degree-one class $K_C/(2g-2)$, its class $\\kappa(C)$ does not depend on $e$. Introduced by Ceresa (1983)."
+    "content": "For a curve $C$ of genus $g \\ge 2$ with Jacobian $J$ and an arbitrary degree-one divisor $e$, we have an {{abel-jacobi|Abel–Jacobi map}} $\\iota_e \\colon C \\to J$, $x \\mapsto [x] - e$. The Ceresa cycle is defined by $$\\kappa_{C,e} = [\\iota_e(C)] - (-1)^*[\\iota_e(C)] \\in \\mathrm{CH}_1(J).$$ It is {{homologically-trivial|homologically trivial}}, and does not depend on the choice of $e$ modulo {{algebraic-equivalence|algebraic equivalence}}."
   },
   "abel-jacobi": {
     "title": "Abel–Jacobi map",
