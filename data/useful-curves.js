@@ -4,7 +4,7 @@
 //
 // Each curve:
 //   id          short name used in the page address (useful-curve.html?id=...); never change it once published
-//   name        optional: a usual name in TeX, e.g. "$X_{21}$"
+//   name        optional: a usual name from the literature, in TeX
 //   genus
 //   dimension   dimension of the locus in the moduli space M_g: 0 for a single curve
 //   equations   list of equations in TeX, without the $ signs, one per line of the table
@@ -47,7 +47,6 @@ window.CERESA_USEFUL_CURVES = [
   },
   {
     "id": "x21",
-    "name": "$X_{21}$",
     "genus": 21,
     "dimension": 0,
     "equations": [
