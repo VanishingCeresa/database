@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701012000"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012000">
-<link rel="stylesheet" href="assets/style.css?v=202701012000">
-<script src="assets/gate.js?v=202701012000"></script>
-<script defer src="assets/katex/katex.min.js?v=202701012000"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012000"></script>
-<script defer src="data/examples.js?v=202701012000"></script>
-<script defer src="data/knowls.js?v=202701012000"></script>
-<script defer src="assets/site.js?v=202701012000"></script>
-<script defer src="assets/knowls.js?v=202701012000"></script>
+<script src="assets/theme.js?v=202701012005"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701012005">
+<link rel="stylesheet" href="assets/style.css?v=202701012005">
+<script src="assets/gate.js?v=202701012005"></script>
+<script defer src="assets/katex/katex.min.js?v=202701012005"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701012005"></script>
+<script defer src="data/examples.js?v=202701012005"></script>
+<script defer src="data/knowls.js?v=202701012005"></script>
+<script defer src="assets/site.js?v=202701012005"></script>
+<script defer src="assets/knowls.js?v=202701012005"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
@@ -62,6 +62,27 @@
   <div class="thm" id="top-down-chow"><p><span class="thm-head">Top-down criterion</span> <span class="thm-note">(Chow version)</span>. <em>Let $f \colon C \to D$ be a cover. If $f_*\bigl(H^3(J_C)^{\mathrm{Aut}(C)}\bigr) = 0$, then $\kappa(D)$ is torsion modulo rational equivalence.</em></p></div>
   <p>For $D = C$ these are criteria B and A.</p>
   <p>The curves $C$ used in this way, with the curves $D$ that they cover, are listed in <a href="useful-curves.html">useful curves</a>.</p>
+
+  <h2 id="bottom-up">Bottom-up criterion</h2>
+  <p>In the other direction, the vanishing of $\kappa(D)$ can imply that of $\kappa(C)$, when the invariants of $\mathrm{Aut}(C)$ come from $D$. Let $\pi \colon C \to D$ be a non-constant morphism with $g_D \ge 2$, and let
+    $\pi^* \colon H^3(J_D) = \bigwedge^3 H^1(D) \to \bigwedge^3 H^1(C) = H^3(J_C)$ be the map induced by $\pi^* \colon H^1(D) \to H^1(C)$. It sends $H^0(J_D, \Omega^3)$ to $H^0(J_C, \Omega^3)$.</p>
+  <div class="thm" id="bottom-up-griffiths"><p><span class="thm-head">Bottom-up criterion</span> <span class="thm-note">(Griffiths version)</span>. <em>Assume the Hodge conjecture. Suppose that</em></p>
+    <ul class="conditions">
+      <li><span>(a)</span> $H^0(J_C, \Omega^3)^{\mathrm{Aut}(C)} \subseteq \pi^* H^0(J_D, \Omega^3)$;</li>
+      <li><span>(b)</span> <em>$\kappa(D)$ is torsion modulo algebraic equivalence.</em></li>
+    </ul>
+    <p><em>Then $\kappa(C)$ is torsion modulo algebraic equivalence.</em></p></div>
+  <div class="thm" id="bottom-up-chow"><p><span class="thm-head">Bottom-up criterion</span> <span class="thm-note">(Chow version)</span>. <em>Let $\theta \in \bigwedge^2 H^1(C)$ be the class of the theta divisor, and let $e = K_C/(2g_C-2)$. Suppose that</em></p>
+    <ul class="conditions">
+      <li><span>(a)</span> $\bigl(\bigwedge^3 H^1(C)\bigr)^{\mathrm{Aut}(C)} \subseteq \theta \wedge H^1(C) + \pi^* H^3(J_D)$;</li>
+      <li><span>(b)</span> $(\pi \times \pi \times \pi)_*\,\Gamma_3(C, e) = \deg(\pi) \cdot \Gamma_3(D, \pi_* e) = 0$.</li>
+    </ul>
+    <p><em>Then $\kappa(C) = 0$. Condition</em> (b) <em>is equivalent to the following two conditions together:</em></p>
+    <ul class="conditions">
+      <li><span>(b<sub>1</sub>)</span> $\kappa(D) = 0$;</li>
+      <li><span>(b<sub>2</sub>)</span> $\pi_*\bigl(K_C/(2g_C-2)\bigr) = K_D/(2g_D-2)$ <em>in</em> $\mathrm{CH}^1(D)_{\mathbb{Q}}$.</li>
+    </ul></div>
+  <p>The Griffiths version needs no condition on the canonical divisors, because modulo algebraic equivalence the Ceresa cycle does not depend on the choice of $e$.</p>
 
   <p>Before applying any of these criteria, <a href="non-hyperelliptic.html">check that the curve is not hyperelliptic</a>. To check the hypotheses in practice, see the <a href="implementation.html">implementation</a>.</p>
 </main>
