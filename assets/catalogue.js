@@ -235,7 +235,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <td data-col="group">${r.group || r.gap ? groupHTML(r) : DASH}</td>
         <td data-col="order" class="num">${r.gap ? r.gap[0] : DASH}</td>
         <td data-col="signature">${signatureHTML(r)}</td>
-        <td data-col="status">${statusHTML(r.status, r.conjecture)}${r.locus ? `<a class="tag" href="example.html?id=${encodeURIComponent(r.id)}#locus" title="${escapeAttr("There is a criterion for the " + r.locus.group)}">criterion</a>` : ""}</td>
+        <td data-col="status">${statusHTML(r.status, r.conjecture)}</td>
         <td data-col="nonhyp" class="ctr">${r.nonhyp?.proved ? `<span class="tick" title="${escapeAttr("Proved non-hyperelliptic. " + plainText(r.nonhyp.how))}">✓</span>` : DASH}</td>
         <td data-col="criterion">${decidedShortHTML(r, all)}</td>
       </tr>`).join("") || `<tr><td colspan="${COLUMNS.length}" class="muted">No examples satisfy all of these constraints. <a href="submit.html">Submit one</a>.</td></tr>`;
