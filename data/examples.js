@@ -20,6 +20,7 @@
 //   status      where the Ceresa cycle is torsion: "chow", "griffiths" or "conditional"
 //   conjecture  only for "conditional": the conjecture it depends on
 //   criterion   short name of the criterion that decides it
+//               (the catalogue shows its code, QZ, LS(A), ...: for a new criterion, add one to CRITERION_CODES in assets/site.js)
 //   topDown     when it is decided by the top-down criterion: the id, in data/useful-curves.js, of the curve that covers it.
 //               The "Decided by" column then links to that curve
 //   parent      when the example is obtained from another one: { "id": "fricke-macbeath", "relation": "Quotient of" }.
@@ -33,7 +34,7 @@
 //   criterionUrl  optional link for "Decided by", e.g. "criteria.html#qiu-zhang"
 //   provedBy    optional references shown in "Proved by" instead of credit and year, e.g. "[QZ24], [BLLS]"
 //   proofs      optional further proofs of vanishing, besides proof/criterion/credit/year:
-//               [{ "criterion", "status", "credit", "year", "text" }]. List every genuinely different proof,
+//               [{ "criterion", "status", "credit", "year", "text" }], with "via": "<id>" for a proof by quotient. List every genuinely different proof,
 //               but not one that obviously follows from another (e.g. Qiu–Zhang implies Laga–Shnidman (A)).
 //               Two entries for the same curve should be merged into one entry, with relations and proofs.
 //   nonhyp      { proved: true, how: "why the curve is not hyperelliptic" }
@@ -1900,6 +1901,7 @@ window.CERESA_EXAMPLES = {
       "proofs": [
         {
           "criterion": "Quotient of the genus 8 curve",
+          "via": "ls-d15-60",
           "status": "conditional",
           "conjecture": "Hodge conjecture",
           "credit": "",
@@ -1969,6 +1971,7 @@ window.CERESA_EXAMPLES = {
       "proofs": [
         {
           "criterion": "Quotient of the genus 8 curve",
+          "via": "ls-d15-60",
           "status": "conditional",
           "conjecture": "Hodge conjecture",
           "credit": "",

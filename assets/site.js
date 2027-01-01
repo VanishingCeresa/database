@@ -275,17 +275,18 @@ function compareExamples(a, b) {
 // "Decided by" column. When an example is obtained from another one (a quotient, say),
 // give it  "parent": { "id": "<id of the other example>", "relation": "Quotient of" }
 // and the column shows the relation with a link to that example's label.
-// Short names of the criteria for the catalogue table (the full name is shown on hover and on the example page).
-const CRITERION_ABBREV = [
-  [/^Qiu–Zhang \(Shimura curves\)/, "QZ (Shimura)"], [/^Qiu–Zhang/, "QZ"],
-  [/^Qiu \(modular curves\)/, "Q (modular)"], [/^Qiu \(Shimura curves\)/, "Q (Shimura)"],
-  [/^Laga–Shnidman, Theorem C/, "LS (C)"], [/^Laga–Shnidman, bielliptic criterion/, "LS (bielliptic)"], [/^Laga–Shnidman/, "LS"],
-  [/^Lilienfeldt–Shnidman/, "LiSh"], [/^Laterveer/, "Lat"], [/^Top-down criterion/, "Top-down"],
+// Codes of the criteria for the catalogue table: [criterion in the data, code, explanation].
+const CRITERION_CODES = [
+  [/^Qiu–Zhang/, "QZ", "Qiu–Zhang"],
+  [/^Qiu \(/, "Q", "Qiu"],
+  [/^Laga–Shnidman \(A\)/, "LS(A)", "Laga–Shnidman, criterion A"],
+  [/^Laga–Shnidman \(B\)/, "LS(B)", "Laga–Shnidman, criterion B"],
+  [/^Laga–Shnidman, (Theorem C|bielliptic criterion)/, "LS(C)", "Laga–Shnidman, Theorem C (Picard curves)"],
+  [/^Lilienfeldt–Shnidman/, "LiSh", "Lilienfeldt–Shnidman"],
+  [/^Laterveer/, "Lat", "Laterveer"],
+  [/^Eskandari–Nemoto/, "EN", "Eskandari–Nemoto"],
 ];
-function abbrevCriterion(c) {
-  for (const [re, short] of CRITERION_ABBREV) if (re.test(c)) return c.replace(re, short);
-  return c;
-}
+const TOP_DOWN_CODES = { chow: ["t-d(A)", "top-down criterion, Chow version"], other: ["t-d(B)", "top-down criterion, Griffiths version"] };
 const labelLink = (x, cls = "label") => `<a class="${cls}" href="example.html?id=${encodeURIComponent(x.id)}">${escapeHTML(labelOf(x))}</a>`;
 // For an example decided by the top-down criterion (r.topDown): " from " and a link to the curve that covers it.
 // Needs data/useful-curves.js and assets/useful-curves.js on the page; otherwise only the criterion is named.
@@ -293,19 +294,32 @@ function topDownHTML(r) {
   const c = r.topDown && typeof loadUsefulCurves === "function" && loadUsefulCurves()?.find(x => x.id === r.topDown);
   return c ? ` from ${usefulLink(c)}` : "";
 }
-// Every criterion deciding r, abbreviated: the main one, then those of r.proofs (in the order of the entry).
-function decidedShortHTML(r, examples) {
-  const find = id => examples.find(x => x.id === id);
-  const items = [];
-  const one = (criterion, via) => {
-    if (via && find(via)) return `quotient of ${labelLink(find(via))}`;
-    return `<span title="${escapeAttr(criterion)}">${escapeHTML(abbrevCriterion(criterion))}</span>`;
+// Everything that decides r, as { code, name, title, html, weaker }: the main criterion, then those of r.proofs.
+// Quot.8.0.a: a quotient of 8.0.a, whose cycle vanishes. Criteria with no code ("See notes") are left out.
+function decidedCodes(r, examples) {
+  const find = id => id && examples.find(x => x.id === id);
+  const proofs = r.proofs || [], out = [];
+  const add = (criterion, from, status) => {
+    const weaker = !!status && status !== r.status;
+    if (from) { out.push({ code: "Quot.", name: "Quotient of another example", title: `Quotient of ${labelOf(from)}`, html: `Quot.${labelLink(from)}`, weaker }); return; }
+    if (/^top-down/i.test(criterion)) {
+      const [code, name] = (status || r.status) === "chow" ? TOP_DOWN_CODES.chow : TOP_DOWN_CODES.other;
+      const c = r.topDown && typeof loadUsefulCurves === "function" && loadUsefulCurves()?.find(x => x.id === r.topDown);
+      out.push({ code, name, title: `${name}${c ? `, from ${labelOf(c)}` : ""}`, html: c ? `<a href="useful-curve.html?id=${encodeURIComponent(c.id)}">${code}</a>` : code, weaker });
+      return;
+    }
+    const known = CRITERION_CODES.find(([re]) => re.test(criterion || ""));
+    if (known) out.push({ code: known[1], name: known[2], title: criterion, html: known[1], weaker });
   };
-  const p = r.parent && find(r.parent.id);
-  if (p && isQuotient(r)) items.push(`quotient of ${labelLink(p)}`);
-  else if (r.criterion) items.push(one(r.criterion) + topDownHTML(r) + (p ? ` (${escapeHTML((r.parent.relation || "from").toLowerCase())} ${labelLink(p)})` : ""));
-  (r.proofs || []).forEach(x => items.push(one(x.criterion || "", x.via) + (x.status && x.status !== r.status ? `<sup title="torsion only in the ${escapeAttr(x.status)} sense">*</sup>` : "")));
-  return items.join(", ");
+  // A quotient is decided by the curve above it, unless a proof "via" that curve is listed apart: then its own criterion comes first.
+  const above = isQuotient(r) && !proofs.some(p => p.via === r.parent.id) ? find(r.parent.id) : null;
+  add(r.criterion, above);
+  proofs.forEach(p => add(p.criterion, find(p.via), p.status));
+  return out;
+}
+function decidedShortHTML(r, examples) {
+  return decidedCodes(r, examples).map(d => `<span title="${escapeAttr(d.title)}">${d.html}</span>${d.weaker ? `<sup title="a weaker conclusion than the one in the column Torsion in">*</sup>` : ""}`).join(", ")
+    || '<span class="muted" title="No criterion recorded: see the page of the example">–</span>';
 }
 function decidedHTML(r, examples) {
   const p = r.parent && examples.find(x => x.id === r.parent.id);

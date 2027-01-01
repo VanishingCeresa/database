@@ -40,7 +40,7 @@ const COLUMNS = [
   { id: "signature", head: "Signature",            knowl: "signature" },
   { id: "status",    head: "Torsion in",           key: "status" },
   { id: "nonhyp",    head: "Non-hyp.",             cls: "ctr",       title: "Proved non-hyperelliptic" },
-  { id: "criterion", head: "Decided by",           key: "criterion", title: "Every criterion that decides the example. QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman, LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * = only a weaker conclusion" },
+  { id: "criterion", head: "Decided by",           key: "criterion", title: "Everything that decides the example. QZ = Qiu–Zhang; LS(A), LS(B), LS(C) = Laga–Shnidman, criteria A and B, Theorem C; t-d(A), t-d(B) = top-down criterion, Chow and Griffiths versions; Quot.X = quotient of X; Q = Qiu; LiSh = Lilienfeldt–Shnidman; Lat = Laterveer; EN = Eskandari–Nemoto; * = a weaker conclusion" },
 ];
 const COLS_KEY = "ceresa-hidden-columns";
 
@@ -72,7 +72,7 @@ const SEARCH_FIELDS = [
   { id: "dimension", name: "Dimension of the locus", hint: "0, or 1-3" },
   { id: "order",     name: "Order of the group", hint: "504, or 100-" },
   { id: "signature", name: "Signature",          hint: "2,3,7 (orders of the branch points)" },
-  { id: "criterion", name: "Decided by",         options: rows => criterionOptions(rows) },
+  { id: "criterion", name: "Decided by",         options: (rows, all) => criterionOptions(rows, all) },
 ];
 
 // Returns a test for one field, or null when the text cannot be read (shown as an error).
@@ -91,9 +91,8 @@ function fieldTest(id, text, all) {
     }
     case "status": return r => r.status === t;
     case "criterion":
-      if (t === "@quotient") return r => isQuotient(r);
       if (t === "@member") return r => !!r.parent && !isQuotient(r);
-      return r => [r.criterion, ...(r.proofs || []).map(p => p.criterion)].some(c => plainText(c) === plainText(t));
+      return r => decidedCodes(r, all).some(d => d.code === t);
     case "keyword": {
       const words = t.toLowerCase().split(/\s+/);
       return r => {
@@ -104,11 +103,10 @@ function fieldTest(id, text, all) {
   }
   return () => true;
 }
-// Options of the "Decided by" field: every criterion in the data, then the two relations to another example.
-function criterionOptions(rows) {
-  const names = [...new Set(rows.flatMap(r => [r.criterion, ...(r.proofs || []).map(p => p.criterion)]).filter(c => c && !/^quotient of/i.test(c)))].sort((a, b) => a.localeCompare(b));
-  const opts = [["", "any"], ...names.map(n => [n, n])];
-  if (rows.some(r => isQuotient(r))) opts.push(["@quotient", "Quotient of another example"]);
+// Options of the "Decided by" field: every code in use, then the members of a family.
+function criterionOptions(rows, all) {
+  const names = new Map(rows.flatMap(r => decidedCodes(r, all)).map(d => [d.code, d.name]));
+  const opts = [["", "any"], ...[...names].sort((a, b) => a[0].localeCompare(b[0])).map(([code, name]) => [code, `${code} – ${name}`])];
   if (rows.some(r => r.parent && !isQuotient(r))) opts.push(["@member", "Member of a family"]);
   return opts;
 }
@@ -138,7 +136,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     && (!fixedLocus || r.locus));
 
   const fields = SEARCH_FIELDS.filter(f => !(/^gen/.test(f.id) && fixedGenus) && !(f.id === "status" && fixedStatus));
-  const optionsOf = f => (typeof f.options === "function" ? f.options(rows) : f.options);
+  const optionsOf = f => (typeof f.options === "function" ? f.options(rows, all) : f.options);
   const control = f => f.options
     ? `<select name="${f.id}">${optionsOf(f).map(([v, l]) => `<option value="${escapeAttr(v)}">${escapeHTML(l)}</option>`).join("")}</select>`
     : `<input type="${f.id === "keyword" ? "search" : "text"}" name="${f.id}" placeholder="${escapeAttr(f.hint)}" spellcheck="false"${f.id === "keyword" ? ` aria-label="${f.name}"` : ""}>`;
@@ -188,7 +186,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <tbody></tbody>
       </table>
     </div>
-    <p class="muted legend table-only">Decided by: QZ = Qiu–Zhang, Q = Qiu, LS = Laga–Shnidman (criteria (A), (B), Theorem C), LiSh = Lilienfeldt–Shnidman, Lat = Laterveer; * marks a proof giving only a weaker conclusion (e.g. torsion in the Griffiths group).</p>
+    <p class="muted legend table-only">Decided by: QZ = Qiu–Zhang; LS(A), LS(B), LS(C) = Laga–Shnidman, criteria A and B, Theorem C; t-d(A), t-d(B) = top-down criterion, Chow and Griffiths versions; Quot.X = quotient of X; Q = Qiu; LiSh = Lilienfeldt–Shnidman; Lat = Laterveer; EN = Eskandari–Nemoto; * = a proof giving a weaker conclusion than the column “Torsion in”; – = no criterion recorded.</p>
     </div>`;
   const tbody = root.querySelector("tbody");
   const state = { key: "label", dir: 1 };
@@ -202,6 +200,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const total = `${rows.length} example${rows.length === 1 ? "" : "s"}`;
     document.getElementById("count").textContent = !matches ? total : `${matches.size} of ${total}${view === "table" ? "" : "; the others are faded"}`;
   }
+  const decidedText = r => plainText(decidedShortHTML(r, all));
   function render() {
     const tests = [];
     let filtered = false;
@@ -225,6 +224,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!a.gap || !b.gap) return a.gap ? -1 : b.gap ? 1 : tie;
         return (a.gap[0] - b.gap[0] || tie) * state.dir;
       }
+      if (state.key === "criterion") return (decidedText(a).localeCompare(decidedText(b)) || tie) * state.dir;
       return (plainText(a[state.key]).localeCompare(plainText(b[state.key])) || tie) * state.dir;
     });
     tbody.innerHTML = out.map(r => `
