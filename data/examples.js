@@ -271,7 +271,7 @@ window.CERESA_EXAMPLES = {
         {
           "id": "fm-etale-g5",
           "relation": "Quotient of",
-          "how": "It is the quotient by the fixed-point-free involution $x_i \\mapsto -x_i$ ($i = 2, 3, 4$) (checked numerically on this site, by comparing invariants of the two quartics)."
+          "how": "It is the quotient by the fixed-point-free involution $x_i \\mapsto -x_i$ ($i = 2, 3, 4$) (checked on this site, numerically and modulo $29$, $43$ and $71$, by comparing invariants of the two quartics)."
         }
       ]
     },
@@ -2300,17 +2300,21 @@ window.CERESA_EXAMPLES = {
       ],
       "group": "C_2^3",
       "status": "chow",
-      "criterion": "See notes",
+      "criterion": "Bottom-up criterion",
+      "bottomUp": "fm-quotient",
       "nonhyp": {
         "proved": true,
         "how": "The curve is a smooth complete intersection of three quadrics in $\\mathbb{P}^4$, so it is canonically embedded and not hyperelliptic by <a href=\"non-hyperelliptic.html#canonical-prop\">Proposition 3</a>. Indeed, for equations $x_{i+1}^2 = q_i(x_0,x_1)$ the intersection is smooth exactly when the $6$ zeros of $q_1q_2q_3$ on $\\mathbb{P}^1$ are distinct, and here they are $\\zeta_7^k$ for $k = 1, \\dots, 6$."
       },
-      "proof": "Recorded in the model index of curve models (label C.5.e). The proof of torsion is not reproduced here.",
-      "methods": [],
+      "proof": "The <a href=\"criteria.html#bottom-up-chow\">bottom-up criterion</a> applies to the étale double cover $\\pi \\colon C \\to D$ of the <a href=\"example.html?id=fm-quotient\">genus $3$ quotient of the Fricke–Macbeath curve</a> $D = C/\\langle\\iota\\rangle$, where $\\iota$ changes the signs of $x_2, x_3, x_4$. (a) Let $G = C_2^3 \\subseteq \\mathrm{Aut}(C)$ be the group of sign changes of $x_2, x_3, x_4$. As $C$ is canonically embedded, $H^0(C,\\Omega^1)$ has basis $x_j\\,\\omega$, $j = 0, \\dots, 4$, where $\\omega$ is multiplied by the product of the three signs. So, with $\\chi_i$ the character giving the sign of $x_i$, $$H^0(C,\\Omega^1) = (\\chi_2\\chi_3\\chi_4)^{\\oplus 2} \\oplus \\chi_3\\chi_4 \\oplus \\chi_2\\chi_4 \\oplus \\chi_2\\chi_3,$$ and $H^1(C)$ is twice this representation. The only way to get the trivial character as a product of three of these is $\\chi_3\\chi_4 \\cdot \\chi_2\\chi_4 \\cdot \\chi_2\\chi_3$, so $H^3(J_C)^G = \\bigl(\\bigwedge^3 H^1(C)\\bigr)^G$ has dimension $2^3 = 8$ and comes from the part of $H^1(C)$ where $\\iota$ acts trivially, which is $\\pi^*H^1(D)$. Hence $H^3(J_C)^{\\mathrm{Aut}(C)} \\subseteq \\pi^*H^3(J_D)$. (b<sub>1</sub>) The Ceresa cycle of $D$ is torsion in the Chow group, since $D$ is a quotient of the <a href=\"example.html?id=fricke-macbeath\">Fricke–Macbeath curve</a>. (b<sub>2</sub>) Since $\\pi$ is étale of degree $2$, $K_C = \\pi^*K_D$, so $\\pi_*(K_C/8) = 2K_D/8 = K_D/4$.",
+      "methods": [
+        "Bottom-up criterion",
+        "Invariants of $\\mathrm{Aut}(C)$ on $H^3(J_C)$"
+      ],
       "credit": "",
       "year": "",
       "verified": "Computed on this site: $\\mathrm{Aut}(C) = C_2^3$, the sign changes of $x_2, x_3, x_4$; the quotient is the line with coordinates $(x_0:x_1)$, branched at the $6$ points $\\zeta_7^k$, $k = 1, \\dots, 6$. Checked by exact computation modulo several primes.",
-      "notes": "Added from the catalogue of recorded curve models, label C.5.e. It is an étale double cover of the Fricke–Macbeath quotient of genus 3. Criterion left blank until checked.",
+      "notes": "Added from the catalogue of recorded curve models, label C.5.e. It is an étale double cover of the Fricke–Macbeath quotient of genus 3.",
       "references": [],
       "seed": true
     },
