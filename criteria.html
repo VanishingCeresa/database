@@ -4,29 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanishing criteria | Vanishing locus of the Ceresa cycle</title>
-<script src="assets/theme.js?v=202701011937"></script>
-<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011937">
-<link rel="stylesheet" href="assets/style.css?v=202701011937">
-<script src="assets/gate.js?v=202701011937"></script>
-<script defer src="assets/katex/katex.min.js?v=202701011937"></script>
-<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011937"></script>
-<script defer src="data/examples.js?v=202701011937"></script>
-<script defer src="data/knowls.js?v=202701011937"></script>
-<script defer src="assets/site.js?v=202701011937"></script>
-<script defer src="assets/knowls.js?v=202701011937"></script>
+<script src="assets/theme.js?v=202701011939"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=202701011939">
+<link rel="stylesheet" href="assets/style.css?v=202701011939">
+<script src="assets/gate.js?v=202701011939"></script>
+<script defer src="assets/katex/katex.min.js?v=202701011939"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js?v=202701011939"></script>
+<script defer src="data/examples.js?v=202701011939"></script>
+<script defer src="data/knowls.js?v=202701011939"></script>
+<script defer src="assets/site.js?v=202701011939"></script>
+<script defer src="assets/knowls.js?v=202701011939"></script>
 </head>
 <body data-section="criteria" data-toc>
 <header class="site"></header>
 <main>
   <h1 class="wide">Vanishing criteria</h1>
-  <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, $J_C$ is its Jacobian,
-    and $\kappa(C)$ is its <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a>, taken with $\mathbb{Q}$-coefficients. The criteria are stated in terms of the action of
-    $\mathrm{Aut}(C)$ on cohomology.</p>
+  <p class="lede">Throughout, $C$ is a smooth projective curve of genus $g \ge 2$ over an algebraically closed field, and $J_C$ is its Jacobian.</p>
 
   <h2 id="background">Background</h2>
   <p>Chow groups are taken with $\mathbb{Q}$-coefficients, so &ldquo;zero&rdquo; means &ldquo;torsion&rdquo; in the Chow group with integer coefficients.</p>
   <p>The <a class="knowl" data-knowl="ceresa-cycle">Ceresa cycle</a> $\kappa(C, e)$, where $e$ is a divisor of degree $1$ on $C$, is closely related to a different cycle, which lives on $C^3$ and was introduced by Gross–Kudla–Schoen.</p>
-  <div class="thm" id="modified-diagonal"><p><span class="thm-head">Definition.</span> Let $e$ be a divisor of degree $1$ on $C$. Write $\Delta_C^{(m)}$ for the small diagonal in $C^m$, and $\mathrm{pr}_2$, $\mathrm{pr}_{13}$ for the projections of $C^3$ to the second factor and to the product of the first and the third. The <em>modified diagonal cycle</em> is
+  <div class="thm" id="modified-diagonal"><p><span class="thm-head">Definition.</span> Let $e$ be a divisor of degree $1$ on $C$. Write $\Delta_C^{(m)}$ for the small diagonal in $C^m$, and $\mathrm{pr}_2$, $\mathrm{pr}_{13}$ for the natural projection maps. The <em>modified diagonal cycle</em> is
     $$\begin{aligned} \Gamma_3(C, e) = \Delta_C^{(3)} &- \Delta_C^{(2)} \times e - e \times \Delta_C^{(2)} - \mathrm{pr}_{13}^*\Delta_C^{(2)} \cdot \mathrm{pr}_2^*e \\ &+ e \times e \times C + e \times C \times e + C \times e \times e \;\in\; \mathrm{CH}_1(C^3)_{\mathbb{Q}}. \end{aligned}$$</p></div>
   <p>Like the Ceresa cycle, it is homologically trivial. The precise relationship between the two is given by the following theorem.</p>
   <div class="thm" id="zhang"><p><span class="thm-head">Theorem 1</span> <span class="thm-note">(Zhang [Zha10, Theorem 1.5.5])</span>. <em>Let $e$ be a divisor of degree $1$ on $C$. Then
